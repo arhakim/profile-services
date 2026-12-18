@@ -88,23 +88,29 @@ for (const { icon, iconColor } of icons) {
 const iconData = new Map<string, IconifyIconData>();
 const iconSets = new Map<string, IconifySetResponse>();
 
+// Fetch Iconify sets with error handling so a failing API doesn't break the build.
 await Promise.all(
   [...iconsByPrefix].map(async ([prefix, names]) => {
     const url = `https://api.iconify.design/${prefix}.json?icons=${names.map(encodeURIComponent).join(",")}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error(`TechStackMarquee: could not load Iconify set "${prefix}" (${response.status}) from ${url}`);
-    }
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        // Iconify API unreachable - will render fallback boxes for this set
+        console.warn(`TechStackMarquee: could not load Iconify set "${prefix}" from ${url}`);
+        return;
+      }
+      const set = (await response.json()) as IconifySetResponse;
+      iconSets.set(prefix, set);
 
-    const set = (await response.json()) as IconifySetResponse;
-    iconSets.set(prefix, set);
-
-    for (const [name, data] of Object.entries(set.icons ?? {})) {
-      iconData.set(`${prefix}:${name}`, {
-        body: data.body,
-        width: data.width ?? set.width ?? 24,
-        height: data.height ?? set.height ?? 24,
-      });
+      for (const [name, data] of Object.entries(set.icons ?? {})) {
+        iconData.set(`${prefix}:${name}`, {
+          body: data.body,
+          width: data.width ?? set.width ?? 24,
+          height: data.height ?? set.height ?? 24,
+        });
+      }
+    } catch (err) {
+      console.warn(`TechStackMarquee: failed to fetch Iconify set "${prefix}", err:`, err);
     }
   }),
 );
@@ -123,16 +129,16 @@ for (const [prefix, set] of iconSets) {
   }
 }
 
-const missingIcons = [...iconsByPrefix].flatMap(([prefix, names]) =>
-  names.filter((name) => !iconData.has(`${prefix}:${name}`)).map((name) => `${prefix}:${name}`),
-);
-if (missingIcons.length > 0) {
-  throw new Error(`TechStackMarquee: Iconify icons not found: ${missingIcons.join(", ")}`);
-}
+// Note: icons may be missing if the Iconify API was unreachable during build.
+ // They will render as empty box fallbacks below.
 
 function renderIcon(name: string, className: string, color?: string) {
   const data = iconData.get(name);
-  if (!data) throw new Error(`TechStackMarquee: Iconify icon "${name}" was not found`);
+  if (!data) {
+    // Icon not found (e.g. API unreachable) – show an empty box from lucide-react fallback
+    const fallbackColor = color ?? "currentColor";
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" class="${className}" style="color:${fallbackColor}" aria-hidden="true"><rect width="24" height="24" fill="none" stroke="${fallbackColor}" stroke-width="1" rx="4"/></svg>`;
+  }
 
   const style = color ? ` style="color:${color}"` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${data.width} ${data.height}" width="1em" height="1em" class="${className}"${style} aria-hidden="true">${data.body}</svg>`;
@@ -142,7 +148,7 @@ function renderIcon(name: string, className: string, color?: string) {
 <div class="w-full">
   {
     title && (
-      <p class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-4">
+      <p class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
         {title}
       </p>
     )
@@ -153,7 +159,7 @@ function renderIcon(name: string, className: string, color?: string) {
       padding reserves room for the tooltip bubble above each icon.
     */
   }
-  <div class="marquee relative overflow-hidden">
+  <div class="marquee relative overflow-clip">
     {
       /*
         Track: two identical groups side by side. Animating to -50% lands the
@@ -165,7 +171,7 @@ function renderIcon(name: string, className: string, color?: string) {
     <div class="marquee-track flex w-max" style={{ "--marquee-duration": `${duration}s` }}>
       {
         [0, 1].map((copy) => (
-          <div class="flex shrink-0 items-center gap-4 pr-4" aria-hidden={copy === 1 ? "true" : undefined}>
+          <div class="flex shrink-0 items-center gap-4 pr-4 pt-7" aria-hidden={copy === 1 ? "true" : undefined}>
             {icons.map((icon) => (
               <div class="tooltip group/item relative shrink-0">
                 <div class="relative size-10">
@@ -183,7 +189,7 @@ function renderIcon(name: string, className: string, color?: string) {
                     )}
                   />
                 </div>
-                <span class="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-medium text-background opacity-0 shadow-sm transition-opacity duration-200 group-hover/item:opacity-100">
+                <span class="pointer-events-none absolute -top-7 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-medium text-background opacity-0 shadow-sm transition-opacity duration-200 group-hover/item:opacity-100">
                   {icon.name}
                 </span>
               </div>
