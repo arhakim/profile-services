@@ -120,7 +120,6 @@ const stats = [
   { value: 15, suffix: "+", label: copy.statYears, delay: 0 },
   { value: 80, suffix: "+", label: copy.statProjects, delay: 100 },
   { value: 30, suffix: "+", label: copy.statClients, delay: 200 },
-  { value: 20, suffix: "+", label: copy.statTech, delay: 300 },
 ];
 ---
 
@@ -132,58 +131,65 @@ const stats = [
   ogImage={seoEntry.data.ogImage}
 >
   <div>
-    <section class="relative border-b border-border overflow-hidden">
+    <section class="relative border-b border-border overflow-clip">
       <div
         class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40"
       >
       </div>
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
-        <div class="max-w-3xl">
-          <div class="logo-stage mb-6 inline-block" data-logo-stage>
-            <div class="logo-card" data-logo-card>
-              <img
-                src="/img/logo.png"
-                alt={copy.name}
-                width="500"
-                height="355"
-                draggable="false"
-                class="logo-img block h-auto w-56 sm:w-72 select-none"
-              />
+        <div class="logo-stage sticky top-0 w-full" data-logo-stage>
+          <div class="flex justify-center logo-card" data-logo-card>
+            <img
+              src="/img/logo.png"
+              alt={copy.name}
+              draggable="false"
+              class="logo-img block w-120 select-none"
+            />
+          </div>
+        </div>
+        <div class="backdrop-blur-sm flex flex-col py-10">
+          <div class="flex flex-row justify-between">
+            <div class="flex flex-col gap-1">
+              <!-- <div
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-8 border border-primary/15"
+              >
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                </span>
+                {t("badge.available")}
+              </div> -->
+              <p class="self-stretch font-normal font-['Consolas'] leading-8">{copy.greeting}</p>
+              <h1
+                class="text-4xl lg:text-5xl font-semibold text-foreground text-shadow-lg leading-[1.1] tracking-tight"
+              >
+                {copy.name}
+              </h1>
+              <p class="text-lg sm:text-xl text-primary text-shadow-lg font-medium">{copy.role}</p>
+            </div>
+            <div class="flex flex-col gap-2">
+              <!-- <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-3">
+                {copy.tagline}
+              </p>
+              <p class="text-sm text-muted-foreground leading-relaxed max-w-xl mb-10">{copy.sub}</p> -->
+              <StatCounters stats={stats} client:visible />
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={localePath(lang, "/contact")}
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors outline outline-black"
+                >
+                  {copy.ctaPrimary} <ArrowRight size={15} className="inline" />
+                </a>
+                <a
+                  href={localePath(lang, "/projects")}
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors outline outline-black"
+                >
+                  {copy.ctaSecondary} <ExternalLink size={15} className="inline" />
+                </a>
+              </div>
             </div>
           </div>
-          <div
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-8 border border-primary/15"
-          >
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            {t("badge.available")}
-          </div>
-          <p class="text-sm text-muted-foreground font-mono mb-2">{copy.greeting}</p>
-          <h1
-            class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.1] tracking-tight mb-4"
-          >
-            {copy.name}
-          </h1>
-          <p class="text-lg sm:text-xl text-primary font-medium mb-4">{copy.role}</p>
-          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-3">
-            {copy.tagline}
-          </p>
-          <p class="text-sm text-muted-foreground leading-relaxed max-w-xl mb-10">{copy.sub}</p>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <a
-              href={localePath(lang, "/contact")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-            >
-              {copy.ctaPrimary} <ArrowRight size={15} className="inline" />
-            </a>
-            <a
-              href={localePath(lang, "/projects")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
-            >
-              {copy.ctaSecondary} <ExternalLink size={15} className="inline" />
-            </a>
+          <div>
           </div>
         </div>
       </div>

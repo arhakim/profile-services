@@ -53,7 +53,7 @@ function StatCounter({ value, suffix = "", label, delay = 0 }: StatItem) {
 
 export default function StatCounters({ stats }: { stats: StatItem[] }) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12">
+    <div className="flex flex-row justify-around gap-8 sm:gap-12">
       {stats.map((stat) => (
         <StatCounter key={stat.label} {...stat} />
       ))}
