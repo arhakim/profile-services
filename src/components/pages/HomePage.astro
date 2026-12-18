@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
+import TechStackMarquee from "../TechStackMarquee.astro";
 import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -46,6 +47,7 @@ const copy = {
     statProjects: "Projects delivered",
     statClients: "Clients served",
     statTech: "Technologies used",
+    techLabel: "Experienced using:",
     whatTitle: "What I Do",
     whatDesc: "From idea to deployment — I cover the full stack.",
     featuredTitle: "Featured Work",
@@ -70,6 +72,7 @@ const copy = {
     statProjects: "Project selesai",
     statClients: "Klien yang dilayani",
     statTech: "Teknologi yang dikuasai",
+    techLabel: "Berpengalaman dengan:",
     whatTitle: "Yang Saya Kerjakan",
     whatDesc: "Dari ide sampai deployment — saya cover keseluruhan stack.",
     featuredTitle: "Karya Pilihan",
@@ -189,7 +192,8 @@ const stats = [
               </div>
             </div>
           </div>
-          <div>
+          <div class="mt-12">
+            <TechStackMarquee title={copy.techLabel} />
           </div>
         </div>
       </div>
