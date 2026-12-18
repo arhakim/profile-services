@@ -139,6 +139,18 @@ const stats = [
       </div>
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
         <div class="max-w-3xl">
+          <div class="logo-stage mb-6 inline-block" data-logo-stage>
+            <div class="logo-card" data-logo-card>
+              <img
+                src="/img/logo.png"
+                alt={copy.name}
+                width="500"
+                height="355"
+                draggable="false"
+                class="logo-img block h-auto w-56 sm:w-72 select-none"
+              />
+            </div>
+          </div>
           <div
             class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-8 border border-primary/15"
           >
@@ -374,3 +386,78 @@ const stats = [
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  .logo-stage {
+    perspective: 900px;
+  }
+
+  .logo-card {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .logo-img {
+    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.14));
+    transition: filter 0.4s ease;
+    backface-visibility: hidden;
+  }
+
+  .logo-stage:hover .logo-img {
+    filter: drop-shadow(0 20px 24px rgb(0 0 0 / 0.24));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-card {
+      transform: none !important;
+    }
+
+    .logo-img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { gsap } from "gsap";
+
+  const canHover =
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canHover) {
+    const maxTilt = 16;
+    const clamp = gsap.utils.clamp(-1, 1);
+
+    document.querySelectorAll<HTMLElement>("[data-logo-stage]").forEach((stage) => {
+      const card = stage.querySelector<HTMLElement>("[data-logo-card]");
+      if (!card) return;
+
+      const rotateY = gsap.quickTo(card, "rotationY", { duration: 0.5, ease: "power3.out" });
+      const rotateX = gsap.quickTo(card, "rotationX", { duration: 0.5, ease: "power3.out" });
+      const lift = gsap.quickTo(card, "z", { duration: 0.4, ease: "power3.out" });
+      const scale = gsap.quickTo(card, "scale", { duration: 0.4, ease: "power3.out" });
+
+      stage.addEventListener("pointermove", (event) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = clamp((event.clientX - rect.left - rect.width / 2) / (rect.width / 2));
+        const ny = clamp((event.clientY - rect.top - rect.height / 2) / (rect.height / 2));
+
+        rotateY(nx * maxTilt);
+        rotateX(-ny * maxTilt);
+      });
+
+      stage.addEventListener("pointerenter", () => {
+        lift(28);
+        scale(1.03);
+      });
+
+      stage.addEventListener("pointerleave", () => {
+        rotateX(0);
+        rotateY(0);
+        lift(0);
+        scale(1);
+      });
+    });
+  }
+</script>
