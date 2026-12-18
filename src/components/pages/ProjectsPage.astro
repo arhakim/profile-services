@@ -1,0 +1,119 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import { ArrowRight, MessageCircle, ShieldCheck, Tag } from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectsExplorer, { type ProjectItem } from "../islands/ProjectsExplorer";
+import { makeT, type Lang } from "../../lib/i18n";
+import { localePath } from "../../lib/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = makeT(lang);
+
+const seoEntry = await getEntry("pages", "projects");
+if (!seoEntry) throw new Error("Missing pages/projects content entry");
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+
+const items: ProjectItem[] = projects.map((p) => ({
+  id: p.id,
+  title: p.data.title,
+  client: p.data.client,
+  year: p.data.year,
+  category: p.data.category,
+  featured: p.data.featured,
+  description: p.data.description,
+  challenge: p.data.challenge,
+  result: p.data.result,
+  tech: p.data.tech,
+  image: p.data.image,
+  imageAlt: p.data.imageAlt,
+  liveUrl: p.data.liveUrl,
+  repoUrl: p.data.repoUrl,
+  confidential: p.data.confidential,
+}));
+
+const labels = {
+  featured: t("badge.featured"),
+  confidential: t("badge.confidential"),
+  result: t("label.result"),
+  livesite: t("label.livesite"),
+  repo: t("label.repo"),
+  challenge: t("label.challenge"),
+  techFull: t("label.techFull"),
+  showDetail: t("proj.showDetail"),
+  hideDetail: t("proj.hideDetail"),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={seoEntry.data.title[lang]}
+  description={seoEntry.data.description[lang]}
+  keywords={seoEntry.data.keywords}
+  ogImage={seoEntry.data.ogImage}
+>
+  <div>
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
+        <div class="flex items-center gap-2 mb-4">
+          <Tag size={15} className="text-primary" />
+          <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
+            {t("proj.label")}
+          </span>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3">
+              {t("proj.title")}
+            </h1>
+            <p class="text-sm text-muted-foreground leading-relaxed max-w-xl">
+              {t("proj.desc")}
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="text-2xl font-semibold text-foreground">{items.length}</p>
+            <p class="text-xs text-muted-foreground">{t("proj.displayed")}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ProjectsExplorer projects={items} lang={lang} labels={labels} client:visible />
+
+    <section class="border-t border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8">
+        <div class="flex items-start gap-3 max-w-2xl">
+          <ShieldCheck size={16} className="text-muted-foreground shrink-0 mt-0.5" />
+          <p class="text-sm text-muted-foreground leading-relaxed">{t("proj.ndaNote")}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-border bg-accent">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
+        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("proj.ctaTitle")}</h2>
+        <p class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed">
+          {t("proj.ctaDesc")}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={localePath(lang, "/contact")}
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+          >
+            {t("btn.freeConsultShort")} <ArrowRight size={15} className="inline" />
+          </a>
+          <a
+            href="https://wa.me/62"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+          >
+            <MessageCircle size={15} className="inline" /> {t("btn.chatWhatsapp")}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

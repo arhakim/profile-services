@@ -1,0 +1,265 @@
+---
+import { getEntry } from "astro:content";
+import {
+  ArrowRight,
+  Briefcase,
+  Clock,
+  ExternalLink,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Send,
+} from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { makeT, type Lang } from "../../lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = makeT(lang);
+
+const seoEntry = await getEntry("pages", "contact");
+if (!seoEntry) throw new Error("Missing pages/contact content entry");
+
+const platforms = [
+  { name: "Upwork", href: "https://upwork.com", flag: "global" as const },
+  { name: "Sribulancer", href: "https://sribulancer.com", flag: "local" as const },
+  { name: "Projects.co.id", href: "https://projects.co.id", flag: "local" as const },
+  { name: "Fastwork", href: "https://fastwork.id", flag: "local" as const },
+];
+
+const contactChannels = [
+  {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    description: {
+      en: "Fastest response. Great for quick questions or chatting before deciding.",
+      id: "Respons paling cepat. Cocok untuk diskusi singkat atau tanya-tanya dulu.",
+    },
+    action: { en: "Chat Now", id: "Chat Sekarang" },
+    href: "https://wa.me/6281234567890",
+    primary: true,
+    note: {
+      en: "Usually replies within 1–2 hours during business hours",
+      id: "Biasanya balas dalam 1–2 jam di jam kerja",
+    },
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    description: {
+      en: "For formal inquiries, project briefs, or detailed questions that need attachments.",
+      id: "Untuk inquiry formal, brief project, atau pertanyaan detail yang butuh lampiran.",
+    },
+    action: { en: "Send Email", id: "Kirim Email" },
+    href: "mailto:andri@ar-hakim.com",
+    primary: false,
+    note: { en: "andri@ar-hakim.com", id: "andri@ar-hakim.com" },
+  },
+  {
+    icon: Send,
+    label: "Telegram",
+    description: {
+      en: "Chat alternative if you're more comfortable on Telegram.",
+      id: "Alternatif chat jika lu lebih nyaman di Telegram.",
+    },
+    action: { en: "Open Telegram", id: "Buka Telegram" },
+    href: "https://t.me/arhakim",
+    primary: false,
+    note: { en: "@arhakim", id: "@arhakim" },
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    description: {
+      en: "For professional connections, references, or if you're an HR / recruiter.",
+      id: "Untuk koneksi profesional, referensi, atau kalau lu HR / recruiter.",
+    },
+    action: { en: "View Profile", id: "Lihat Profil" },
+    href: "https://linkedin.com/in/arhakim",
+    primary: false,
+    note: { en: "linkedin.com/in/arhakim", id: "linkedin.com/in/arhakim" },
+  },
+].map((ch) => ({
+  ...ch,
+  description: ch.description[lang],
+  action: ch.action[lang],
+  note: ch.note[lang],
+}));
+
+const infoItems = [
+  { label: t("label.location"), value: t("label.locationValue"), note: t("label.locationNote") },
+  { label: t("label.hours"), value: t("label.hoursValue"), note: t("label.hoursNote") },
+  { label: t("label.responseTime"), value: t("label.responseWA"), note: t("label.responseEmail") },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={seoEntry.data.title[lang]}
+  description={seoEntry.data.description[lang]}
+  keywords={seoEntry.data.keywords}
+  ogImage={seoEntry.data.ogImage}
+>
+  <div>
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16">
+        <div class="max-w-xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-6 border border-primary/10"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+            {t("badge.available")}
+          </div>
+          <h1
+            class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight leading-tight mb-4"
+          >
+            {t("contact.title")}
+          </h1>
+          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            {t("contact.desc")}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {
+            contactChannels.map((ch) => {
+              const Icon = ch.icon;
+              return (
+                <div
+                  class={`flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm ${
+                    ch.primary
+                      ? "border-primary/30 ring-1 ring-primary/10 bg-card"
+                      : "border-border bg-card"
+                  }`}
+                >
+                  <div class="flex items-start justify-between gap-4 mb-4">
+                    <div
+                      class={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${
+                        ch.primary ? "bg-accent text-primary" : "bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      <Icon size={20} />
+                    </div>
+                    {ch.primary && (
+                      <span class="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-accent text-primary border border-primary/15">
+                        {t("badge.recommended")}
+                      </span>
+                    )}
+                  </div>
+                  <p class="text-[15px] font-semibold text-foreground mb-1">{ch.label}</p>
+                  <p class="text-sm text-muted-foreground leading-relaxed mb-1 flex-1">
+                    {ch.description}
+                  </p>
+                  <p class="text-xs text-muted-foreground font-mono mb-5">{ch.note}</p>
+                  <a
+                    href={ch.href}
+                    target={ch.href.startsWith("http") ? "_blank" : undefined}
+                    rel="noopener noreferrer"
+                    class={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      ch.primary
+                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                        : "border border-border text-foreground hover:bg-muted"
+                    }`}
+                  >
+                    {ch.action} <ArrowRight size={14} className="inline" />
+                  </a>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="max-w-lg">
+            <div class="flex items-center gap-2 mb-2">
+              <Clock size={14} className="text-primary" />
+              <p class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
+                {t("label.consultFree")}
+              </p>
+            </div>
+            <h2 class="text-base sm:text-lg font-semibold text-foreground mb-2">
+              {t("contact.freeConsultTitle")}
+            </h2>
+            <p class="text-sm text-muted-foreground leading-relaxed">
+              {t("contact.freeConsultDesc")}
+            </p>
+          </div>
+          <a
+            href="https://wa.me/6281234567890?text=Halo%20Andri%2C%20saya%20mau%20booking%20konsultasi%20gratis%2015%20menit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+          >
+            <MessageCircle size={15} /> {t("btn.bookWhatsapp")}
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div class="flex items-center gap-2 mb-2">
+          <Briefcase size={14} className="text-primary" />
+          <p class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
+            {t("contact.platformTitle")}
+          </p>
+        </div>
+        <p class="text-sm text-muted-foreground mb-7 max-w-lg">{t("contact.platformDesc")}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {
+            platforms.map((p) => (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-muted/40 transition-all"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="w-7 h-7 rounded-md bg-muted flex items-center justify-center shrink-0">
+                    <ExternalLink
+                      size={12}
+                      className="text-muted-foreground group-hover:text-primary transition-colors"
+                    />
+                  </div>
+                  <span class="text-sm font-medium text-foreground">{p.name}</span>
+                </div>
+                <span class="text-[10px] font-mono text-muted-foreground border border-border px-1.5 py-0.5 rounded-full">
+                  {p.flag === "global" ? t("label.global") : t("label.local")}
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {
+            infoItems.map((item) => (
+              <div>
+                <p class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-2">
+                  {item.label}
+                </p>
+                <p class="text-sm text-foreground font-medium">{item.value}</p>
+                <p class="text-xs text-muted-foreground mt-1">{item.note}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
