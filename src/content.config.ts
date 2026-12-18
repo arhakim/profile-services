@@ -1,0 +1,163 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// Content is authored bilingually in a single entry per item: every
+// user-facing string is an object with `en` and `id` variants.
+const localized = z.object({ en: z.string(), id: z.string() });
+const localizedList = z.object({
+  en: z.array(z.string()),
+  id: z.array(z.string()),
+});
+
+const pricingItem = z.object({
+  label: localized,
+  price: z.string(),
+  note: localized.optional(),
+});
+
+const services = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/services' }),
+  schema: z.object({
+    order: z.number(),
+    popular: z.boolean().default(false),
+    icon: z.enum(['Globe', 'Code2', 'Server', 'ShieldCheck', 'RefreshCw', 'Users']),
+    name: localized,
+    description: localized,
+    duration: z.string(),
+    price: z.string(),
+    tagline: localized,
+    longDescription: localized,
+    includes: localizedList,
+    suitable: localizedList,
+    notSuitable: localizedList.optional(),
+    deliverables: localizedList,
+    process: z.array(
+      z.object({
+        step: z.string(),
+        title: localized,
+        description: localized,
+      }),
+    ),
+    pricing: z.array(pricingItem),
+    faqs: z.array(z.object({ q: localized, a: localized })),
+  }),
+});
+
+const longTermServices = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/long-term-services' }),
+  schema: z.object({
+    order: z.number(),
+    icon: z.enum(['Globe', 'Code2', 'Server', 'ShieldCheck', 'RefreshCw', 'Users']),
+    name: localized,
+    description: localized,
+    details: localizedList,
+    pricing: z.array(pricingItem),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  schema: z.object({
+    order: z.number(),
+    featured: z.boolean().default(false),
+    category: z.enum(['Web Application', 'Website', 'DevOps']),
+    title: z.string(),
+    year: z.string(),
+    client: localized,
+    description: localized,
+    challenge: localized,
+    result: localized,
+    tech: z.array(z.string()),
+    image: z.string(),
+    images: z.array(z.string()).default([]),
+    imageAlt: z.string(),
+    liveUrl: z.string().optional(),
+    repoUrl: z.string().optional(),
+    confidential: z.boolean().default(false),
+  }),
+});
+
+const testimonials = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/testimonials' }),
+  schema: z.object({
+    order: z.number(),
+    name: z.string(),
+    role: localized,
+    avatarInitials: z.string(),
+    avatarUrl: z.string().optional(),
+    rating: z.number().min(1).max(5),
+    quote: localized,
+  }),
+});
+
+const education = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/education' }),
+  schema: z.object({
+    order: z.number(),
+    degree: localized,
+    institution: z.string(),
+    location: z.string(),
+    period: z.string(),
+    description: localized,
+    highlights: localizedList,
+  }),
+});
+
+const experiences = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/experiences' }),
+  schema: z.object({
+    order: z.number(),
+    company: z.string(),
+    role: localized,
+    type: z.enum(['Full-time', 'Freelance', 'Contract', 'Part-time']),
+    period: z.string(),
+    duration: localized,
+    location: z.string(),
+    current: z.boolean().default(false),
+    summary: localized,
+    highlights: localizedList,
+    tech: z.array(z.string()),
+  }),
+});
+
+const globalFaqs = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/global-faqs' }),
+  schema: z.object({
+    order: z.number(),
+    question: localized,
+    answer: localized,
+  }),
+});
+
+// One entry per page slug (`home`, `about`, `services`, ...) holding SEO copy.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/pages' }),
+  schema: z.object({
+    title: localized,
+    description: localized,
+    keywords: z.string(),
+    ogImage: z.string().optional(),
+  }),
+});
+
+const site = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/site' }),
+  schema: z.object({
+    favicon: z.string().optional(),
+    logo: z.string().optional(),
+    googleTagId: z.string().optional(),
+  }),
+});
+
+export const collections = {
+  services,
+  'long-term-services': longTermServices,
+  projects,
+  testimonials,
+  education,
+  experiences,
+  'global-faqs': globalFaqs,
+  pages,
+  site,
+};

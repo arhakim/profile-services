@@ -1,0 +1,181 @@
+---
+import { Sun, Moon, Monitor, Menu, X } from "lucide-react";
+import { makeT, type Lang, type TKey } from "../lib/i18n";
+import { defaultLocalePath, localePath, otherLang, swapLocalePath } from "../lib/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = makeT(lang);
+const targetLang = otherLang(lang);
+const langSwitchHref = swapLocalePath(Astro.url.pathname, targetLang);
+const path = defaultLocalePath(Astro.url.pathname);
+
+const navLinks: { labelKey: TKey; path: string }[] = [
+  { labelKey: "nav.about", path: "/about" },
+  { labelKey: "nav.experience", path: "/experience" },
+  { labelKey: "nav.project", path: "/projects" },
+  { labelKey: "nav.services", path: "/services" },
+  { labelKey: "nav.contact", path: "/contact" },
+];
+
+const isActive = (linkPath: string) =>
+  linkPath === "/services" ? path.startsWith("/services/") : path === `${linkPath}/`;
+---
+
+<header class="sticky top-0 z-50 bg-background border-b border-border">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+    <a
+      href={localePath(lang, "/")}
+      class="font-mono text-sm font-medium text-foreground tracking-tight shrink-0"
+    >
+      ar-hakim<span class="text-primary">.com</span>
+    </a>
+
+    <ul class="hidden md:flex items-center gap-1 flex-1">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a
+              href={localePath(lang, link.path)}
+              class={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+                isActive(link.path)
+                  ? "text-primary font-medium bg-accent"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+              }`}
+            >
+              {t(link.labelKey)}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="hidden md:flex items-center gap-1 shrink-0">
+      <a
+        href={langSwitchHref}
+        hreflang={targetLang}
+        class="px-2.5 py-1.5 rounded-md text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+      >
+        {targetLang === "en" ? "EN" : "ID"}
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        class="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        aria-label="Toggle theme"
+      >
+        <span data-theme-icon="light" class="hidden"><Sun size={14} /></span>
+        <span data-theme-icon="dark" class="hidden"><Moon size={14} /></span>
+        <span data-theme-icon="system" class="hidden"><Monitor size={14} /></span>
+      </button>
+    </div>
+
+    <button
+      type="button"
+      data-menu-button
+      class="md:hidden p-1.5 rounded-md text-muted-foreground hover:bg-muted transition-colors"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+    >
+      <span data-menu-open><Menu size={20} /></span>
+      <span data-menu-close class="hidden"><X size={20} /></span>
+    </button>
+  </nav>
+
+  <div data-menu-panel class="hidden md:hidden border-t border-border bg-background px-5 py-3 space-y-1">
+    {
+      navLinks.map((link) => (
+        <a
+          href={localePath(lang, link.path)}
+          class={`w-full text-left block px-3 py-2 rounded-md text-sm transition-colors ${
+            isActive(link.path)
+              ? "text-primary font-medium bg-accent"
+              : "text-muted-foreground hover:text-foreground hover:bg-muted"
+          }`}
+        >
+          {t(link.labelKey)}
+        </a>
+      ))
+    }
+    <div class="flex items-center gap-2 pt-3 border-t border-border">
+      <a
+        href={langSwitchHref}
+        hreflang={targetLang}
+        class="px-3 py-1.5 rounded-md text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+      >
+        {targetLang === "en" ? "English" : "Bahasa Indonesia"}
+      </a>
+      <button
+        type="button"
+        data-theme-toggle
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border capitalize"
+      >
+        <span data-theme-icon="light" class="hidden"><Sun size={14} /></span>
+        <span data-theme-icon="dark" class="hidden"><Moon size={14} /></span>
+        <span data-theme-icon="system" class="hidden"><Monitor size={14} /></span>
+        <span data-theme-label>system</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  type Theme = "light" | "dark" | "system";
+
+  const THEME_KEY = "theme";
+  const root = document.documentElement;
+  const nextTheme: Record<Theme, Theme> = { light: "dark", dark: "system", system: "light" };
+
+  function currentTheme(): Theme {
+    const stored = localStorage.getItem(THEME_KEY);
+    return stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+  }
+
+  function applyTheme(theme: Theme) {
+    const dark =
+      theme === "dark" ||
+      (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.classList.toggle("dark", dark);
+  }
+
+  function renderTheme(theme: Theme) {
+    applyTheme(theme);
+    document.querySelectorAll<HTMLElement>("[data-theme-icon]").forEach((el) => {
+      el.classList.toggle("hidden", el.dataset.themeIcon !== theme);
+    });
+    document.querySelectorAll<HTMLElement>("[data-theme-label]").forEach((el) => {
+      el.textContent = theme;
+    });
+    document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((el) => {
+      el.title = theme;
+    });
+  }
+
+  renderTheme(currentTheme());
+
+  document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = nextTheme[currentTheme()];
+      localStorage.setItem(THEME_KEY, next);
+      renderTheme(next);
+    });
+  });
+
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (currentTheme() === "system") applyTheme("system");
+  });
+
+  const menuButton = document.querySelector<HTMLElement>("[data-menu-button]");
+  const menuPanel = document.querySelector<HTMLElement>("[data-menu-panel]");
+  if (menuButton && menuPanel) {
+    menuButton.addEventListener("click", () => {
+      const hidden = menuPanel.classList.toggle("hidden");
+      menuButton.setAttribute("aria-expanded", String(!hidden));
+      menuButton.querySelector<HTMLElement>("[data-menu-open]")?.classList.toggle("hidden", !hidden);
+      menuButton.querySelector<HTMLElement>("[data-menu-close]")?.classList.toggle("hidden", hidden);
+    });
+  }
+</script>

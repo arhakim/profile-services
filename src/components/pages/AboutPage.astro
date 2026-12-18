@@ -1,0 +1,211 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import {
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  GraduationCap,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { bla, bl, makeT, type Lang } from "../../lib/i18n";
+import { localePath } from "../../lib/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = makeT(lang);
+
+const seoEntry = await getEntry("pages", "about");
+if (!seoEntry) throw new Error("Missing pages/about content entry");
+
+const education = (await getCollection("education")).sort((a, b) => a.data.order - b.data.order);
+
+const techStack = [
+  {
+    category: { en: "Backend", id: "Backend" },
+    items: ["Laravel", "Node.js", "Go", "PHP", "Express", "Fastify"],
+  },
+  {
+    category: { en: "Frontend", id: "Frontend" },
+    items: ["Vue 3", "React", "Nuxt", "Next.js", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    category: { en: "Database", id: "Database" },
+    items: ["PostgreSQL", "MySQL", "Redis", "MongoDB"],
+  },
+  {
+    category: { en: "DevOps & Tools", id: "DevOps & Tools" },
+    items: ["Linux/VPS", "NGINX", "Docker", "CI/CD", "Git", "Cloudflare"],
+  },
+];
+
+const stats = [
+  { value: "15+", label: t("about.statsYears") },
+  { value: "80+", label: t("about.statsProjects") },
+  { value: "30+", label: t("about.statsClients") },
+  { value: "2", label: t("about.statsLangs") },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={seoEntry.data.title[lang]}
+  description={seoEntry.data.description[lang]}
+  keywords={seoEntry.data.keywords}
+  ogImage={seoEntry.data.ogImage}
+>
+  <div>
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
+        <div class="flex flex-col lg:flex-row lg:items-start lg:gap-14 gap-10">
+          <div class="shrink-0">
+            <div
+              class="w-24 h-24 rounded-xl bg-muted border border-border flex items-center justify-center text-3xl font-semibold text-muted-foreground select-none"
+            >
+              AR
+            </div>
+          </div>
+          <div class="flex-1">
+            <h1 class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-1">
+              Andri Rahman Hakim
+            </h1>
+            <p class="text-sm text-muted-foreground mb-1">{t("about.role")}</p>
+            <div class="flex items-center gap-1.5 text-xs text-muted-foreground mb-6">
+              <MapPin size={12} className="inline" /><span>{t("label.locationValue")}</span>
+            </div>
+            <div class="space-y-3 text-sm text-muted-foreground leading-relaxed max-w-2xl">
+              <p>{t("about.bio1")}</p>
+              <p>{t("about.bio2")}</p>
+              <p>{t("about.bio3")}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8">
+        <div
+          class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-border border border-border rounded-lg overflow-hidden bg-card"
+        >
+          {
+            stats.map((s) => (
+              <div class="px-6 py-5">
+                <p class="text-2xl font-semibold text-foreground tracking-tight">{s.value}</p>
+                <p class="text-xs text-muted-foreground mt-0.5">{s.label}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <h2 class="text-base font-semibold text-foreground mb-8">{t("about.techTitle")}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {
+            techStack.map((group) => (
+              <div>
+                <p class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-3">
+                  {bl(group.category, lang)}
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span class="px-2.5 py-1 rounded-md bg-muted text-xs text-foreground font-medium border border-border">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div class="flex items-center gap-2 mb-8">
+          <GraduationCap size={16} className="text-primary" />
+          <h2 class="text-base font-semibold text-foreground">{t("about.educationTitle")}</h2>
+        </div>
+        <div class="max-w-2xl space-y-0">
+          {
+            education.map((edu, i) => (
+              <div class="flex gap-5 sm:gap-8">
+                <div class="flex flex-col items-center">
+                  <div class="w-8 h-8 rounded-full border-2 border-primary/30 bg-accent text-primary flex items-center justify-center shrink-0">
+                    {i === 0 ? <GraduationCap size={14} /> : <BookOpen size={14} />}
+                  </div>
+                  {i < education.length - 1 && <div class="w-px flex-1 bg-border my-1 min-h-8" />}
+                </div>
+                <div class={`flex-1 ${i < education.length - 1 ? "pb-8" : "pb-0"}`}>
+                  <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
+                    <h3 class="text-sm font-semibold text-foreground">
+                      {bl(edu.data.degree, lang)}
+                    </h3>
+                    <div class="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
+                      <Calendar size={11} />
+                      <span class="font-mono">{edu.data.period}</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-xs text-muted-foreground mb-2">
+                    <span class="font-medium text-foreground/80">{edu.data.institution}</span>
+                    <span>·</span>
+                    <div class="flex items-center gap-1">
+                      <MapPin size={10} />
+                      {edu.data.location}
+                    </div>
+                  </div>
+                  {bl(edu.data.description, lang) && (
+                    <p class="text-sm text-muted-foreground leading-relaxed mb-3">
+                      {bl(edu.data.description, lang)}
+                    </p>
+                  )}
+                  {bla(edu.data.highlights, lang).length > 0 && (
+                    <ul class="space-y-1">
+                      {bla(edu.data.highlights, lang).map((h) => (
+                        <li class="flex items-start gap-2 text-xs text-muted-foreground">
+                          <span class="w-1 h-1 rounded-full bg-primary/50 shrink-0 mt-1.5" />
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-accent">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
+        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("about.ctaTitle")}</h2>
+        <p class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed">
+          {t("about.ctaDesc")}
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={localePath(lang, "/services")}
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+          >
+            {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
+          </a>
+          <a
+            href="https://wa.me/62"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+          >
+            <MessageCircle size={15} className="inline" /> {t("btn.chatWhatsapp")}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

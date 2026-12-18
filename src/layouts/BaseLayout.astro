@@ -1,0 +1,87 @@
+---
+import "../styles/index.css";
+import { getEntry } from "astro:content";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import type { Lang } from "../lib/i18n";
+import { defaultLocalePath, localePath } from "../lib/routing";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  keywords?: string;
+  ogImage?: string;
+}
+
+const { lang, title, description, keywords, ogImage } = Astro.props;
+
+const siteEntry = await getEntry("site", "settings");
+const siteUrl = Astro.site ?? new URL("https://ar-hakim.com");
+const favicon = siteEntry?.data.favicon || "/favicon.ico";
+const googleTagId = siteEntry?.data.googleTagId;
+
+const defaultPath = defaultLocalePath(Astro.url.pathname);
+const canonical = new URL(localePath(lang, defaultPath), siteUrl).toString();
+const idUrl = new URL(localePath("id", defaultPath), siteUrl).toString();
+const enUrl = new URL(localePath("en", defaultPath), siteUrl).toString();
+const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : undefined;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={idUrl} />
+    <link rel="icon" href={favicon} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "id_ID"} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme") || "system";
+          var dark =
+            theme === "dark" ||
+            (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+        } catch (e) {}
+      })();
+    </script>
+    {
+      googleTagId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`} />
+          <script is:inline define:vars={{ googleTagId }}>
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { window.dataLayer.push(arguments); }
+            gtag("js", new Date());
+            gtag("config", googleTagId);
+          </script>
+        </>
+      )
+    }
+  </head>
+  <body class="min-h-screen bg-background text-foreground">
+    <Navbar lang={lang} />
+    <main>
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

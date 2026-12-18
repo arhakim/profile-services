@@ -1,0 +1,376 @@
+---
+import { getCollection, getEntry } from "astro:content";
+import {
+  ArrowRight,
+  ExternalLink,
+  Star,
+  Globe,
+  Code2,
+  Server,
+  ShieldCheck,
+  RefreshCw,
+  Users,
+} from "lucide-react";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatCounters from "../islands/StatCounters";
+import { bl, makeT, type Lang } from "../../lib/i18n";
+import { localePath } from "../../lib/routing";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = makeT(lang);
+
+const seoEntry = await getEntry("pages", "home");
+if (!seoEntry) throw new Error("Missing pages/home content entry");
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const testimonials = (await getCollection("testimonials")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featuredProjects = projects.filter((p) => p.data.featured);
+
+const copy = {
+  en: {
+    greeting: "Hey, I'm",
+    name: "Andri Rahman Hakim",
+    role: "Fullstack Web Developer",
+    tagline: "I build web products that actually work — fast, secure, and built to last.",
+    sub: "15+ years of experience across startups, SMEs, agencies, and government institutions. Based in Jakarta, available worldwide.",
+    ctaPrimary: "Let's Talk",
+    ctaSecondary: "View My Work",
+    statsLabel: "By the numbers",
+    statYears: "Years of experience",
+    statProjects: "Projects delivered",
+    statClients: "Clients served",
+    statTech: "Technologies used",
+    whatTitle: "What I Do",
+    whatDesc: "From idea to deployment — I cover the full stack.",
+    featuredTitle: "Featured Work",
+    featuredDesc: "A handful of projects across different industries and challenges.",
+    viewAllProj: "View all projects →",
+    testimonialTitle: "What Clients Say",
+    openTitle: "Currently open for new projects",
+    openDesc: "Looking for a reliable developer for your next project? Let's start with a free 15-minute consultation.",
+    openBtn: "Start a conversation",
+    viewServices: "Explore services →",
+  },
+  id: {
+    greeting: "Halo, saya",
+    name: "Andri Rahman Hakim",
+    role: "Fullstack Web Developer",
+    tagline: "Saya bangun produk web yang benar-benar bekerja — cepat, aman, dan tahan lama.",
+    sub: "15+ tahun pengalaman lintas startup, UMKM, agency, dan instansi pemerintah. Berbasis di Jakarta, terbuka untuk klien di mana saja.",
+    ctaPrimary: "Mulai Bicara",
+    ctaSecondary: "Lihat Karya",
+    statsLabel: "Dalam angka",
+    statYears: "Tahun pengalaman",
+    statProjects: "Project selesai",
+    statClients: "Klien yang dilayani",
+    statTech: "Teknologi yang dikuasai",
+    whatTitle: "Yang Saya Kerjakan",
+    whatDesc: "Dari ide sampai deployment — saya cover keseluruhan stack.",
+    featuredTitle: "Karya Pilihan",
+    featuredDesc: "Beberapa project lintas industri dan tantangan berbeda.",
+    viewAllProj: "Lihat semua project →",
+    testimonialTitle: "Kata Klien",
+    openTitle: "Sedang terbuka untuk project baru",
+    openDesc: "Cari developer yang bisa diandalkan untuk project berikutnya? Mulai dengan konsultasi gratis 15 menit.",
+    openBtn: "Mulai percakapan",
+    viewServices: "Jelajahi layanan →",
+  },
+}[lang];
+
+const serviceHighlights = [
+  {
+    icon: Globe,
+    label: { en: "Company Profile", id: "Company Profile" },
+    desc: { en: "Professional sites that convert", id: "Website yang mengkonversi" },
+  },
+  {
+    icon: Code2,
+    label: { en: "Web Application", id: "Web Application" },
+    desc: { en: "Custom systems built to scale", id: "Sistem custom yang scalable" },
+  },
+  {
+    icon: Server,
+    label: { en: "Server & DevOps", id: "Server & DevOps" },
+    desc: { en: "VPS setup, migration, CI/CD", id: "Setup VPS, migrasi, CI/CD" },
+  },
+  {
+    icon: ShieldCheck,
+    label: { en: "Security Audit", id: "Security Audit" },
+    desc: { en: "Bug fixing & OWASP review", id: "Bug fixing & review OWASP" },
+  },
+  {
+    icon: RefreshCw,
+    label: { en: "Maintenance", id: "Maintenance" },
+    desc: { en: "Monthly retainer & monitoring", id: "Retainer bulanan & monitoring" },
+  },
+  {
+    icon: Users,
+    label: { en: "Team Extension", id: "Team Extension" },
+    desc: { en: "Dedicated dev, part-time flex", id: "Developer dedicated, fleksibel" },
+  },
+];
+
+const stats = [
+  { value: 15, suffix: "+", label: copy.statYears, delay: 0 },
+  { value: 80, suffix: "+", label: copy.statProjects, delay: 100 },
+  { value: 30, suffix: "+", label: copy.statClients, delay: 200 },
+  { value: 20, suffix: "+", label: copy.statTech, delay: 300 },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={seoEntry.data.title[lang]}
+  description={seoEntry.data.description[lang]}
+  keywords={seoEntry.data.keywords}
+  ogImage={seoEntry.data.ogImage}
+>
+  <div>
+    <section class="relative border-b border-border overflow-hidden">
+      <div
+        class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40"
+      >
+      </div>
+      <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
+        <div class="max-w-3xl">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-8 border border-primary/15"
+          >
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+            </span>
+            {t("badge.available")}
+          </div>
+          <p class="text-sm text-muted-foreground font-mono mb-2">{copy.greeting}</p>
+          <h1
+            class="text-4xl sm:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.1] tracking-tight mb-4"
+          >
+            {copy.name}
+          </h1>
+          <p class="text-lg sm:text-xl text-primary font-medium mb-4">{copy.role}</p>
+          <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-3">
+            {copy.tagline}
+          </p>
+          <p class="text-sm text-muted-foreground leading-relaxed max-w-xl mb-10">{copy.sub}</p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href={localePath(lang, "/contact")}
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            >
+              {copy.ctaPrimary} <ArrowRight size={15} className="inline" />
+            </a>
+            <a
+              href={localePath(lang, "/projects")}
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            >
+              {copy.ctaSecondary} <ExternalLink size={15} className="inline" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <p
+          class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-8"
+        >
+          {copy.statsLabel}
+        </p>
+        <StatCounters stats={stats} client:visible />
+      </div>
+    </section>
+
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-1">{copy.whatTitle}</h2>
+            <p class="text-sm text-muted-foreground">{copy.whatDesc}</p>
+          </div>
+          <a
+            href={localePath(lang, "/services")}
+            class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
+          >
+            {copy.viewServices}
+          </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          {
+            serviceHighlights.map((s) => {
+              const Icon = s.icon;
+              return (
+                <a
+                  href={localePath(lang, "/services")}
+                  class="group text-left flex gap-4 p-4 rounded-lg border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all"
+                >
+                  <div class="w-9 h-9 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
+                    <Icon size={20} />
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium text-foreground truncate">{s.label[lang]}</p>
+                    <p class="text-xs text-muted-foreground mt-0.5 leading-snug">{s.desc[lang]}</p>
+                  </div>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border bg-secondary">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-1">
+              {copy.featuredTitle}
+            </h2>
+            <p class="text-sm text-muted-foreground">{copy.featuredDesc}</p>
+          </div>
+          <a
+            href={localePath(lang, "/projects")}
+            class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
+          >
+            {copy.viewAllProj}
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {
+            featuredProjects.map((proj) => (
+              <article class="group flex flex-col border border-border rounded-lg overflow-hidden bg-card hover:shadow-md transition-shadow">
+                <div class="relative overflow-hidden bg-muted aspect-[16/9]">
+                  <img
+                    src={proj.data.image}
+                    alt={proj.data.imageAlt}
+                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
+                  <div class="absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
+                  <div class="absolute top-3 left-3">
+                    <span class="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
+                      {proj.data.category}
+                    </span>
+                  </div>
+                  <div class="absolute top-3 right-3">
+                    <span class="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
+                      <Star size={9} /> {t("badge.featured")}
+                    </span>
+                  </div>
+                </div>
+                <div class="p-5 flex-1 flex flex-col">
+                  <p class="text-[11px] text-muted-foreground font-medium mb-1">
+                    {bl(proj.data.client, lang)}
+                  </p>
+                  <h3 class="text-[15px] font-semibold text-foreground mb-2">{proj.data.title}</h3>
+                  <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                    {bl(proj.data.description, lang)}
+                  </p>
+                  <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
+                    <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                      {t("label.result")}
+                    </p>
+                    <p class="text-xs text-foreground leading-relaxed">
+                      {bl(proj.data.result, lang)}
+                    </p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    {proj.data.tech.slice(0, 4).map((tech) => (
+                      <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
+                        {tech}
+                      </span>
+                    ))}
+                    {proj.data.tech.length > 4 && (
+                      <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border">
+                        +{proj.data.tech.length - 4}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="border-b border-border">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-10">{copy.testimonialTitle}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          {
+            testimonials.map((tm) => (
+              <div class="flex flex-col p-5 rounded-lg border border-border bg-card">
+                <div class="flex gap-0.5 mb-4">
+                  {Array.from({ length: tm.data.rating }).map((_, i) => (
+                    <Star key={i} size={13} className="text-primary fill-primary" />
+                  ))}
+                </div>
+                <blockquote class="text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
+                  "{bl(tm.data.quote, lang)}"
+                </blockquote>
+                <div class="flex items-center gap-3 pt-4 border-t border-border">
+                  <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-accent text-primary">
+                    {tm.data.avatarUrl ? (
+                      <img
+                        src={tm.data.avatarUrl}
+                        alt={tm.data.name}
+                        class="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span class="text-xs font-semibold">{tm.data.avatarInitials}</span>
+                    )}
+                  </div>
+                  <div>
+                    <p class="text-sm font-medium text-foreground">{tm.data.name}</p>
+                    <p class="text-xs text-muted-foreground">{bl(tm.data.role, lang)}</p>
+                  </div>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-accent">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8">
+          <div class="max-w-xl">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 text-primary text-xs font-mono font-medium mb-4 border border-primary/15"
+            >
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              </span>
+              {copy.openTitle}
+            </div>
+            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{copy.openDesc}</h2>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+            <a
+              href={localePath(lang, "/contact")}
+              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            >
+              {copy.openBtn} <ArrowRight size={15} className="inline" />
+            </a>
+            <a
+              href={localePath(lang, "/services")}
+              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            >
+              {t("btn.viewServices")} <ExternalLink size={15} className="inline" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
