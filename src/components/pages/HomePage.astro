@@ -213,7 +213,7 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border">
+    <section class="border-b border-border" data-service-highlights>
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
@@ -227,14 +227,15 @@ const stats = [
             {copy.viewServices}
           </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" data-service-grid>
           {
             serviceHighlights.map((s) => {
               const Icon = s.icon;
               return (
                 <a
                   href={localePath(lang, "/services")}
-                  class="group text-left flex gap-4 p-4 rounded-lg border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all"
+                  data-service-card
+                  class="group text-left flex gap-4 p-4 rounded-lg border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-[border-color,box-shadow]"
                 >
                   <div class="w-9 h-9 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
                     <Icon size={20} />
@@ -484,6 +485,66 @@ const stats = [
         },
       });
     }
+  }
+
+  const serviceSection = document.querySelector<HTMLElement>("[data-service-highlights]");
+  const serviceGrid = document.querySelector<HTMLElement>("[data-service-grid]");
+  const serviceCards = gsap.utils.toArray<HTMLElement>("[data-service-card]");
+
+  if (serviceSection && serviceGrid && serviceCards.length > 1 && !reducedMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const fanTilt = 2.4;
+    const lastIndex = serviceCards.length - 1;
+
+    // Pile every card on the grid centre like a deck, fanned by a few degrees.
+    const stackCards = () => {
+      gsap.set(serviceCards, { clearProps: "transform" });
+
+      const gridRect = serviceGrid.getBoundingClientRect();
+      const centerX = gridRect.left + gridRect.width / 2;
+      const centerY = gridRect.top + gridRect.height / 2;
+
+      serviceCards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+
+        gsap.set(card, {
+          x: centerX - (rect.left + rect.width / 2),
+          y: centerY - (rect.top + rect.height / 2),
+          rotation: (index - lastIndex / 2) * fanTilt,
+          scale: 0.9,
+          opacity: 0,
+        });
+      });
+    };
+
+    stackCards();
+
+    const deal = gsap.to(serviceCards, {
+      x: 0,
+      y: 0,
+      rotation: 0,
+      scale: 1,
+      opacity: 1,
+      duration: 0.9,
+      ease: "power3.out",
+      stagger: 0.08,
+      paused: true,
+    });
+
+    ScrollTrigger.create({
+      trigger: serviceGrid,
+      start: "center 85%",
+      onEnter: () => deal.play(),
+      onEnterBack: () => deal.play(),
+      onLeaveBack: () => deal.reverse(),
+      onRefresh: () => {
+        if (deal.progress() === 0) {
+          stackCards();
+          deal.invalidate();
+        }
+      },
+    });
   }
 
   const canHover =
