@@ -11,7 +11,7 @@ interface Props {
   duration?: number;
 }
 
-const { title = "Experienced using:", duration = 20 } = Astro.props;
+const { title = "Experienced using:", duration = 50 } = Astro.props;
 
 interface TechIcon {
   name: string;
@@ -153,7 +153,7 @@ function renderIcon(name: string, className: string, color?: string) {
       padding reserves room for the tooltip bubble above each icon.
     */
   }
-  <div class="marquee relative overflow-hidden pt-12">
+  <div class="marquee relative overflow-hidden">
     {
       /*
         Track: two identical groups side by side. Animating to -50% lands the
@@ -184,7 +184,7 @@ function renderIcon(name: string, className: string, color?: string) {
                   />
                 </div>
                 <span class="pointer-events-none absolute -top-9 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2 py-1 text-[11px] font-medium text-background opacity-0 shadow-sm transition-opacity duration-200 group-hover/item:opacity-100">
-                  {title ? `${title} ${icon.name}` : icon.name}
+                  {icon.name}
                 </span>
               </div>
             ))}
