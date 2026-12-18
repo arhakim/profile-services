@@ -200,13 +200,13 @@ const stats = [
     </section>
 
     <section class="border-b border-border bg-secondary">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+      <div class="min-h-screen container h-full px-8 py-14 flex flex-col justify-center text-center">
         <p
-          class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-8"
+          class="text-2xl sm:text-3xl lg:text-4xl font-semibold leading-snug max-w-3xl mx-auto text-balance text-muted-foreground"
+          data-tagline
         >
-          {copy.statsLabel}
+          {copy.tagline}
         </p>
-        <StatCounters stats={stats} client:visible />
       </div>
     </section>
 
@@ -426,14 +426,58 @@ const stats = [
       transition: none;
     }
   }
+
+  :global(.tagline-word) {
+    display: inline-block;
+    --reveal: 0;
+    color: var(--muted-foreground);
+    color: color-mix(in oklab, var(--muted-foreground), var(--primary) calc(var(--reveal) * 100%));
+  }
 </style>
 
 <script>
   import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const tagline = document.querySelector<HTMLElement>("[data-tagline]");
+
+  if (tagline) {
+    const words = (tagline.textContent ?? "").trim().split(/\s+/).filter(Boolean);
+
+    tagline.textContent = "";
+
+    const wordEls = words.map((word, index) => {
+      const span = document.createElement("span");
+      span.className = "tagline-word";
+      span.textContent = word;
+      tagline.append(span);
+      if (index < words.length - 1) tagline.append(document.createTextNode(" "));
+      return span;
+    });
+
+    if (reducedMotion) {
+      wordEls.forEach((span) => span.style.setProperty("--reveal", "1"));
+    } else {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.to(wordEls, {
+        "--reveal": 1,
+        duration: 0.35,
+        ease: "none",
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: tagline,
+          start: "top 85%",
+          end: "top 35%",
+          scrub: 0.5,
+        },
+      });
+    }
+  }
 
   const canHover =
-    window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion;
 
   if (canHover) {
     const maxTilt = 16;
