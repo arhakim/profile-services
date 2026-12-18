@@ -44,6 +44,7 @@ src/
     i18n.ts                # UI chrome strings (en/id) + BL/BLA helpers
     routing.ts             # locale-aware URL helpers (localePath, swapLocalePath)
   styles/                  # fonts.css, tailwind.css, theme.css, index.css
+public/                    # static files served from the site root (favicon.png, img/logo.png)
 ```
 
 ## Content
