@@ -25,7 +25,7 @@ const isActive = (linkPath: string) =>
   linkPath === "/services" ? path.startsWith("/services/") : path === `${linkPath}/`;
 ---
 
-<header class="sticky top-0 z-50 bg-background border-b border-border">
+<header class="sticky top-0 z-50 border-b border-border backdrop-blur-sm">
   <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
     <a
       href={localePath(lang, "/")}
@@ -41,7 +41,7 @@ const isActive = (linkPath: string) =>
           <li>
             <a
               href={localePath(lang, link.path)}
-              class={`px-3 py-1.5 rounded-md text-sm transition-colors ${
+              class={`px-3 py-1.5 rounded-xs text-sm transition-colors ${
                 isActive(link.path)
                   ? "text-primary font-medium bg-accent"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -58,7 +58,7 @@ const isActive = (linkPath: string) =>
       <a
         href={langSwitchHref}
         hreflang={targetLang}
-        class="px-2.5 py-1.5 rounded-md text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+        class="px-2.5 py-1.5 rounded-xs text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
       >
         {targetLang === "en" ? "EN" : "ID"}
       </a>
@@ -77,7 +77,7 @@ const isActive = (linkPath: string) =>
     <button
       type="button"
       data-menu-button
-      class="md:hidden p-1.5 rounded-md text-muted-foreground hover:bg-muted transition-colors"
+      class="md:hidden p-1.5 rounded-xs text-muted-foreground hover:bg-muted transition-colors"
       aria-label="Toggle menu"
       aria-expanded="false"
     >
@@ -105,14 +105,14 @@ const isActive = (linkPath: string) =>
       <a
         href={langSwitchHref}
         hreflang={targetLang}
-        class="px-3 py-1.5 rounded-md text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+        class="px-3 py-1.5 rounded-xs text-xs font-mono font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
       >
         {targetLang === "en" ? "English" : "Bahasa Indonesia"}
       </a>
       <button
         type="button"
         data-theme-toggle
-        class="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border capitalize"
+        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border capitalize"
       >
         <span data-theme-icon="light" class="hidden"><Sun size={14} /></span>
         <span data-theme-icon="dark" class="hidden"><Moon size={14} /></span>

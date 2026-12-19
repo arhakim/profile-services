@@ -83,5 +83,8 @@ const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : undefined;
       <slot />
     </main>
     <Footer lang={lang} />
+    <script>
+      import "../scripts/reveal";
+    </script>
   </body>
 </html>
