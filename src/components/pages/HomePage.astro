@@ -229,8 +229,8 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border" data-service-highlights>
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+    <section class="service-runway relative border-b border-border" data-service-highlights>
+      <div class="service-sticky max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-14">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
           <div>
             <h2 
@@ -488,9 +488,31 @@ const stats = [
     color: color-mix(in oklab, var(--muted-foreground), var(--primary) calc(var(--reveal) * 100%));
   }
 
+  .service-runway {
+    height: 220vh;
+  }
+
+  .service-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tagline-runway {
       height: 100vh;
+    }
+
+    .service-runway {
+      height: auto;
+    }
+
+    .service-sticky {
+      position: static;
+      height: auto;
     }
   }
 </style>
@@ -548,6 +570,7 @@ const stats = [
     const lastIndex = serviceCards.length - 1;
 
     // Pile every card on the grid centre like a deck, fanned by a few degrees.
+    // Runs on load and on refresh while the section is at rest.
     const stackCards = () => {
       gsap.set(serviceCards, { clearProps: "transform" });
 
@@ -570,30 +593,40 @@ const stats = [
 
     stackCards();
 
-    const deal = gsap.to(serviceCards, {
+    // Scrubbing ties the spread to scroll position: cards deal out as the
+    // section scrolls through, and re-stack when scrolling back up.
+    gsap.to(serviceCards, {
       x: 0,
       y: 0,
       rotation: 0,
       scale: 1,
       opacity: 1,
       duration: 0.9,
-      ease: "power3.out",
+      ease: "none",
       stagger: 0.08,
-      paused: true,
+      scrollTrigger: {
+        trigger: serviceSection,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.5,
+        onRefresh: (self) => {
+          if (self.progress === 0) {
+            stackCards();
+            self.animation?.invalidate();
+          }
+        },
+      },
+      onUpdate: () => {
+        // Keep invisible stacked cards from intercepting clicks.
+        serviceCards.forEach((card) => {
+          card.style.pointerEvents =
+            Number(gsap.getProperty(card, "opacity")) > 0.4 ? "" : "none";
+        });
+      },
     });
 
-    ScrollTrigger.create({
-      trigger: serviceGrid,
-      start: "center 85%",
-      onEnter: () => deal.play(),
-      onEnterBack: () => deal.play(),
-      onLeaveBack: () => deal.reverse(),
-      onRefresh: () => {
-        if (deal.progress() === 0) {
-          stackCards();
-          deal.invalidate();
-        }
-      },
+    serviceCards.forEach((card) => {
+      card.style.pointerEvents = "none";
     });
   }
 
