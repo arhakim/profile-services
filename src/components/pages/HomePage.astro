@@ -230,8 +230,8 @@ const stats = [
     </section>
 
     <section class="service-runway relative border-b border-border" data-service-highlights>
-      <div class="service-sticky max-w-6xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-14">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div class="service-sticky max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
           <div>
             <h2 
               class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
@@ -255,7 +255,7 @@ const stats = [
             {copy.viewServices}
           </a>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3" data-service-grid>
+        <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-3 flex-1 min-h-0" data-service-grid>
           {
             serviceHighlights.map((s) => {
               const Icon = s.icon;
@@ -263,14 +263,14 @@ const stats = [
                 <a
                   href={localePath(lang, "/services")}
                   data-service-card
-                  class="group text-left flex gap-4 p-4 outline outline-black rounded-xs bg-card hover:border-primary/30 hover:shadow-sm transition-[border-color,box-shadow]"
+                  class="group text-left flex items-center gap-4 p-4 sm:p-6 lg:p-7 outline outline-black rounded-xs bg-card hover:border-primary/30 hover:shadow-sm transition-[border-color,box-shadow]"
                 >
-                  <div class="w-9 h-9 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
-                    <Icon size={20} />
+                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
+                    <Icon size={22} />
                   </div>
                   <div class="min-w-0">
-                    <p class="text-sm font-medium text-foreground truncate">{s.label[lang]}</p>
-                    <p class="text-xs text-muted-foreground mt-0.5 leading-snug">{s.desc[lang]}</p>
+                    <p class="text-sm sm:text-base font-medium text-foreground truncate">{s.label[lang]}</p>
+                    <p class="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 leading-snug">{s.desc[lang]}</p>
                   </div>
                 </a>
               );
@@ -494,11 +494,11 @@ const stats = [
 
   .service-sticky {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: 3.5rem;
+    height: calc(100svh - 3.5rem);
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   @media (prefers-reduced-motion: reduce) {
