@@ -119,6 +119,7 @@ const T = {
     "contact.platformTitle": "Freelance Platforms",
     "contact.platformDesc": "Prefer hiring through a platform with escrow and structured contracts?",
     "footer.role": "Fullstack Web Developer",
+    "footer.backToTop": "Back to top",
     "footer.copyright": "All rights reserved.",
   },
   id: {
@@ -237,6 +238,7 @@ const T = {
     "contact.platformTitle": "Platform Freelance",
     "contact.platformDesc": "Lebih nyaman hire lewat platform dengan sistem escrow dan kontrak terstruktur?",
     "footer.role": "Fullstack Web Developer",
+    "footer.backToTop": "Kembali ke atas",
     "footer.copyright": "All rights reserved.",
   },
 } as const;

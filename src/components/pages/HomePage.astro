@@ -33,91 +33,44 @@ const testimonials = (await getCollection("testimonials")).sort(
 );
 const featuredProjects = projects.filter((p) => p.data.featured);
 
-const copy = {
-  en: {
-    greeting: "Hey, I'm",
-    name: "Andri Rahman Hakim",
-    role: "Fullstack Web Developer",
-    tagline: "I build web products that actually work — fast, secure, and built to last.",
-    sub: "15+ years of experience across startups, SMEs, agencies, and government institutions. Based in Jakarta, available worldwide.",
-    ctaPrimary: "Let's Talk",
-    ctaSecondary: "View My Work",
-    statsLabel: "By the numbers",
-    statYears: "Years of experience",
-    statProjects: "Projects delivered",
-    statClients: "Clients served",
-    statTech: "Technologies used",
-    techLabel: "Experienced using:",
-    whatTitle: "What I Do",
-    whatDesc: "From idea to deployment — I cover the full stack.",
-    featuredTitle: "Featured Work",
-    featuredDesc: "A handful of projects across different industries and challenges.",
-    viewAllProj: "View all projects →",
-    testimonialTitle: "What Clients Say",
-    openTitle: "Currently open for new projects",
-    openDesc: "Looking for a reliable developer for your next project? Let's start with a free 15-minute consultation.",
-    openBtn: "Start a conversation",
-    viewServices: "Explore services →",
-  },
-  id: {
-    greeting: "Halo, saya",
-    name: "Andri Rahman Hakim",
-    role: "Fullstack Web Developer",
-    tagline: "Saya bangun produk web yang benar-benar bekerja — cepat, aman, dan tahan lama.",
-    sub: "15+ tahun pengalaman lintas startup, UMKM, agency, dan instansi pemerintah. Berbasis di Jakarta, terbuka untuk klien di mana saja.",
-    ctaPrimary: "Mulai Bicara",
-    ctaSecondary: "Lihat Karya",
-    statsLabel: "Dalam angka",
-    statYears: "Tahun pengalaman",
-    statProjects: "Project selesai",
-    statClients: "Klien yang dilayani",
-    statTech: "Teknologi yang dikuasai",
-    techLabel: "Berpengalaman dengan:",
-    whatTitle: "Yang Saya Kerjakan",
-    whatDesc: "Dari ide sampai deployment — saya cover keseluruhan stack.",
-    featuredTitle: "Karya Pilihan",
-    featuredDesc: "Beberapa project lintas industri dan tantangan berbeda.",
-    viewAllProj: "Lihat semua project →",
-    testimonialTitle: "Kata Klien",
-    openTitle: "Sedang terbuka untuk project baru",
-    openDesc: "Cari developer yang bisa diandalkan untuk project berikutnya? Mulai dengan konsultasi gratis 15 menit.",
-    openBtn: "Mulai percakapan",
-    viewServices: "Jelajahi layanan →",
-  },
-}[lang];
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
 
-const serviceHighlights = [
-  {
-    icon: Globe,
-    label: { en: "Company Profile", id: "Company Profile" },
-    desc: { en: "Professional sites that convert", id: "Website yang mengkonversi" },
-  },
-  {
-    icon: Code2,
-    label: { en: "Web Application", id: "Web Application" },
-    desc: { en: "Custom systems built to scale", id: "Sistem custom yang scalable" },
-  },
-  {
-    icon: Server,
-    label: { en: "Server & DevOps", id: "Server & DevOps" },
-    desc: { en: "VPS setup, migration, CI/CD", id: "Setup VPS, migrasi, CI/CD" },
-  },
-  {
-    icon: ShieldCheck,
-    label: { en: "Security Audit", id: "Security Audit" },
-    desc: { en: "Bug fixing & OWASP review", id: "Bug fixing & review OWASP" },
-  },
-  {
-    icon: RefreshCw,
-    label: { en: "Maintenance", id: "Maintenance" },
-    desc: { en: "Monthly retainer & monitoring", id: "Retainer bulanan & monitoring" },
-  },
-  {
-    icon: Users,
-    label: { en: "Team Extension", id: "Team Extension" },
-    desc: { en: "Dedicated dev, part-time flex", id: "Developer dedicated, fleksibel" },
-  },
-];
+const copy = {
+  greeting: profileEntry.data.greeting[lang],
+  name: profileEntry.data.name[lang],
+  role: profileEntry.data.role[lang],
+  tagline: profileEntry.data.tagline[lang],
+  sub: profileEntry.data.sub[lang],
+  ctaPrimary: profileEntry.data.ctaPrimary[lang],
+  ctaSecondary: profileEntry.data.ctaSecondary[lang],
+  statsLabel: profileEntry.data.statsLabel[lang],
+  statYears: profileEntry.data.statYears[lang],
+  statProjects: profileEntry.data.statProjects[lang],
+  statClients: profileEntry.data.statClients[lang],
+  statTech: profileEntry.data.statTech[lang],
+  techLabel: profileEntry.data.techLabel[lang],
+  whatTitle: profileEntry.data.whatTitle[lang],
+  whatDesc: profileEntry.data.whatDesc[lang],
+  featuredTitle: profileEntry.data.featuredTitle[lang],
+  featuredDesc: profileEntry.data.featuredDesc[lang],
+  viewAllProj: profileEntry.data.viewAllProj[lang],
+  testimonialTitle: profileEntry.data.testimonialTitle[lang],
+  openTitle: profileEntry.data.openTitle[lang],
+  openDesc: profileEntry.data.openDesc[lang],
+  openBtn: profileEntry.data.openBtn[lang],
+  viewServices: profileEntry.data.viewServices[lang],
+};
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const serviceIcons = {
+  Globe,
+  Code2,
+  Server,
+  ShieldCheck,
+  RefreshCw,
+  Users,
+};
 
 const stats = [
   { value: 15, suffix: "+", label: copy.statYears, delay: 0 },
@@ -141,7 +94,7 @@ const stats = [
       </div>
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
         <div 
-          class="logo-stage sticky top-0 w-full" 
+          class="logo-stage sticky top-0 w-full opacity-0" 
           data-logo-stage 
           data-reveal-y="-70" 
           data-reveal
@@ -159,32 +112,29 @@ const stats = [
           <div class="flex flex-col md:flex-row justify-between">
             <div class="flex flex-col gap-1">
               <p 
-                class="self-stretch font-normal font-['Consolas'] leading-8"
+                class="self-stretch font-normal font-['Consolas'] leading-8 opacity-0"
                 data-reveal-x="-40"
                 data-reveal="0.5"
               >
                 {copy.greeting}
               </p>
               <h1
-                class="text-4xl lg:text-5xl font-semibold text-foreground text-shadow-lg leading-[1.1] tracking-tight"
+                class="text-4xl lg:text-5xl font-semibold text-foreground text-shadow-lg leading-[1.1] tracking-tight opacity-0"
                 data-reveal-y="-40"
                 data-reveal="0.5"
               >
                 {copy.name}
               </h1>
               <p 
-                class="text-lg sm:text-xl text-primary text-shadow-lg font-medium" 
+                class="text-lg sm:text-xl text-primary text-shadow-lg font-medium opacity-0" 
                 data-reveal="0.7"
               >
                 {copy.role}
               </p>
             </div>
             <div class="flex flex-col gap-2">
-              <!-- <p class="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl mb-3">
-                {copy.tagline}
-              </p>
-              <p class="text-sm text-muted-foreground leading-relaxed max-w-xl mb-10">{copy.sub}</p> -->
               <div 
+                class="opacity-0"
                 data-reveal-y="-40"
                 data-reveal="0.7"
               >
@@ -193,14 +143,14 @@ const stats = [
               <div class="flex flex-col sm:flex-row gap-3">
                 <a
                   href={localePath(lang, "/contact")}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors outline outline-black"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500 hover:shadow-md opacity-0"
                   data-reveal="1"
                 >
                   {copy.ctaPrimary} <ArrowRight size={15} className="inline" />
                 </a>
                 <a
                   href={localePath(lang, "/projects")}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs border border-border text-foreground text-sm font-medium hover:bg-muted transition-colors outline outline-black"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs border border-black dark:border-slate-500 text-foreground text-sm font-medium hover:bg-muted transition-colors hover:shadow-md opacity-0"
                   data-reveal="1.2"
                 >
                   {copy.ctaSecondary} <ExternalLink size={15} className="inline" />
@@ -208,7 +158,7 @@ const stats = [
               </div>
             </div>
           </div>
-          <div class="mt-12" data-reveal="1.4">
+          <div class="mt-12 opacity-0" data-reveal="1.4">
             <TechStackMarquee title={copy.techLabel}/>
           </div>
         </div>
@@ -231,46 +181,38 @@ const stats = [
 
     <section class="service-runway relative border-b border-border" data-service-highlights>
       <div class="service-sticky max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 sm:gap-4 mb-4 sm:mb-6">
-          <div>
-            <h2 
-              class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
-              data-reveal-y="-40"
-              data-reveal="0.5"
-            >
-              {copy.whatTitle}
-            </h2>
-            <p 
-              class="text-sm text-muted-foreground"
-              data-reveal="0.6"
-            >
-              {copy.whatDesc}
-            </p>
-          </div>
-          <a
-            href={localePath(lang, "/services")}
-            class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
+        <div class="text-center mb-4 sm:mb-6">
+          <h2 
+            class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
+            data-reveal-y="-40"
+            data-reveal="0.5"
+          >
+            {copy.whatTitle}
+          </h2>
+          <p 
+            class="text-sm text-muted-foreground"
             data-reveal="0.6"
           >
-            {copy.viewServices}
-          </a>
+            {copy.whatDesc}
+          </p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-3 flex-1 min-h-0" data-service-grid>
           {
-            serviceHighlights.map((s) => {
-              const Icon = s.icon;
+            services.map((svc) => {
+              const Icon = serviceIcons[svc.data.icon] ?? Globe;
+              const detailHref = localePath(lang, `/services/${svc.id}/`);
               return (
                 <a
-                  href={localePath(lang, "/services")}
+                  href={detailHref}
                   data-service-card
-                  class="group text-left flex items-center gap-4 p-4 sm:p-6 lg:p-7 outline outline-black rounded-xs bg-card hover:border-primary/30 hover:shadow-sm transition-[border-color,box-shadow]"
+                  class="group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 border border-black dark:border-slate-500 rounded-xs bg-card hover:shadow-md transition-[border-color,box-shadow]"
                 >
                   <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
                     <Icon size={22} />
                   </div>
-                  <div class="min-w-0">
-                    <p class="text-sm sm:text-base font-medium text-foreground truncate">{s.label[lang]}</p>
-                    <p class="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 leading-snug">{s.desc[lang]}</p>
+                  <div class="min-w-0 text-center">
+                    <p class="text-sm sm:text-base font-medium text-foreground truncate">{bl(svc.data.name, lang)}</p>
+                    <p class="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 leading-snug">{bl(svc.data.description, lang)}</p>
                   </div>
                 </a>
               );
@@ -310,7 +252,7 @@ const stats = [
           {
             featuredProjects.map((proj, i) => (
               <article 
-                class="group flex flex-col outline outline-black rounded-xs overflow-hidden bg-card hover:shadow-md transition-shadow"
+                class="group flex flex-col border border-black dark:border-slate-500 rounded-xs overflow-hidden bg-card hover:shadow-md transition-shadow"
                 data-reveal={0.7 + i * 0.1}
               >
                 <div class="relative overflow-hidden bg-muted aspect-video">
@@ -380,7 +322,7 @@ const stats = [
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {
             testimonials.map((tm, ii) => (
-              <div class="flex flex-col p-5 outline outline-black rounded-xs bg-card" data-reveal={0.7 + ii * 0.1}>
+              <div class="flex flex-col p-5 hover:shadow-md border border-black dark:border-slate-500 rounded-xs bg-card" data-reveal={0.7 + ii * 0.1}>
                 <div class="flex gap-0.5 mb-4">
                   {Array.from({ length: tm.data.rating }).map((_, i) => (
                     <Star key={i} size={13} className="text-primary fill-primary" />
@@ -432,14 +374,14 @@ const stats = [
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
               href={localePath(lang, "/contact")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors outline outline-black"
+              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500 hover:shadow-md"
               data-reveal="0.6"
             >
               {copy.openBtn} <ArrowRight size={15} className="inline" />
             </a>
             <a
               href={localePath(lang, "/services")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors outline outline-black"
+              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors border border-black dark:border-slate-500 hover:shadow-md"
               data-reveal="0.8"
             >
               {t("btn.viewServices")} <ExternalLink size={15} className="inline" />

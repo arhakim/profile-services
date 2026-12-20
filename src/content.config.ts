@@ -150,6 +150,36 @@ const site = defineCollection({
   }),
 });
 
+// Single entry holding the personal profile copy shown on the homepage.
+const profile = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/profile' }),
+  schema: z.object({
+    greeting: localized,
+    name: localized,
+    role: localized,
+    tagline: localized,
+    sub: localized,
+    ctaPrimary: localized,
+    ctaSecondary: localized,
+    statsLabel: localized,
+    statYears: localized,
+    statProjects: localized,
+    statClients: localized,
+    statTech: localized,
+    techLabel: localized,
+    whatTitle: localized,
+    whatDesc: localized,
+    featuredTitle: localized,
+    featuredDesc: localized,
+    viewAllProj: localized,
+    testimonialTitle: localized,
+    openTitle: localized,
+    openDesc: localized,
+    openBtn: localized,
+    viewServices: localized,
+  }),
+});
+
 export const collections = {
   services,
   'long-term-services': longTermServices,
@@ -159,5 +189,6 @@ export const collections = {
   experiences,
   'global-faqs': globalFaqs,
   pages,
+  profile,
   site,
 };
