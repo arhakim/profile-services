@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
-import TechStackMarquee from "../TechStackMarquee.astro";
+import TechStackMarquee from "../islands/TechStackMarquee";
 import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -36,6 +36,10 @@ const featuredProjects = projects.filter((p) => p.data.featured);
 const profileEntry = await getEntry("profile", "profile");
 if (!profileEntry) throw new Error("Missing profile content entry");
 
+const skillsEntry = await getEntry("skills", "tech-stacks");
+if (!skillsEntry) throw new Error("Missing skills/tech-stacks content entry");
+const techIcons = skillsEntry.data.techStack.flatMap((group) => group.items);
+
 const copy = {
   greeting: profileEntry.data.greeting[lang],
   name: profileEntry.data.name[lang],
@@ -46,8 +50,11 @@ const copy = {
   ctaSecondary: profileEntry.data.ctaSecondary[lang],
   statsLabel: profileEntry.data.statsLabel[lang],
   statYears: profileEntry.data.statYears[lang],
+  statYearsValue: profileEntry.data.statYearsValue[lang],
   statProjects: profileEntry.data.statProjects[lang],
+  statProjectsValue: profileEntry.data.statProjectsValue[lang],
   statClients: profileEntry.data.statClients[lang],
+  statClientsValue: profileEntry.data.statClientsValue[lang],
   statTech: profileEntry.data.statTech[lang],
   techLabel: profileEntry.data.techLabel[lang],
   whatTitle: profileEntry.data.whatTitle[lang],
@@ -73,9 +80,9 @@ const serviceIcons = {
 };
 
 const stats = [
-  { value: 15, suffix: "+", label: copy.statYears, delay: 0 },
-  { value: 80, suffix: "+", label: copy.statProjects, delay: 100 },
-  { value: 30, suffix: "+", label: copy.statClients, delay: 200 },
+  { value: Number(copy.statYearsValue), suffix: "+", label: copy.statYears, delay: 0 },
+  { value: Number(copy.statProjectsValue), suffix: "+", label: copy.statProjects, delay: 100 },
+  { value: Number(copy.statClientsValue), suffix: "+", label: copy.statClients, delay: 200 },
 ];
 ---
 
@@ -159,7 +166,7 @@ const stats = [
             </div>
           </div>
           <div class="mt-12 opacity-0" data-reveal="1.4">
-            <TechStackMarquee title={copy.techLabel}/>
+            <TechStackMarquee title={copy.techLabel} icons={techIcons} client:visible />
           </div>
         </div>
       </div>

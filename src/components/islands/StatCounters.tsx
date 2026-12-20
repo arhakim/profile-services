@@ -51,9 +51,17 @@ function StatCounter({ value, suffix = "", label, delay = 0 }: StatItem) {
   );
 }
 
-export default function StatCounters({ stats }: { stats: StatItem[] }) {
+export default function StatCounters({
+  stats,
+  className,
+}: {
+  stats: StatItem[];
+  className?: string;
+}) {
   return (
-    <div className="flex flex-row justify-around gap-8 sm:gap-12">
+    <div
+      className={`flex flex-row justify-around gap-8 sm:gap-12${className ? ` ${className}` : ""}`}
+    >
       {stats.map((stat) => (
         <StatCounter key={stat.label} {...stat} />
       ))}

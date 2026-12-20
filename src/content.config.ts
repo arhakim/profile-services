@@ -9,6 +9,7 @@ const localizedList = z.object({
   en: z.array(z.string()),
   id: z.array(z.string()),
 });
+const localizedNumber = z.object({ en: z.number(), id: z.number() });
 
 const pricingItem = z.object({
   label: localized,
@@ -159,12 +160,16 @@ const profile = defineCollection({
     role: localized,
     tagline: localized,
     sub: localized,
+    bio: localizedList,
     ctaPrimary: localized,
     ctaSecondary: localized,
     statsLabel: localized,
     statYears: localized,
+    statYearsValue: localizedNumber,
     statProjects: localized,
+    statProjectsValue: localizedNumber,
     statClients: localized,
+    statClientsValue: localizedNumber,
     statTech: localized,
     techLabel: localized,
     whatTitle: localized,
@@ -180,6 +185,28 @@ const profile = defineCollection({
   }),
 });
 
+// Grouped tech stack shown on the about page and in the homepage marquee.
+// Every item is an icon name pair (see `skills/tech-stacks.md`); `icon` and
+// `iconColor` are Iconify names resolved in the browser.
+const techStackItem = z.object({
+  name: z.string(),
+  icon: z.string(),
+  iconColor: z.string(),
+  color: z.string().optional(),
+});
+
+const skills = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/skills' }),
+  schema: z.object({
+    techStack: z.array(
+      z.object({
+        category: localized,
+        items: z.array(techStackItem),
+      }),
+    ),
+  }),
+});
+
 export const collections = {
   services,
   'long-term-services': longTermServices,
@@ -190,5 +217,6 @@ export const collections = {
   'global-faqs': globalFaqs,
   pages,
   profile,
+  skills,
   site,
 };
