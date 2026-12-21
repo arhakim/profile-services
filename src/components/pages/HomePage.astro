@@ -14,6 +14,7 @@ import {
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
 import TechStackMarquee from "../islands/TechStackMarquee";
+import SocialButtons from "../SocialButtons.astro";
 import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -41,32 +42,16 @@ if (!skillsEntry) throw new Error("Missing skills/tech-stacks content entry");
 const techIcons = skillsEntry.data.techStack.flatMap((group) => group.items);
 
 const copy = {
-  greeting: profileEntry.data.greeting[lang],
   name: profileEntry.data.name[lang],
   role: profileEntry.data.role[lang],
   tagline: profileEntry.data.tagline[lang],
   sub: profileEntry.data.sub[lang],
-  ctaPrimary: profileEntry.data.ctaPrimary[lang],
-  ctaSecondary: profileEntry.data.ctaSecondary[lang],
-  statsLabel: profileEntry.data.statsLabel[lang],
   statYears: profileEntry.data.statYears[lang],
-  statYearsValue: profileEntry.data.statYearsValue[lang],
+  statYearsValue: profileEntry.data.statYearsValue,
   statProjects: profileEntry.data.statProjects[lang],
-  statProjectsValue: profileEntry.data.statProjectsValue[lang],
+  statProjectsValue: profileEntry.data.statProjectsValue,
   statClients: profileEntry.data.statClients[lang],
-  statClientsValue: profileEntry.data.statClientsValue[lang],
-  statTech: profileEntry.data.statTech[lang],
-  techLabel: profileEntry.data.techLabel[lang],
-  whatTitle: profileEntry.data.whatTitle[lang],
-  whatDesc: profileEntry.data.whatDesc[lang],
-  featuredTitle: profileEntry.data.featuredTitle[lang],
-  featuredDesc: profileEntry.data.featuredDesc[lang],
-  viewAllProj: profileEntry.data.viewAllProj[lang],
-  testimonialTitle: profileEntry.data.testimonialTitle[lang],
-  openTitle: profileEntry.data.openTitle[lang],
-  openDesc: profileEntry.data.openDesc[lang],
-  openBtn: profileEntry.data.openBtn[lang],
-  viewServices: profileEntry.data.viewServices[lang],
+  statClientsValue: profileEntry.data.statClientsValue,
 };
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
@@ -123,7 +108,7 @@ const stats = [
                 data-reveal-x="-40"
                 data-reveal="0.5"
               >
-                {copy.greeting}
+                {t("home.greeting")}
               </p>
               <h1
                 class="text-4xl lg:text-5xl font-semibold text-foreground text-shadow-lg leading-[1.1] tracking-tight opacity-0"
@@ -147,26 +132,11 @@ const stats = [
               >
                 <StatCounters stats={stats} client:visible />
               </div>
-              <div class="flex flex-col sm:flex-row gap-3">
-                <a
-                  href={localePath(lang, "/contact")}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500 hover:shadow-md opacity-0"
-                  data-reveal="1"
-                >
-                  {copy.ctaPrimary} <ArrowRight size={15} className="inline" />
-                </a>
-                <a
-                  href={localePath(lang, "/projects")}
-                  class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xs border border-black dark:border-slate-500 text-foreground text-sm font-medium hover:bg-muted transition-colors hover:shadow-md opacity-0"
-                  data-reveal="1.2"
-                >
-                  {copy.ctaSecondary} <ExternalLink size={15} className="inline" />
-                </a>
-              </div>
+              <SocialButtons class="justify-center opacity-0" data-reveal="1" />
             </div>
           </div>
           <div class="mt-12 opacity-0" data-reveal="1.4">
-            <TechStackMarquee title={copy.techLabel} icons={techIcons} client:visible />
+            <TechStackMarquee title={t("home.techStackTitle")} icons={techIcons} client:visible />
           </div>
         </div>
       </div>
@@ -194,13 +164,13 @@ const stats = [
             data-reveal-y="-40"
             data-reveal="0.5"
           >
-            {copy.whatTitle}
+            {t('home.servicesTitle')}
           </h2>
           <p 
             class="text-sm text-muted-foreground"
             data-reveal="0.6"
           >
-            {copy.whatDesc}
+            {t('home.servicesDesc')}
           </p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-3 flex-1 min-h-0" data-service-grid>
@@ -238,13 +208,13 @@ const stats = [
               data-reveal-y="-40"
               data-reveal="0.5"
             >
-              {copy.featuredTitle}
+              {t('home.featuredWorkTitle')}
             </h2>
             <p 
               class="text-sm text-muted-foreground"
               data-reveal="0.6"
             >
-              {copy.featuredDesc}
+              {t('home.featuredWorkDesc')}
             </p>
           </div>
           <a
@@ -252,7 +222,7 @@ const stats = [
             class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
             data-reveal="0.6"
           >
-            {copy.viewAllProj}
+            {t('btn.viewProjects')} <ArrowRight size={13} className="inline" />
           </a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -324,7 +294,7 @@ const stats = [
           data-reveal-y="-40"
           data-reveal="0.5"
         >
-          {copy.testimonialTitle}
+          {t('home.testimonialsTitle')}
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
           {
@@ -374,9 +344,9 @@ const stats = [
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
               </span>
-              {copy.openTitle}
+              {t('cta.openTitle')}
             </div>
-            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2" data-reveal="0.4">{copy.openDesc}</h2>
+            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2" data-reveal="0.4">{t('cta.openDesc')}</h2>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 shrink-0">
             <a
@@ -384,7 +354,7 @@ const stats = [
               class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500 hover:shadow-md"
               data-reveal="0.6"
             >
-              {copy.openBtn} <ArrowRight size={15} className="inline" />
+              {t('btn.conversation')} <ArrowRight size={15} className="inline" />
             </a>
             <a
               href={localePath(lang, "/services")}

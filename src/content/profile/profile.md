@@ -1,7 +1,4 @@
 ---
-greeting:
-  en: "Hey, I'm"
-  id: "Halo, saya"
 name:
   en: "Andri Rahman Hakim"
   id: "Andri Rahman Hakim"
@@ -23,67 +20,16 @@ bio:
     - "Saya seorang fullstack web developer dengan 15+ tahun pengalaman membangun dan memaintain aplikasi web — dari landing page sederhana sampai sistem enterprise yang dipakai ribuan pengguna setiap hari."
     - "Karir saya dimulai di era PHP murni dan jQuery, berkembang melalui berbagai shift teknologi, dan sekarang bekerja terutama dengan Laravel, Vue, React, dan Node.js. Saya percaya bahwa kode yang baik bukan hanya yang berjalan, tapi yang gampang dipahami, dimodifikasi, dan dipelihara oleh tim ke depannya."
     - "Selain development, saya kerap berperan sebagai technical advisor untuk startup dan UMKM — membantu mereka memilih stack yang tepat, mendesain arsitektur yang scalable, dan membangun pondasi teknis yang kuat sejak awal."
-ctaPrimary:
-  en: "Let's Talk"
-  id: "Mulai Bicara"
-ctaSecondary:
-  en: "View My Work"
-  id: "Lihat Karya"
-statsLabel:
-  en: "By the numbers"
-  id: "Dalam angka"
-statYearsValue:
-  en: 15
-  id: 15
+statYearsValue: 15
 statYears:
   en: "Years of experience"
   id: "Tahun pengalaman"
-statProjectsValue:
-  en: 50
-  id: 50
+statProjectsValue: 50
 statProjects:
   en: "Projects delivered"
   id: "Project selesai"
-statClientsValue:
-  en: 20
-  id: 20
+statClientsValue: 20
 statClients:
   en: "Clients served"
   id: "Klien yang dilayani"
-statTech:
-  en: "Technologies used"
-  id: "Teknologi yang dikuasai"
-techLabel:
-  en: "Experienced using:"
-  id: "Berpengalaman dengan:"
-whatTitle:
-  en: "What I Do"
-  id: "Yang Saya Kerjakan"
-whatDesc:
-  en: "From idea to deployment — I cover the full stack."
-  id: "Dari ide sampai deployment — saya cover keseluruhan stack."
-featuredTitle:
-  en: "Featured Work"
-  id: "Karya Pilihan"
-featuredDesc:
-  en: "A handful of projects across different industries and challenges."
-  id: "Beberapa project lintas industri dan tantangan berbeda."
-viewAllProj:
-  en: "View all projects →"
-  id: "Lihat semua project →"
-testimonialTitle:
-  en: "What Clients Say"
-  id: "Kata Klien"
-openTitle:
-  en: "Currently open for new projects"
-  id: "Sedang terbuka untuk project baru"
-openDesc:
-  en: "Looking for a reliable developer for your next project?"
-  id: "Cari developer yang bisa diandalkan untuk project berikutnya?"
-openBtn:
-  en: "Start a conversation"
-  id: "Mulai percakapan"
-viewServices:
-  en: "Explore services →"
-  id: "Jelajahi layanan →"
 ---
