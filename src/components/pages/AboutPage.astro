@@ -100,8 +100,8 @@ const stats = [
               data-reveal="0.4"
             >
               {
-                copy.bio.map((p) => (
-                  <p>{p}</p>
+                copy.bio.map((p, i) => (
+                  <p class="text-justify" data-reveal={0.4 + i * 0.1}>{p}</p>
                 ))
               }
             </div>
@@ -138,7 +138,7 @@ const stats = [
                 <div class="flex flex-wrap gap-1.5">
                   {group.items.map((item, i) => (
                     <span 
-                      class="px-2.5 py-1 rounded-xs bg-muted text-xs text-foreground font-medium border border-border"
+                      class="stack-chip px-2.5 py-1 rounded-xs bg-muted text-xs text-foreground font-medium border border-border dark:border-slate-500 cursor-default select-none transition-[translate,scale,rotate,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-safe:hover:-translate-y-1 motion-safe:hover:scale-105 motion-safe:hover:-rotate-2 hover:z-10 hover:bg-accent hover:text-accent-foreground hover:border-primary/40 dark:hover:border-primary/40 hover:shadow-md"
                       data-reveal={0.9 + g * 0.1 + i * 0.05}>
                       {item.name}
                     </span>
@@ -242,14 +242,14 @@ const stats = [
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={localePath(lang, "/services")}
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500"
             data-reveal="2.0"
           >
             {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
           </a>
           <a
             href="/contact"
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
             data-reveal="2.1"
           >
             <MessageCircle size={15} className="inline" /> {t("btn.contact")}
@@ -259,3 +259,37 @@ const stats = [
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  /* Sheen that sweeps across a stack chip on hover. Uses the individual
+     `translate` property so it never collides with GSAP's reveal transform. */
+  .stack-chip {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stack-chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 20%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 80%
+    );
+    translate: -120% 0;
+    transition: translate 0.5s ease;
+    pointer-events: none;
+  }
+
+  .stack-chip:hover::after {
+    translate: 120% 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stack-chip::after {
+      display: none;
+    }
+  }
+</style>
