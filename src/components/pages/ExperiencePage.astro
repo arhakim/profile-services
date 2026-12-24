@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from "astro:content";
 import { ArrowRight, Download, TrendingUp, Zap } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import StatCounters from "../islands/StatCounters";
 import ExperienceTimeline, { type ExperienceItem } from "../islands/ExperienceTimeline";
 import { makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
@@ -15,6 +16,9 @@ const t = makeT(lang);
 
 const seoEntry = await getEntry("pages", "experience");
 if (!seoEntry) throw new Error("Missing pages/experience content entry");
+
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
 
 const experiences = (await getCollection("experiences")).sort(
   (a, b) => a.data.order - b.data.order,
@@ -33,17 +37,26 @@ const items: ExperienceItem[] = experiences.map((exp) => ({
   tech: exp.data.tech,
 }));
 
+const copy = {
+  statYearsValue: profileEntry.data.statYearsValue,
+  statYears: profileEntry.data.statYears[lang],
+  statProjects: profileEntry.data.statProjects[lang],
+  statProjectsValue: profileEntry.data.statProjectsValue,
+  statClients: profileEntry.data.statClients[lang],
+  statClientsValue: profileEntry.data.statClientsValue,
+}
+
 const labels = {
   active: t("badge.active"),
   whatDone: t("exp.whatDone"),
   techStack: t("exp.techStack"),
 };
 
-const careerStats = [
-  { value: "15+", label: t("exp.careerYears") },
-  { value: "4", label: t("exp.careerCompanies") },
-  { value: "80+", label: t("exp.careerProjects") },
-  { value: "2018", label: t("exp.careerFreelance") },
+const stats = [
+  { value: Number(copy.statYearsValue), suffix: "+", label: copy.statYears, delay: 0 },
+  { value: Number(copy.statProjectsValue), suffix: "+", label: copy.statProjects, delay: 100 },
+  { value: Number(copy.statClientsValue), suffix: "+", label: copy.statClients, delay: 200 },
+  { value: experiences.length, suffix: "+", label: t("exp.careerCompanies"), delay: 300 },
 ];
 
 const skillGroups = [
@@ -111,33 +124,37 @@ const skillGroups = [
   <div>
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
-        <div class="flex items-center gap-2 mb-4">
+        <div 
+          class="flex items-center gap-2 mb-4 opacity-0" 
+          data-reveal="0.2" 
+          data-reveal-y="-30"
+        >
           <TrendingUp size={15} className="text-primary" />
           <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
             {t("exp.label")}
           </span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3">
+        <h1 
+          class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3"
+          data-reveal="0.4"
+        >
           {t("exp.title")}
         </h1>
-        <p class="text-sm text-muted-foreground leading-relaxed max-w-xl">{t("exp.desc")}</p>
+        <p 
+          class="text-sm text-muted-foreground leading-relaxed max-w-xl"
+          data-reveal="0.6"
+        >
+          {t("exp.desc")}
+        </p>
       </div>
     </section>
 
     <section class="border-b border-border bg-secondary">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8">
-        <div
-          class="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-border border border-border rounded-lg overflow-hidden bg-card"
-        >
-          {
-            careerStats.map((s) => (
-              <div class="px-6 py-5">
-                <p class="text-2xl font-semibold text-foreground tracking-tight">{s.value}</p>
-                <p class="text-xs text-muted-foreground mt-0.5">{s.label}</p>
-              </div>
-            ))
-          }
-        </div>
+      <div 
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-8"
+        data-reveal="0.8"
+      >
+        <StatCounters stats={stats} client:visible />
       </div>
     </section>
 
