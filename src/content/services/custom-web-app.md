@@ -1,6 +1,7 @@
 ---
 order: 2
 popular: true
+featured: true
 icon: Code2
 name:
   en: "Custom Web Application"

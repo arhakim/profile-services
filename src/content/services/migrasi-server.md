@@ -1,6 +1,7 @@
 ---
 order: 3
 popular: false
+featured: true
 icon: Server
 name:
   en: "Server Migration & Setup"

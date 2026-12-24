@@ -1,6 +1,7 @@
 ---
 order: 1
 popular: true
+featured: true
 icon: Globe
 name:
   en: "Company Profile Website"

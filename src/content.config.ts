@@ -22,6 +22,7 @@ const services = defineCollection({
   schema: z.object({
     order: z.number(),
     popular: z.boolean().default(false),
+    featured: z.boolean().default(false),
     icon: z.enum(['Globe', 'Code2', 'Server', 'ShieldCheck', 'RefreshCw', 'Users']),
     name: localized,
     description: localized,

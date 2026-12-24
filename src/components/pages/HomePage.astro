@@ -55,6 +55,13 @@ const copy = {
 };
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+// Only featured services appear in the homepage bento, which is tuned for 5 cards.
+const bentoServices = services.filter((svc) => svc.data.featured);
+const isBento = bentoServices.length === 5;
+const serviceGridClass = isBento
+  ? "grid grid-cols-1 auto-rows-fr md:grid-cols-4 md:grid-rows-2 gap-3 flex-1 min-h-0"
+  : "grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-3 flex-1 min-h-0";
+const bentoSpans = ["md:col-span-2 md:row-span-2", "", "", "", ""];
 const serviceIcons = {
   Globe,
   Code2,
@@ -173,23 +180,26 @@ const stats = [
             {t('home.servicesDesc')}
           </p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-3 flex-1 min-h-0" data-service-grid>
+        <div class={serviceGridClass} data-service-grid>
           {
-            services.map((svc) => {
+            bentoServices.map((svc, i) => {
               const Icon = serviceIcons[svc.data.icon] ?? Globe;
               const detailHref = localePath(lang, `/services/${svc.id}/`);
+              const isFeature = isBento && i === 0;
               return (
                 <a
                   href={detailHref}
                   data-service-card
-                  class="group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 border border-black dark:border-slate-500 rounded-xs bg-card hover:shadow-md transition-[border-color,box-shadow]"
+                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-black dark:border-slate-500 rounded-xs bg-card hover:shadow-md transition-[border-color,box-shadow] ${
+                    isBento ? `w-full justify-center ${bentoSpans[i] ?? ""}` : ""
+                  } ${isFeature ? "md:p-7 lg:p-8" : ""}`}
                 >
-                  <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors">
-                    <Icon size={22} />
+                  <div class={`w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors ${isFeature ? "md:w-14 md:h-14" : ""}`}>
+                    <Icon size={isFeature ? 26 : 22} />
                   </div>
                   <div class="min-w-0 text-center">
-                    <p class="text-sm sm:text-base font-medium text-foreground truncate">{bl(svc.data.name, lang)}</p>
-                    <p class="text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 leading-snug">{bl(svc.data.description, lang)}</p>
+                    <p class={`text-sm sm:text-base font-medium text-foreground ${isBento ? "break-words" : "truncate"} ${isFeature ? "md:text-lg lg:text-xl" : ""}`}>{bl(svc.data.name, lang)}</p>
+                    <p class={`text-xs sm:text-sm text-muted-foreground mt-0.5 sm:mt-1 leading-snug ${isFeature ? "md:text-base md:mt-2" : ""}`}>{bl(svc.data.description, lang)}</p>
                   </div>
                 </a>
               );

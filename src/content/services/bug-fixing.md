@@ -1,6 +1,7 @@
 ---
 order: 4
 popular: false
+featured: true
 icon: ShieldCheck
 name:
   en: "Bug Fixing & Security Audit"

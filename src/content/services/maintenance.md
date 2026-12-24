@@ -1,6 +1,7 @@
 ---
 order: 5
 popular: false
+featured: true
 icon: RefreshCw
 name:
   en: "Monthly Maintenance & Retainer"
