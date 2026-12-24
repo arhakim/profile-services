@@ -20,6 +20,9 @@ if (!seoEntry) throw new Error("Missing pages/experience content entry");
 const profileEntry = await getEntry("profile", "profile");
 if (!profileEntry) throw new Error("Missing profile content entry");
 
+const skillsEntry = await getEntry("skills", "skill-groups");
+if (!skillsEntry) throw new Error("Missing skills/skill-groups content entry");
+
 const experiences = (await getCollection("experiences")).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -59,59 +62,10 @@ const stats = [
   { value: experiences.length, suffix: "+", label: t("exp.careerCompanies"), delay: 300 },
 ];
 
-const skillGroups = [
-  {
-    title: { en: "Web Development", id: "Web Development" },
-    items: {
-      en: [
-        "Fullstack: from database design to UI",
-        "REST API design & documentation",
-        "Performance optimization & profiling",
-        "Legacy code refactoring & modernization",
-      ],
-      id: [
-        "Fullstack: dari desain database hingga UI",
-        "REST API design & dokumentasi",
-        "Performance optimization & profiling",
-        "Legacy code refactoring & modernisasi",
-      ],
-    },
-  },
-  {
-    title: { en: "DevOps & Infrastructure", id: "DevOps & Infrastruktur" },
-    items: {
-      en: [
-        "Linux VPS setup & hardening",
-        "Web server: NGINX, Caddy, Apache",
-        "CI/CD pipeline with GitHub Actions",
-        "Docker & container deployment",
-      ],
-      id: [
-        "Setup & hardening VPS Linux",
-        "Web server: NGINX, Caddy, Apache",
-        "CI/CD pipeline dengan GitHub Actions",
-        "Docker & container deployment",
-      ],
-    },
-  },
-  {
-    title: { en: "Collaboration & Leadership", id: "Kolaborasi & Leadership" },
-    items: {
-      en: [
-        "Mentoring junior developers",
-        "Technical scoping & project estimation",
-        "Working in agile/sprint teams",
-        "Technical communication to non-technical stakeholders",
-      ],
-      id: [
-        "Mentoring junior developer",
-        "Technical scoping & estimasi proyek",
-        "Kerja dalam tim agile/sprint",
-        "Komunikasi teknis ke non-teknis",
-      ],
-    },
-  },
-].map((g) => ({ title: g.title[lang], items: g.items[lang] }));
+const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
+  title: g.title[lang],
+  items: g.items[lang],
+}));
 ---
 
 <BaseLayout
@@ -125,7 +79,7 @@ const skillGroups = [
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
         <div 
-          class="flex items-center gap-2 mb-4 opacity-0" 
+          class="flex items-center gap-2 mb-4" 
           data-reveal="0.2" 
           data-reveal-y="-30"
         >
@@ -158,22 +112,41 @@ const skillGroups = [
       </div>
     </section>
 
-    <section class="border-b border-border">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-        <ExperienceTimeline experiences={items} lang={lang} labels={labels} client:visible />
+    <section
+      class="experience-runway relative border-b border-border"
+      data-experience-runway
+      style={`--experience-scroll: ${items.length * 80}svh`}
+    >
+      <div
+        class="experience-sticky sticky top-0 flex h-svh overflow-hidden pt-14 pb-1 sm:pb-2 lg:pb-6"
+        data-experience-sticky
+        data-reveal="1.0"
+      >
+        <div
+          class="experience-viewport my-auto w-full max-w-6xl max-h-full mx-auto px-5 sm:px-8 overflow-y-auto"
+          data-experience-viewport
+        >
+          <ExperienceTimeline experiences={items} lang={lang} labels={labels} client:visible />
+        </div>
       </div>
     </section>
 
     <section class="border-b border-border bg-secondary">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-        <div class="flex items-center gap-2 mb-8">
+        <div 
+          class="flex items-center gap-2 mb-8"
+          data-reveal="1.2"
+        >
           <Zap size={15} className="text-primary" />
           <h2 class="text-base font-semibold text-foreground">{t("exp.skillsTitle")}</h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {
-            skillGroups.map((group) => (
-              <div class="p-5 rounded-lg border border-border bg-card">
+            skillGroups.map((group, i) => (
+              <div 
+                class="p-5 rounded-lg border border-border bg-card"
+                data-reveal={1.3 + i * 0.1}
+              >
                 <p class="text-sm font-semibold text-foreground mb-3">{group.title}</p>
                 <ul class="space-y-2">
                   {group.items.map((item) => (
@@ -192,21 +165,31 @@ const skillGroups = [
 
     <section class="bg-accent">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("exp.ctaTitle")}</h2>
-        <p class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed">
+        <h2 
+          class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
+          data-reveal="1.5"
+        >
+          {t("exp.ctaTitle")}
+        </h2>
+        <p 
+          class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
+          data-reveal="1.6"
+        >
           {t("exp.ctaDesc")}
         </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={localePath(lang, "/services")}
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            data-reveal="1.7"
           >
             {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
           </a>
           <a
             href="/resume-andri-rahman-hakim.pdf"
             download
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            data-reveal="1.8"
           >
             <Download size={15} className="inline" /> {t("btn.downloadResume")}
           </a>
@@ -215,3 +198,48 @@ const skillGroups = [
     </section>
   </div>
 </BaseLayout>
+
+<style>
+  /* One extra viewport for the pinned timeline plus 80svh of scroll per experience. */
+  .experience-runway {
+    height: calc(100svh + var(--experience-scroll, 0svh));
+  }
+
+  .experience-viewport {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent) transparent;
+  }
+
+  .experience-viewport::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .experience-viewport::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .experience-viewport::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+    border-radius: 999px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .experience-runway {
+      height: auto;
+    }
+
+    .experience-sticky {
+      position: static;
+      height: auto;
+      overflow: visible;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    .experience-viewport {
+      max-height: none;
+      overflow: visible;
+    }
+  }
+</style>

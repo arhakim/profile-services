@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building2, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { bl, bla, type BLA, type BL, type Lang } from "../../lib/i18n";
 
@@ -21,6 +23,13 @@ export interface ExperienceLabels {
   techStack: string;
 }
 
+const PANEL_DURATION = 0.45;
+const PANEL_EASE = "power2.inOut";
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export default function ExperienceTimeline({
   experiences,
   lang,
@@ -30,49 +39,210 @@ export default function ExperienceTimeline({
   lang: Lang;
   labels: ExperienceLabels;
 }) {
-  const [expandedId, setExpandedId] = useState<string | null>(experiences[0]?.company ?? null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const mountedRef = useRef(false);
+  const total = experiences.length;
+
+  // Animate the detail panels and the active dot whenever the active item changes.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
+    const activeDot = root.querySelector<HTMLElement>(`[data-experience-dot="${activeIndex}"]`);
+
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      if (prefersReducedMotion()) return;
+      panels.forEach((panel, i) => {
+        const open = i === activeIndex;
+        gsap.set(panel, { height: open ? "auto" : 0, opacity: open ? 1 : 0 });
+      });
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      panels.forEach((panel) => {
+        gsap.killTweensOf(panel);
+        panel.style.removeProperty("height");
+        panel.style.removeProperty("opacity");
+      });
+      return;
+    }
+
+    panels.forEach((panel, i) => {
+      gsap.killTweensOf(panel);
+      const open = i === activeIndex;
+      gsap.to(panel, {
+        height: open ? panel.scrollHeight : 0,
+        opacity: open ? 1 : 0,
+        duration: PANEL_DURATION,
+        ease: PANEL_EASE,
+        onComplete: open ? () => gsap.set(panel, { height: "auto" }) : undefined,
+      });
+    });
+
+    if (activeDot) {
+      gsap.fromTo(
+        activeDot,
+        { scale: 0.9 },
+        { scale: 1, duration: 0.3, ease: "power2.out", clearProps: "transform" },
+      );
+    }
+  }, [activeIndex]);
+
+  // Tie the runway's scroll progress to the active experience and progress bar.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || total < 2 || prefersReducedMotion()) return;
+
+    const runway = root.closest<HTMLElement>("[data-experience-runway]");
+    if (!runway) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const indexAt = (progress: number) =>
+      Math.min(total - 1, Math.max(0, Math.floor(progress * total)));
+
+    const ctx = gsap.context(() => {
+      const trigger = ScrollTrigger.create({
+        trigger: runway,
+        start: "top top",
+        end: "bottom bottom",
+        onUpdate: (self) => setActiveIndex(indexAt(self.progress)),
+        onRefresh: (self) => setActiveIndex(indexAt(self.progress)),
+      });
+      scrollTriggerRef.current = trigger;
+      setActiveIndex(indexAt(trigger.progress));
+
+      const progressBar = root.querySelector<HTMLElement>("[data-experience-progress]");
+      if (progressBar) {
+        gsap.fromTo(
+          progressBar,
+          { scaleX: 0 },
+          {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: runway,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.25,
+            },
+          },
+        );
+      }
+    }, root);
+
+    return () => {
+      scrollTriggerRef.current = null;
+      ctx.revert();
+    };
+  }, [total]);
+
+  // Keep the active button visible in the horizontally-scrolling mobile nav.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+
+    const button = nav.querySelector<HTMLElement>(`[data-experience-nav="${activeIndex}"]`);
+    if (!button) return;
+
+    const navRect = nav.getBoundingClientRect();
+    const buttonRect = button.getBoundingClientRect();
+    const left =
+      nav.scrollLeft + buttonRect.left - navRect.left - (navRect.width - buttonRect.width) / 2;
+
+    nav.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [activeIndex]);
+
+  // If the pinned viewport overflows, start each newly active item from its top.
+  useEffect(() => {
+    const viewport = rootRef.current?.closest<HTMLElement>("[data-experience-viewport]");
+    if (!viewport || viewport.scrollHeight <= viewport.clientHeight) return;
+    viewport.scrollTo({ top: 0 });
+  }, [activeIndex]);
+
+  const selectExperience = (index: number) => {
+    const trigger = scrollTriggerRef.current;
+    if (!trigger || prefersReducedMotion()) {
+      setActiveIndex(index);
+      return;
+    }
+
+    const progress = (index + 0.5) / total;
+    window.scrollTo({
+      top: trigger.start + (trigger.end - trigger.start) * progress,
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <div className="flex flex-col lg:flex-row lg:gap-16 gap-8">
+    <div ref={rootRef} className="flex flex-col lg:flex-row gap-2 sm:gap-6 lg:gap-16">
       <div className="lg:w-56 shrink-0">
-        <p className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-3">
+        <p className="hidden lg:block text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-3">
           Timeline
         </p>
-        <nav className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
-          {experiences.map((exp) => (
-            <button
-              key={exp.company}
-              onClick={() => setExpandedId(expandedId === exp.company ? null : exp.company)}
-              className={`shrink-0 text-left px-3 py-2 rounded-md text-xs transition-colors ${
-                expandedId === exp.company
-                  ? "bg-accent text-primary font-medium"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
-              }`}
-            >
-              <span className="block font-mono text-[10px] mb-0.5 opacity-60">
-                {exp.period.split("–")[0].trim()}
-              </span>
-              <span className="block leading-tight">
-                {exp.company.length > 28 ? exp.company.slice(0, 26) + "…" : exp.company}
-              </span>
-            </button>
-          ))}
+        <nav
+          ref={navRef}
+          className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
+        >
+          {experiences.map((exp, i) => {
+            const isActive = i === activeIndex;
+            return (
+              <button
+                key={`${exp.company}-${i}`}
+                type="button"
+                data-experience-nav={i}
+                aria-current={isActive ? "step" : undefined}
+                onClick={() => selectExperience(i)}
+                className={`shrink-0 text-left px-3 py-1.5 lg:py-2 rounded-md text-xs transition-colors ${
+                  isActive
+                    ? "bg-accent text-primary font-medium"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                }`}
+              >
+                <span className="block font-mono text-[10px] mb-0.5 opacity-60">
+                  {exp.period.split("–")[0].trim()}
+                </span>
+                <span className="block leading-tight">
+                  {exp.company.length > 28 ? exp.company.slice(0, 26) + "…" : exp.company}
+                </span>
+              </button>
+            );
+          })}
         </nav>
+        <div className="motion-reduce:hidden mt-1.5 lg:mt-4 h-0.5 w-full overflow-hidden rounded-full bg-border">
+          <div
+            data-experience-progress
+            className="h-full w-full origin-left bg-primary"
+            style={{ transform: "scaleX(0)" }}
+          />
+        </div>
       </div>
 
-      <div className="flex-1 space-y-0">
+      <div className="flex-1 min-w-0">
         {experiences.map((exp, i) => {
-          const isOpen = expandedId === exp.company;
+          const isActive = i === activeIndex;
           const isLast = i === experiences.length - 1;
           return (
-            <div key={exp.company} className="flex gap-5 sm:gap-8">
-              <div className="flex flex-col items-center">
+            <div
+              key={`${exp.company}-${i}`}
+              className={`gap-5 sm:gap-8 ${isActive ? "flex" : "hidden lg:flex"}`}
+            >
+              <div className="hidden lg:flex flex-col items-center">
                 <button
-                  onClick={() => setExpandedId(isOpen ? null : exp.company)}
+                  type="button"
+                  data-experience-dot={i}
+                  aria-current={isActive ? "step" : undefined}
+                  onClick={() => selectExperience(i)}
                   className={`w-9 h-9 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                     exp.current
                       ? "border-primary bg-accent text-primary"
-                      : isOpen
+                      : isActive
                         ? "border-primary/40 bg-accent/60 text-primary"
                         : "border-border bg-card text-muted-foreground hover:border-primary/30"
                   }`}
@@ -81,16 +251,17 @@ export default function ExperienceTimeline({
                 </button>
                 {!isLast && (
                   <div
-                    className={`w-px flex-1 my-1 min-h-6 transition-colors ${
-                      isOpen ? "bg-primary/20" : "bg-border"
+                    className={`hidden lg:block w-px flex-1 my-1 min-h-6 transition-colors ${
+                      isActive ? "bg-primary/20" : "bg-border"
                     }`}
                   />
                 )}
               </div>
-              <div className={`flex-1 ${isLast ? "pb-0" : "pb-6"}`}>
+              <div className={`flex-1 min-w-0 ${isLast ? "pb-0" : "pb-2 sm:pb-4 lg:pb-6"}`}>
                 <button
+                  type="button"
                   className="w-full text-left group"
-                  onClick={() => setExpandedId(isOpen ? null : exp.company)}
+                  onClick={() => selectExperience(i)}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
                     <h3 className="text-[15px] font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -123,14 +294,19 @@ export default function ExperienceTimeline({
                     </span>
                   </div>
                 </button>
-                {isOpen && (
-                  <div className="mt-4 space-y-5">
+                <div
+                  data-experience-details
+                  data-open={isActive ? "true" : "false"}
+                  aria-hidden={!isActive}
+                  className="overflow-hidden data-[open=false]:h-0 data-[open=false]:opacity-0"
+                >
+                  <div className="pt-2.5 sm:pt-4 space-y-2 sm:space-y-5">
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {bl(exp.summary, lang)}
                     </p>
                     <div>
                       <p className="text-xs font-medium text-foreground mb-2">{labels.whatDone}</p>
-                      <ul className="space-y-2">
+                      <ul className="space-y-1 sm:space-y-2">
                         {bla(exp.highlights, lang).map((h) => (
                           <li
                             key={h}
@@ -156,7 +332,7 @@ export default function ExperienceTimeline({
                       </div>
                     </div>
                   </div>
-                )}
+                </div>
               </div>
             </div>
           );

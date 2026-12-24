@@ -173,6 +173,7 @@ const profile = defineCollection({
 // Grouped tech stack shown on the about page and in the homepage marquee.
 // Every item is an icon name pair (see `skills/tech-stacks.md`); `icon` and
 // `iconColor` are Iconify names resolved in the browser.
+// Skill groups are shown on the experience page (see `skills/skill-groups.md`).
 const techStackItem = z.object({
   name: z.string(),
   icon: z.string(),
@@ -180,15 +181,23 @@ const techStackItem = z.object({
   color: z.string().optional(),
 });
 
+const skillGroup = z.object({
+  title: localized,
+  items: localizedList,
+});
+
 const skills = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/skills' }),
   schema: z.object({
-    techStack: z.array(
-      z.object({
-        category: localized,
-        items: z.array(techStackItem),
-      }),
-    ),
+    techStack: z
+      .array(
+        z.object({
+          category: localized,
+          items: z.array(techStackItem),
+        }),
+      )
+      .default([]),
+    skillGroups: z.array(skillGroup).default([]),
   }),
 });
 
