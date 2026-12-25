@@ -27,6 +27,8 @@ const experiences = (await getCollection("experiences")).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
+const fullTimeExperiences = experiences.filter((exp) => exp.data.type !== "Freelance");
+
 const items: ExperienceItem[] = experiences.map((exp) => ({
   company: exp.data.company,
   role: exp.data.role,
@@ -59,7 +61,7 @@ const stats = [
   { value: Number(copy.statYearsValue), suffix: "+", label: copy.statYears, delay: 0 },
   { value: Number(copy.statProjectsValue), suffix: "+", label: copy.statProjects, delay: 100 },
   { value: Number(copy.statClientsValue), suffix: "+", label: copy.statClients, delay: 200 },
-  { value: experiences.length, suffix: "+", label: t("exp.careerCompanies"), delay: 300 },
+  { value: fullTimeExperiences.length, suffix: "+", label: t("exp.careerCompanies"), delay: 300 },
 ];
 
 const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
@@ -79,7 +81,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
         <div 
-          class="flex items-center gap-2 mb-4" 
+          class="flex items-center gap-2 mb-4 opacity-0" 
           data-reveal="0.2" 
           data-reveal-y="-30"
         >
@@ -89,13 +91,13 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
           </span>
         </div>
         <h1 
-          class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3"
+          class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3 opacity-0"
           data-reveal="0.4"
         >
           {t("exp.title")}
         </h1>
         <p 
-          class="text-sm text-muted-foreground leading-relaxed max-w-xl"
+          class="text-sm text-muted-foreground leading-relaxed max-w-xl opacity-0"
           data-reveal="0.6"
         >
           {t("exp.desc")}
@@ -105,7 +107,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
 
     <section class="border-b border-border bg-secondary">
       <div 
-        class="max-w-6xl mx-auto px-5 sm:px-8 py-8"
+        class="max-w-6xl mx-auto px-5 sm:px-8 py-8 opacity-0"
         data-reveal="0.8"
       >
         <StatCounters stats={stats} client:visible />
@@ -118,7 +120,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       style={`--experience-scroll: ${items.length * 80}svh`}
     >
       <div
-        class="experience-sticky sticky top-0 flex h-svh overflow-hidden pt-14 pb-1 sm:pb-2 lg:pb-6"
+        class="experience-sticky sticky top-0 flex h-svh overflow-hidden pt-14 pb-1 sm:pb-2 lg:pb-6 opacity-0"
         data-experience-sticky
         data-reveal="1.0"
       >
@@ -145,7 +147,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
             skillGroups.map((group, i) => (
               <div 
                 class="p-5 rounded-lg border border-border bg-card"
-                data-reveal={1.3 + i * 0.1}
+                data-reveal={1.2 + i * 0.1}
               >
                 <p class="text-sm font-semibold text-foreground mb-3">{group.title}</p>
                 <ul class="space-y-2">
@@ -167,13 +169,13 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
         <h2 
           class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
-          data-reveal="1.5"
+          data-reveal="1.3"
         >
           {t("exp.ctaTitle")}
         </h2>
         <p 
           class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
-          data-reveal="1.6"
+          data-reveal="1.5"
         >
           {t("exp.ctaDesc")}
         </p>
