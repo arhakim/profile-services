@@ -25,6 +25,8 @@ const items: ProjectItem[] = projects.map((p) => ({
   category: p.data.category,
   featured: p.data.featured,
   description: p.data.description,
+  challenge: p.data.challenge,
+  result: p.data.result,
   note: p.data.note,
   links: p.data.links,
   tech: p.data.tech,
@@ -37,6 +39,8 @@ const items: ProjectItem[] = projects.map((p) => ({
 const labels = {
   featured: t("badge.featured"),
   confidential: t("badge.confidential"),
+  result: t("label.result"),
+  challenge: t("label.challenge"),
   livesite: t("label.livesite"),
   repo: t("label.repo"),
   techFull: t("label.techFull"),
@@ -133,10 +137,6 @@ const footnoteLinkLabel = footnote?.link?.replace(/^https?:\/\//, "").replace(/\
             </div>
           </div>
         )}
-        <div class="flex items-start gap-3 max-w-2xl" data-reveal="1.0">
-          <ShieldCheck size={16} className="text-muted-foreground shrink-0 mt-0.5" />
-          <p class="text-sm text-muted-foreground leading-relaxed">{t("proj.ndaNote")}</p>
-        </div>
       </div>
     </section>
 

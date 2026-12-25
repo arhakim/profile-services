@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Code2, Github, Globe, Link as LinkIcon, ShieldCheck, Star } from "lucide-react";
 import { bl, type BL, type Lang } from "../../lib/i18n";
+import ProjectGallery from "./ProjectGallery";
 import { useReveal } from "./useReveal";
 
 export interface ProjectLink {
@@ -15,6 +16,8 @@ export interface ProjectItem {
   category: "Web Application" | "Website";
   featured: boolean;
   description: BL;
+  challenge?: BL;
+  result?: BL;
   note?: BL;
   links: ProjectLink[];
   tech: string[];
@@ -27,10 +30,11 @@ export interface ProjectItem {
 export interface ProjectLabels {
   featured: string;
   confidential: string;
+  result: string;
+  challenge: string;
   livesite: string;
   repo: string;
   techFull: string;
-  screenshots: string;
   showDetail: string;
   hideDetail: string;
 }
@@ -54,20 +58,13 @@ function ProjectCard({
   lang: Lang;
   labels: ProjectLabels;
 }) {
-  const cover = project.gallery[0];
-
   return (
-    <article className="group flex flex-col flex-1 border border-border rounded-lg overflow-hidden bg-card hover:shadow-md transition-shadow">
-      <div className="relative overflow-hidden bg-muted aspect-[16/9]">
-        {cover ? (
-          <img
-            src={cover}
-            alt={`${project.title} screenshot`}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            loading="lazy"
-          />
+    <article className="group flex flex-col flex-1 border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow">
+      <div className="relative overflow-hidden bg-muted aspect-video">
+        {project.gallery.length > 0 ? (
+          <ProjectGallery images={project.gallery} alt={project.title} lang={lang} />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/15 via-muted to-secondary">
+          <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-primary/15 via-muted to-secondary">
             {project.category === "Website" ? (
               <Globe size={36} className="text-primary/50" />
             ) : (
@@ -75,8 +72,8 @@ function ProjectCard({
             )}
           </div>
         )}
-        <div className="absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
-        <div className="absolute top-3 left-3 flex items-center gap-1.5">
+        <div className="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
+        <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5">
           <span className="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
             {project.category}
           </span>
@@ -95,6 +92,20 @@ function ProjectCard({
         <p className="text-sm text-muted-foreground leading-relaxed mt-2 mb-4 flex-1">
           {bl(project.description, lang)}
         </p>
+        { project.result && (
+          <div className="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
+            { project.result && (
+              <div>
+                <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                  {labels.result}
+                </p>
+                <p className="text-xs text-foreground leading-relaxed">
+                {project.result ? bl(project.result, lang) : "—"}
+              </p>
+              </div>
+            )} 
+          </div>
+        )}
         {project.note && (
           <div className="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
             <p className="text-xs text-muted-foreground leading-relaxed">{bl(project.note, lang)}</p>
@@ -179,7 +190,7 @@ function CategoryButton({
     <button
       ref={ref}
       onClick={onClick}
-      className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+      className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-border text-xs font-medium transition-colors ${
         active
           ? "bg-primary text-primary-foreground"
           : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -213,12 +224,11 @@ function ProjectEntry({
   onToggle: () => void;
 }) {
   const ref = useReveal<HTMLDivElement>({ y: 24, delay });
-  const hasDetails = project.tech.length > 0 || project.gallery.length > 1;
 
   return (
-    <div ref={ref} className="flex flex-col h-full">
+    <div ref={ref} className="break-inside-avoid mb-5">
       <ProjectCard project={project} lang={lang} labels={labels} />
-      {hasDetails && (
+      { (project.challenge || project.tech.length > 0) && (
         <div className="mt-2">
           <button
             onClick={onToggle}
@@ -232,48 +242,31 @@ function ProjectEntry({
           </button>
           {expanded && (
             <div className="mt-1 px-4 py-4 rounded-md border border-border bg-card space-y-3">
-              {project.tech.length > 0 && (
+              { project.challenge && (
                 <div>
                   <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
-                    {labels.techFull}
+                    {labels.challenge}
                   </p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-0.5 rounded text-[11px] bg-muted text-foreground border border-border font-medium"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {bl(project.challenge, lang)}
+                  </p>
                 </div>
               )}
-              {project.gallery.length > 1 && (
-                <div>
-                  <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
-                    {labels.screenshots}
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                    {project.gallery.slice(1).map((shot, i) => (
-                      <a
-                        key={shot}
-                        href={shot}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block overflow-hidden rounded-md border border-border bg-muted aspect-video"
-                      >
-                        <img
-                          src={shot}
-                          alt={`${project.title} screenshot ${i + 2}`}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
-                          loading="lazy"
-                        />
-                      </a>
-                    ))}
-                  </div>
+              <div>
+                <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                  {labels.techFull}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 rounded text-[11px] bg-muted text-foreground border border-border font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              )}
+              </div>
             </div>
           )}
         </div>
@@ -331,7 +324,7 @@ export default function ProjectsExplorer({
 
       <section>
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-x-5">
             {filtered.map((project) => (
               <ProjectEntry
                 key={project.id}

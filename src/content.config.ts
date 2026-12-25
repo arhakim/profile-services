@@ -72,6 +72,8 @@ const projects = defineCollection({
     title: z.string(),
     role: localized,
     description: localized,
+    challenge: localized.optional(),
+    result: localized.optional(),
     gallery: z.array(z.string()).default([]),
     note: localized.optional(),
     links: z.array(projectLink).default([]),

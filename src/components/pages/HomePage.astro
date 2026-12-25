@@ -14,6 +14,7 @@ import {
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
 import TechStackMarquee from "../islands/TechStackMarquee";
+import ProjectGallery from "../islands/ProjectGallery";
 import SocialButtons from "../SocialButtons.astro";
 import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
@@ -243,12 +244,12 @@ const stats = [
                 data-reveal={0.7 + i * 0.1}
               >
                 <div class="relative overflow-hidden bg-muted aspect-video">
-                  {proj.data.gallery[0] ? (
-                    <img
-                      src={proj.data.gallery[0]}
-                      alt={`${proj.data.title} screenshot`}
-                      class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      loading="lazy"
+                  {proj.data.gallery.length > 0 ? (
+                    <ProjectGallery
+                      images={proj.data.gallery}
+                      alt={proj.data.title}
+                      lang={lang}
+                      client:visible
                     />
                   ) : (
                     <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-primary/15 via-muted to-secondary">
@@ -259,13 +260,13 @@ const stats = [
                       )}
                     </div>
                   )}
-                  <div class="absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
-                  <div class="absolute top-3 left-3">
+                  <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
+                  <div class="pointer-events-none absolute top-3 left-3">
                     <span class="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
                       {proj.data.category}
                     </span>
                   </div>
-                  <div class="absolute top-3 right-3">
+                  <div class="pointer-events-none absolute top-3 right-3">
                     <span class="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
                       <Star size={9} /> {t("badge.featured")}
                     </span>
@@ -279,6 +280,30 @@ const stats = [
                   <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
                     {bl(proj.data.description, lang)}
                   </p>
+                  { (proj.data.result || proj.data.challenge) && (
+                    <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
+                      { proj.data.result && (
+                        <div>
+                          <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            {t("label.result")}
+                          </p>
+                          <p class="text-xs text-foreground leading-relaxed">
+                            {bl(proj.data.result, lang)}
+                          </p>
+                        </div>
+                      )}
+                      { proj.data.challenge && (
+                        <div>
+                          <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            {t("label.challenge")}
+                          </p>
+                          <p class="text-xs text-foreground leading-relaxed">
+                            {bl(proj.data.challenge, lang)}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   {proj.data.note && (
                     <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
                       <p class="text-xs text-muted-foreground leading-relaxed">

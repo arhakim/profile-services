@@ -57,16 +57,25 @@ const serviceIcons = {
 >
   <section class="border-b border-border">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-10 sm:pt-16">
-      <div class="flex items-center gap-2 mb-4">
+      <div 
+        class="flex items-center gap-2 mb-4 opacity-0"
+        data-reveal
+        data-reveal-y="-30"
+      >
         <Briefcase size={15} className="text-primary" />
         <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
           {t("nav.services")}
         </span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3">
+      <h1 
+        class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3"
+        data-reveal="0.2"
+      >
         {t("home.servicesTitle")}
       </h1>
-      <p class="text-sm text-muted-foreground max-w-xl leading-relaxed">
+      <p 
+        class="text-sm text-muted-foreground max-w-xl leading-relaxed"
+      >
         {t("home.servicesDesc")}
       </p>
     </div>
