@@ -58,22 +58,24 @@ const longTermServices = defineCollection({
   }),
 });
 
+const projectLink = z.object({
+  label: localized,
+  url: z.string(),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/projects' }),
   schema: z.object({
     order: z.number(),
     featured: z.boolean().default(false),
-    category: z.enum(['Web Application', 'Website', 'DevOps']),
+    category: z.enum(['Web Application', 'Website']),
     title: z.string(),
-    year: z.string(),
-    client: localized,
+    role: localized,
     description: localized,
-    challenge: localized,
-    result: localized,
-    tech: z.array(z.string()),
-    image: z.string(),
-    images: z.array(z.string()).default([]),
-    imageAlt: z.string(),
+    gallery: z.array(z.string()).default([]),
+    note: localized.optional(),
+    links: z.array(projectLink).default([]),
+    tech: z.array(z.string()).default([]),
     liveUrl: z.string().optional(),
     repoUrl: z.string().optional(),
     confidential: z.boolean().default(false),
@@ -140,6 +142,15 @@ const pages = defineCollection({
     description: localized,
     keywords: z.string(),
     ogImage: z.string().optional(),
+    // Optional closing note rendered under a page's main content (e.g. the
+    // Neuronworks footnote on the projects page).
+    footnote: z
+      .object({
+        text: localized,
+        tech: z.array(z.string()).default([]),
+        link: z.string().optional(),
+      })
+      .optional(),
   }),
 });
 

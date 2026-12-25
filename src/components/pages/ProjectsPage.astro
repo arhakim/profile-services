@@ -1,9 +1,9 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import { ArrowRight, MessageCircle, ShieldCheck, Tag } from "lucide-react";
+import { ArrowRight, Building2, MessageCircle, ShieldCheck, Tag } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectsExplorer, { type ProjectItem } from "../islands/ProjectsExplorer";
-import { makeT, type Lang } from "../../lib/i18n";
+import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
 interface Props {
@@ -21,16 +21,14 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 const items: ProjectItem[] = projects.map((p) => ({
   id: p.id,
   title: p.data.title,
-  client: p.data.client,
-  year: p.data.year,
+  role: p.data.role,
   category: p.data.category,
   featured: p.data.featured,
   description: p.data.description,
-  challenge: p.data.challenge,
-  result: p.data.result,
+  note: p.data.note,
+  links: p.data.links,
   tech: p.data.tech,
-  image: p.data.image,
-  imageAlt: p.data.imageAlt,
+  gallery: p.data.gallery,
   liveUrl: p.data.liveUrl,
   repoUrl: p.data.repoUrl,
   confidential: p.data.confidential,
@@ -39,14 +37,16 @@ const items: ProjectItem[] = projects.map((p) => ({
 const labels = {
   featured: t("badge.featured"),
   confidential: t("badge.confidential"),
-  result: t("label.result"),
   livesite: t("label.livesite"),
   repo: t("label.repo"),
-  challenge: t("label.challenge"),
   techFull: t("label.techFull"),
+  screenshots: t("label.screenshots"),
   showDetail: t("proj.showDetail"),
   hideDetail: t("proj.hideDetail"),
 };
+
+const footnote = seoEntry.data.footnote;
+const footnoteLinkLabel = footnote?.link?.replace(/^https?:\/\//, "").replace(/\/$/, "");
 ---
 
 <BaseLayout
@@ -59,7 +59,11 @@ const labels = {
   <div>
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
-        <div class="flex items-center gap-2 mb-4">
+        <div 
+          class="flex items-center gap-2 mb-4 opacity-0"
+          data-reveal
+          data-reveal-y="-30"
+        >
           <Tag size={15} className="text-primary" />
           <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
             {t("proj.label")}
@@ -67,14 +71,23 @@ const labels = {
         </div>
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
           <div>
-            <h1 class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3">
+            <h1 
+              class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3 opacity-0"
+              data-reveal="0.2"
+            >
               {t("proj.title")}
             </h1>
-            <p class="text-sm text-muted-foreground leading-relaxed max-w-xl">
+            <p 
+              class="text-sm text-muted-foreground leading-relaxed max-w-xl opacity-0"
+              data-reveal="0.4"
+            >
               {t("proj.desc")}
             </p>
           </div>
-          <div class="text-right shrink-0">
+          <div 
+            class="text-right shrink-0 opacity-0" 
+            data-reveal="0.6"
+          >
             <p class="text-2xl font-semibold text-foreground">{items.length}</p>
             <p class="text-xs text-muted-foreground">{t("proj.displayed")}</p>
           </div>
@@ -82,11 +95,45 @@ const labels = {
       </div>
     </section>
 
-    <ProjectsExplorer projects={items} lang={lang} labels={labels} client:visible />
-
+    <div class="opacity-0" data-reveal="0.8">
+      <ProjectsExplorer projects={items} lang={lang} labels={labels} client:visible />
+    </div>
+    
     <section class="border-t border-border bg-secondary">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8">
-        <div class="flex items-start gap-3 max-w-2xl">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 space-y-6">
+        {footnote && (
+          <div class="flex items-start gap-3 max-w-2xl" data-reveal="0.9">
+            <Building2 size={16} className="text-muted-foreground shrink-0 mt-0.5" />
+            <div>
+              <p class="text-sm text-muted-foreground leading-relaxed">
+                {bl(footnote.text, lang)}
+                {footnote.link && footnoteLinkLabel && (
+                  <>
+                    {" "}
+                    <a
+                      href={footnote.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-primary hover:text-primary/80 font-medium"
+                    >
+                      {footnoteLinkLabel}
+                    </a>
+                  </>
+                )}
+              </p>
+              {footnote.tech.length > 0 && (
+                <div class="flex flex-wrap gap-1.5 mt-3">
+                  {footnote.tech.map((tech) => (
+                    <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+        <div class="flex items-start gap-3 max-w-2xl" data-reveal="1.0">
           <ShieldCheck size={16} className="text-muted-foreground shrink-0 mt-0.5" />
           <p class="text-sm text-muted-foreground leading-relaxed">{t("proj.ndaNote")}</p>
         </div>
@@ -95,20 +142,30 @@ const labels = {
 
     <section class="border-t border-border bg-accent">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("proj.ctaTitle")}</h2>
-        <p class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed">
+        <h2 
+          class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
+          data-reveal="1.2"
+        >
+          {t("proj.ctaTitle")}
+        </h2>
+        <p 
+          class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
+          data-reveal="1.4"
+        >
           {t("proj.ctaDesc")}
         </p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href={localePath(lang, "/contact")}
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black  bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            data-reveal="1.6"
           >
             {t("btn.freeConsultShort")} <ArrowRight size={15} className="inline" />
           </a>
           <a
             href="https://wa.me/62"
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md border border-border bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
+            data-reveal="1.8"
           >
             <MessageCircle size={15} className="inline" /> {t("btn.chatWhatsapp")}
           </a>
