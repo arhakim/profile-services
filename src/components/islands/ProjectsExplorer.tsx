@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown, Github, Link as LinkIcon, ShieldCheck, Star } from "lucide-react";
 import { bl, type BL, type Lang } from "../../lib/i18n";
+import { useReveal } from "./useReveal";
 
 export interface ProjectItem {
   id: string;
@@ -142,6 +143,106 @@ function ProjectCard({
   );
 }
 
+function CategoryButton({
+  label,
+  count,
+  active,
+  delay,
+  onClick,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  delay: number;
+  onClick: () => void;
+}) {
+  const ref = useReveal<HTMLButtonElement>({ y: 10, delay });
+
+  return (
+    <button
+      ref={ref}
+      onClick={onClick}
+      className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+        active
+          ? "bg-primary text-primary-foreground"
+          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+      }`}
+    >
+      {label}
+      <span
+        className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+          active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+        }`}
+      >
+        {count}
+      </span>
+    </button>
+  );
+}
+
+function ProjectEntry({
+  project,
+  lang,
+  labels,
+  expanded,
+  delay,
+  onToggle,
+}: {
+  project: ProjectItem;
+  lang: Lang;
+  labels: ProjectLabels;
+  expanded: boolean;
+  delay: number;
+  onToggle: () => void;
+}) {
+  const ref = useReveal<HTMLDivElement>({ y: 24, delay });
+
+  return (
+    <div ref={ref}>
+      <ProjectCard project={project} lang={lang} labels={labels} />
+      <div className="mt-2">
+        <button
+          onClick={onToggle}
+          className="w-full flex items-center justify-between px-4 py-2.5 rounded-md border border-border bg-secondary text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        >
+          <span>{expanded ? labels.hideDetail : labels.showDetail}</span>
+          <ChevronDown
+            size={13}
+            className={`transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+          />
+        </button>
+        {expanded && (
+          <div className="mt-1 px-4 py-4 rounded-md border border-border bg-card space-y-3">
+            <div>
+              <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                {labels.challenge}
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {bl(project.challenge, lang)}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                {labels.techFull}
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-2 py-0.5 rounded text-[11px] bg-muted text-foreground border border-border font-medium"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectsExplorer({
   projects,
   lang,
@@ -164,32 +265,27 @@ export default function ProjectsExplorer({
     DevOps: projects.filter((p) => p.category === "DevOps").length,
   };
 
+  // Delay per project based on its position in the full list, so switching
+  // categories never changes an already-mounted card's reveal config.
+  const revealDelay = (id: string) => {
+    const index = projects.findIndex((p) => p.id === id);
+    return 0.1 + Math.min(Math.max(index, 0), 5) * 0.06;
+  };
+
   return (
     <div>
       <section className="border-b border-border bg-secondary sticky top-14 z-40">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="flex items-center gap-1 overflow-x-auto py-3">
-            {categories.map((cat) => (
-              <button
+            {categories.map((cat, i) => (
+              <CategoryButton
                 key={cat}
+                label={bl(categoryLabels[cat], lang)}
+                count={counts[cat]}
+                active={activeCategory === cat}
+                delay={0.1 + i * 0.06}
                 onClick={() => setActiveCategory(cat)}
-                className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
-                  activeCategory === cat
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                }`}
-              >
-                {bl(categoryLabels[cat], lang)}
-                <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-                    activeCategory === cat
-                      ? "bg-primary-foreground/20 text-primary-foreground"
-                      : "bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {counts[cat]}
-                </span>
-              </button>
+              />
             ))}
           </div>
         </div>
@@ -199,50 +295,15 @@ export default function ProjectsExplorer({
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {filtered.map((project) => (
-              <div key={project.id}>
-                <ProjectCard project={project} lang={lang} labels={labels} />
-                <div className="mt-2">
-                  <button
-                    onClick={() => setExpandedId(expandedId === project.id ? null : project.id)}
-                    className="w-full flex items-center justify-between px-4 py-2.5 rounded-md border border-border bg-secondary text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-                  >
-                    <span>{expandedId === project.id ? labels.hideDetail : labels.showDetail}</span>
-                    <ChevronDown
-                      size={13}
-                      className={`transition-transform duration-200 ${
-                        expandedId === project.id ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-                  {expandedId === project.id && (
-                    <div className="mt-1 px-4 py-4 rounded-md border border-border bg-card space-y-3">
-                      <div>
-                        <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
-                          {labels.challenge}
-                        </p>
-                        <p className="text-sm text-muted-foreground leading-relaxed">
-                          {bl(project.challenge, lang)}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
-                          {labels.techFull}
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.tech.map((tech) => (
-                            <span
-                              key={tech}
-                              className="px-2 py-0.5 rounded text-[11px] bg-muted text-foreground border border-border font-medium"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
+              <ProjectEntry
+                key={project.id}
+                project={project}
+                lang={lang}
+                labels={labels}
+                expanded={expandedId === project.id}
+                delay={revealDelay(project.id)}
+                onToggle={() => setExpandedId(expandedId === project.id ? null : project.id)}
+              />
             ))}
           </div>
         </div>

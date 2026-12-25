@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { revealElement, type RevealOptions } from "../lib/reveal";
+import { revealElement, type RevealOptions } from "../../lib/reveal";
 
 /**
  * `v-reveal` for React islands: attach the returned ref to any element and it
