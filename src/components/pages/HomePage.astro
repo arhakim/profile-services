@@ -33,6 +33,11 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
 const testimonials = (await getCollection("testimonials")).sort(
   (a, b) => a.data.order - b.data.order,
 );
+// Split into two marquee rows, balancing the entries by alternating them.
+const testimonialRows = [
+  testimonials.filter((_, i) => i % 2 === 0),
+  testimonials.filter((_, i) => i % 2 === 1),
+].filter((row) => row.length > 0);
 const featuredProjects = projects.filter((p) => p.data.featured);
 
 const profileEntry = await getEntry("profile", "profile");
@@ -194,7 +199,7 @@ const stats = [
                 <a
                   href={detailHref}
                   data-service-card
-                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-black dark:border-slate-500 rounded-xs bg-card hover:shadow-md transition-[border-color,box-shadow] ${
+                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-border rounded-md bg-card hover:shadow-md transition-[border-color,box-shadow] ${
                     isBento ? `w-full justify-center ${bentoSpans[i] ?? ""}` : ""
                   } ${isFeature ? "md:p-7 lg:p-8" : ""}`}
                 >
@@ -247,9 +252,10 @@ const stats = [
         <div class="project-gallery-viewport" data-project-viewport>
           <div class="project-gallery-strip" data-project-strip>
             {
-              featuredProjects.map((proj) => (
+              featuredProjects.map((proj, i) => (
                 <article
-                  class="project-gallery-card group flex flex-col sm:flex-row border border-black dark:border-slate-500 rounded-xs overflow-hidden bg-card hover:shadow-md transition-shadow"
+                  class="project-gallery-card group flex flex-col sm:flex-row border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow"
+                  data-reveal={0.7 + i * 0.1}
                 >
                   <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-[46%] sm:shrink-0 sm:self-stretch sm:min-h-64">
                     {proj.data.gallery.length > 0 ? (
@@ -340,48 +346,64 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
+    <section class="border-b border-border overflow-clip">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14">
         <h2 
-          class="text-xl sm:text-2xl font-semibold text-foreground mb-10"
+          class="text-xl sm:text-2xl font-semibold text-foreground mb-8 sm:mb-10"
           data-reveal-y="-40"
           data-reveal="0.5"
         >
           {t('home.testimonialsTitle')}
         </h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          {
-            testimonials.map((tm, ii) => (
-              <div class="flex flex-col p-5 hover:shadow-md border border-black dark:border-slate-500 rounded-xs bg-card" data-reveal={0.7 + ii * 0.1}>
-                <div class="flex gap-0.5 mb-4">
-                  {Array.from({ length: tm.data.rating }).map((_, i) => (
-                    <Star key={i} size={13} className="text-primary fill-primary" />
-                  ))}
-                </div>
-                <blockquote class="text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
-                  "{bl(tm.data.quote, lang)}"
-                </blockquote>
-                <div class="flex items-center gap-3 pt-4 border-t border-border">
-                  <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-accent text-primary">
-                    {tm.data.avatarUrl ? (
-                      <img
-                        src={tm.data.avatarUrl}
-                        alt={tm.data.name}
-                        class="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <span class="text-xs font-semibold">{tm.data.avatarInitials}</span>
-                    )}
+      </div>
+      <div class="flex flex-col gap-5 pb-12 sm:pb-14">
+        {
+          testimonialRows.map((row, rowIndex) => (
+            <div
+              class={`testimonial-marquee ${rowIndex === 0 ? "testimonial-marquee--reverse" : ""}`}
+              data-reveal={rowIndex === 0 ? 0.7 : 0.8}
+            >
+              <div class="testimonial-marquee-track">
+                {[0, 1, 2].map((copy) => (
+                  <div
+                    class="testimonial-marquee-group"
+                    aria-hidden={copy > 0 || undefined}
+                  >
+                    {row.map((tm) => (
+                      <article class="testimonial-card flex flex-col p-5 hover:shadow-md border border-border rounded-md bg-card">
+                        <div class="flex gap-0.5 mb-4">
+                          {Array.from({ length: tm.data.rating }).map((_, i) => (
+                            <Star key={i} size={13} className="text-primary fill-primary" />
+                          ))}
+                        </div>
+                        <blockquote class="text-sm text-muted-foreground leading-relaxed flex-1 mb-5">
+                          "{bl(tm.data.quote, lang)}"
+                        </blockquote>
+                        <div class="flex items-center gap-3 pt-4 border-t border-border">
+                          <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-accent text-primary">
+                            {tm.data.avatarUrl ? (
+                              <img
+                                src={tm.data.avatarUrl}
+                                alt={tm.data.name}
+                                class="w-full h-full object-cover"
+                              />
+                            ) : (
+                              <span class="text-xs font-semibold">{tm.data.avatarInitials}</span>
+                            )}
+                          </div>
+                          <div>
+                            <p class="text-sm font-medium text-foreground">{tm.data.name}</p>
+                            <p class="text-xs text-muted-foreground">{bl(tm.data.role, lang)}</p>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
                   </div>
-                  <div>
-                    <p class="text-sm font-medium text-foreground">{tm.data.name}</p>
-                    <p class="text-xs text-muted-foreground">{bl(tm.data.role, lang)}</p>
-                  </div>
-                </div>
+                ))}
               </div>
-            ))
-          }
-        </div>
+            </div>
+          ))
+        }
       </div>
     </section>
 
@@ -530,6 +552,51 @@ const stats = [
     }
   }
 
+  .testimonial-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  /* Three identical copies let the track loop by exactly one group width
+     (-33.333%) while keeping the viewport covered on wide screens. */
+  .testimonial-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: testimonial-marquee 48s linear infinite;
+    will-change: transform;
+  }
+
+  /* Reversed playback makes the first row travel left-to-right. */
+  .testimonial-marquee--reverse .testimonial-marquee-track {
+    animation-direction: reverse;
+  }
+
+  /* Pause so a testimonial can be read while hovered. */
+  .testimonial-marquee:hover .testimonial-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .testimonial-marquee-group {
+    display: flex;
+    gap: 1.25rem;
+    padding-inline-end: 1.25rem;
+  }
+
+  .testimonial-card {
+    width: min(80vw, 22rem);
+    flex-shrink: 0;
+  }
+
+  @keyframes testimonial-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-33.3333%);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tagline-runway {
       height: 100vh;
@@ -542,6 +609,20 @@ const stats = [
     .service-sticky {
       position: static;
       height: auto;
+    }
+
+    .testimonial-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .testimonial-marquee-track {
+      animation: none;
+    }
+
+    .testimonial-marquee-group[aria-hidden="true"] {
+      display: none;
     }
   }
 </style>
