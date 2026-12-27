@@ -42,8 +42,8 @@ const skillsEntry = await getEntry("skills", "tech-stacks");
 if (!skillsEntry) throw new Error("Missing skills/tech-stacks content entry");
 const techIcons = skillsEntry.data.techStack.flatMap((group) => group.items);
 
-const copy = {
-  name: profileEntry.data.name[lang],
+const profile = {
+  name: profileEntry.data.name,
   role: profileEntry.data.role[lang],
   tagline: profileEntry.data.tagline[lang],
   sub: profileEntry.data.sub[lang],
@@ -73,9 +73,9 @@ const serviceIcons = {
 };
 
 const stats = [
-  { value: Number(copy.statYearsValue), suffix: "+", label: copy.statYears, delay: 0 },
-  { value: Number(copy.statProjectsValue), suffix: "+", label: copy.statProjects, delay: 100 },
-  { value: Number(copy.statClientsValue), suffix: "+", label: copy.statClients, delay: 200 },
+  { value: Number(profile.statYearsValue), suffix: "+", label: profile.statYears, delay: 0 },
+  { value: Number(profile.statProjectsValue), suffix: "+", label: profile.statProjects, delay: 100 },
+  { value: Number(profile.statClientsValue), suffix: "+", label: profile.statClients, delay: 200 },
 ];
 ---
 
@@ -102,7 +102,7 @@ const stats = [
           <div class="flex justify-center logo-card" data-logo-card>
             <img
               src="/img/logo.png"
-              alt={copy.name}
+              alt={profile.name}
               draggable="false"
               class="logo-img block w-120 select-none"
             />
@@ -123,13 +123,13 @@ const stats = [
                 data-reveal-y="-40"
                 data-reveal="0.5"
               >
-                {copy.name}
+                {profile.name}
               </h1>
               <p 
                 class="text-lg sm:text-xl text-primary text-shadow-lg font-medium opacity-0" 
                 data-reveal="0.7"
               >
-                {copy.role}
+                {profile.role}
               </p>
             </div>
             <div class="flex flex-col gap-2">
@@ -140,7 +140,10 @@ const stats = [
               >
                 <StatCounters stats={stats} client:visible />
               </div>
-              <SocialButtons class="justify-center opacity-0" data-reveal="1" />
+              <SocialButtons 
+                class="justify-center opacity-0" 
+                data-reveal="1" 
+              />
             </div>
           </div>
           <div class="mt-12 opacity-0" data-reveal="1.4">
@@ -159,7 +162,7 @@ const stats = [
           class="text-2xl sm:text-3xl lg:text-6xl font-semibold leading-snug max-w-3xl mx-auto text-balance text-muted-foreground"
           data-tagline
         >
-          {copy.tagline}
+          {profile.tagline}
         </p>
       </div>
     </section>
@@ -210,123 +213,129 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-          <div>
-            <h2 
-              class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
-              data-reveal-y="-40"
-              data-reveal="0.5"
-            >
-              {t('home.featuredWorkTitle')}
-            </h2>
-            <p 
-              class="text-sm text-muted-foreground"
+    <section
+      class="project-gallery relative border-b border-border bg-secondary"
+      data-project-gallery
+    >
+      <div class="project-gallery-panel" data-project-panel>
+        <div class="max-w-6xl w-full mx-auto px-5 sm:px-8 mb-6 sm:mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <h2 
+                class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
+                data-reveal-y="-40"
+                data-reveal="0.5"
+              >
+                {t('home.featuredWorkTitle')}
+              </h2>
+              <p 
+                class="text-sm text-muted-foreground"
+                data-reveal="0.6"
+              >
+                {t('home.featuredWorkDesc')}
+              </p>
+            </div>
+            <a
+              href={localePath(lang, "/projects")}
+              class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
               data-reveal="0.6"
             >
-              {t('home.featuredWorkDesc')}
-            </p>
+              {t('btn.viewProjects')} <ArrowRight size={13} className="inline" />
+            </a>
           </div>
-          <a
-            href={localePath(lang, "/projects")}
-            class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
-            data-reveal="0.6"
-          >
-            {t('btn.viewProjects')} <ArrowRight size={13} className="inline" />
-          </a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {
-            featuredProjects.map((proj, i) => (
-              <article 
-                class="group flex flex-col border border-black dark:border-slate-500 rounded-xs overflow-hidden bg-card hover:shadow-md transition-shadow"
-                data-reveal={0.7 + i * 0.1}
-              >
-                <div class="relative overflow-hidden bg-muted aspect-video">
-                  {proj.data.gallery.length > 0 ? (
-                    <ProjectGallery
-                      images={proj.data.gallery}
-                      alt={proj.data.title}
-                      lang={lang}
-                      client:visible
-                    />
-                  ) : (
-                    <div class="w-full h-full flex items-center justify-center bg-linear-to-br from-primary/15 via-muted to-secondary">
-                      {proj.data.category === "Website" ? (
-                        <Globe size={36} className="text-primary/50" />
-                      ) : (
-                        <Code2 size={36} className="text-primary/50" />
-                      )}
-                    </div>
-                  )}
-                  <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
-                  <div class="pointer-events-none absolute top-3 left-3">
-                    <span class="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
-                      {proj.data.category}
-                    </span>
-                  </div>
-                  <div class="pointer-events-none absolute top-3 right-3">
-                    <span class="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
-                      <Star size={9} /> {t("badge.featured")}
-                    </span>
-                  </div>
-                </div>
-                <div class="p-5 flex-1 flex flex-col">
-                  <p class="text-[11px] text-muted-foreground font-medium mb-1">
-                    {bl(proj.data.role, lang)}
-                  </p>
-                  <h3 class="text-[15px] font-semibold text-foreground mb-2">{proj.data.title}</h3>
-                  <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
-                    {bl(proj.data.description, lang)}
-                  </p>
-                  { (proj.data.result || proj.data.challenge) && (
-                    <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
-                      { proj.data.result && (
-                        <div>
-                          <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                            {t("label.result")}
-                          </p>
-                          <p class="text-xs text-foreground leading-relaxed">
-                            {bl(proj.data.result, lang)}
-                          </p>
-                        </div>
-                      )}
-                      { proj.data.challenge && (
-                        <div>
-                          <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
-                            {t("label.challenge")}
-                          </p>
-                          <p class="text-xs text-foreground leading-relaxed">
-                            {bl(proj.data.challenge, lang)}
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                  {proj.data.note && (
-                    <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
-                      <p class="text-xs text-muted-foreground leading-relaxed">
-                        {bl(proj.data.note, lang)}
-                      </p>
-                    </div>
-                  )}
-                  <div class="flex flex-wrap gap-1.5">
-                    {proj.data.tech.slice(0, 4).map((tech) => (
-                      <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
-                        {tech}
-                      </span>
-                    ))}
-                    {proj.data.tech.length > 4 && (
-                      <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border">
-                        +{proj.data.tech.length - 4}
-                      </span>
+        <div class="project-gallery-viewport" data-project-viewport>
+          <div class="project-gallery-strip" data-project-strip>
+            {
+              featuredProjects.map((proj) => (
+                <article
+                  class="project-gallery-card group flex flex-col sm:flex-row border border-black dark:border-slate-500 rounded-xs overflow-hidden bg-card hover:shadow-md transition-shadow"
+                >
+                  <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-[46%] sm:shrink-0 sm:self-stretch sm:min-h-64">
+                    {proj.data.gallery.length > 0 ? (
+                      <ProjectGallery
+                        images={proj.data.gallery}
+                        alt={proj.data.title}
+                        lang={lang}
+                        client:visible
+                      />
+                    ) : (
+                      <div class="w-full h-full flex items-center justify-center bg-linear-to-br from-primary/15 via-muted to-secondary">
+                        {proj.data.category === "Website" ? (
+                          <Globe size={36} className="text-primary/50" />
+                        ) : (
+                          <Code2 size={36} className="text-primary/50" />
+                        )}
+                      </div>
                     )}
+                    <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
+                    <div class="pointer-events-none absolute top-3 left-3">
+                      <span class="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
+                        {proj.data.category}
+                      </span>
+                    </div>
+                    <div class="pointer-events-none absolute top-3 right-3">
+                      <span class="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
+                        <Star size={9} /> {t("badge.featured")}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))
-          }
+                  <div class="p-5 flex-1 flex flex-col min-w-0">
+                    <p class="text-[11px] text-muted-foreground font-medium mb-1">
+                      {bl(proj.data.role, lang)}
+                    </p>
+                    <h3 class="text-[15px] font-semibold text-foreground mb-2">{proj.data.title}</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                      {bl(proj.data.description, lang)}
+                    </p>
+                    { (proj.data.result || proj.data.challenge) && (
+                      <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
+                        { proj.data.result && (
+                          <div>
+                            <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                              {t("label.result")}
+                            </p>
+                            <p class="text-xs text-foreground leading-relaxed">
+                              {bl(proj.data.result, lang)}
+                            </p>
+                          </div>
+                        )}
+                        { proj.data.challenge && (
+                          <div>
+                            <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                              {t("label.challenge")}
+                            </p>
+                            <p class="text-xs text-foreground leading-relaxed">
+                              {bl(proj.data.challenge, lang)}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    {proj.data.note && (
+                      <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
+                        <p class="text-xs text-muted-foreground leading-relaxed">
+                          {bl(proj.data.note, lang)}
+                        </p>
+                      </div>
+                    )}
+                    <div class="flex flex-wrap gap-1.5">
+                      {proj.data.tech.slice(0, 4).map((tech) => (
+                        <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
+                          {tech}
+                        </span>
+                      ))}
+                      {proj.data.tech.length > 4 && (
+                        <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border">
+                          +{proj.data.tech.length - 4}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
         </div>
       </div>
     </section>
@@ -464,6 +473,63 @@ const stats = [
     justify-content: flex-start;
   }
 
+  .project-gallery-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 3rem;
+  }
+
+  .project-gallery-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .project-gallery-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-gallery-strip {
+    display: flex;
+    gap: 1.25rem;
+    width: max-content;
+    padding-inline: 1.25rem;
+    will-change: transform;
+  }
+
+  .project-gallery-card {
+    width: min(84vw, 40rem);
+    flex-shrink: 0;
+    scroll-snap-align: center;
+  }
+
+  @media (max-width: 767px) {
+    .project-gallery-viewport {
+      scroll-snap-type: x mandatory;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .project-gallery-strip {
+      /* Align the first card with the max-w-6xl header and give the last card
+         the same breathing room, using the viewport width as the basis. */
+      padding-inline: max(2rem, calc((100% - 72rem) / 2 + 2rem));
+    }
+  }
+
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .project-gallery-panel {
+      height: 100svh;
+      padding-block: 3.5rem 0;
+    }
+
+    .project-gallery.is-pinned .project-gallery-viewport {
+      overflow: hidden;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .tagline-runway {
       height: 100vh;
@@ -591,6 +657,46 @@ const stats = [
     serviceCards.forEach((card) => {
       card.style.pointerEvents = "none";
     });
+  }
+
+  const projectGallery = document.querySelector<HTMLElement>("[data-project-gallery]");
+  const projectViewport = document.querySelector<HTMLElement>("[data-project-viewport]");
+  const projectStrip = document.querySelector<HTMLElement>("[data-project-strip]");
+
+  if (projectGallery && projectViewport && projectStrip) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const galleryMedia = gsap.matchMedia();
+
+    // Desktop pins the section and scrubs the strip sideways; mobile and
+    // reduced-motion visitors get the native, swipeable overflow instead.
+    galleryMedia.add(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const getScrollLength = () =>
+          Math.max(0, projectStrip.scrollWidth - projectViewport.clientWidth);
+
+        projectGallery.classList.add("is-pinned");
+
+        gsap.to(projectStrip, {
+          x: () => -getScrollLength(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: projectGallery,
+            pin: projectGallery,
+            start: "top top",
+            end: () => `+=${getScrollLength()}`,
+            scrub: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        return () => {
+          projectGallery.classList.remove("is-pinned");
+        };
+      },
+    );
   }
 
   const canHover =
