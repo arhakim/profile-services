@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 19
 featured: false
 category: "Web Application"
 title: "Enhance Agripos System — POS Indonesia"
@@ -15,5 +15,5 @@ tech:
   - "VueJS"
   - "QuasarJS"
   - "MySQL"
-confidential: false
+confidential: true
 ---

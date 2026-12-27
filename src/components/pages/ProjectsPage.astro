@@ -16,7 +16,7 @@ const t = makeT(lang);
 const seoEntry = await getEntry("pages", "projects");
 if (!seoEntry) throw new Error("Missing pages/projects content entry");
 
-const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection("projects")).sort((a, b) => b.data.order - a.data.order);
 
 const items: ProjectItem[] = projects.map((p) => ({
   id: p.id,

@@ -1,5 +1,5 @@
 ---
-order: 17
+order: 5
 featured: false
 category: "Web Application"
 title: "Renovasi.id — Online Marketplace for Home Renovation Services"

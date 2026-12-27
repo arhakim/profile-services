@@ -1,5 +1,5 @@
 ---
-order: 2
+order: 20
 featured: true
 category: "Web Application"
 title: "EzyFitness — MINDEF Gym Management System"

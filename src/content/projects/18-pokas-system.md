@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 18
 featured: false
 category: "Web Application"
 title: "Enhance POKAS System — POS Indonesia"

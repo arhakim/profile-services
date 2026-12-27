@@ -1,5 +1,5 @@
 ---
-order: 14
+order: 8
 featured: false
 category: "Website"
 title: "aThemes — WordPress Themes"

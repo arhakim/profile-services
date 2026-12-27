@@ -228,7 +228,7 @@ function ProjectEntry({
   return (
     <div ref={ref} className="break-inside-avoid mb-5">
       <ProjectCard project={project} lang={lang} labels={labels} />
-      { (project.challenge || project.tech.length > 0) && (
+      { (project.challenge || project.tech.length > 5) && (
         <div className="mt-2">
           <button
             onClick={onToggle}

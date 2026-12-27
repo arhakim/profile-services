@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 12
 featured: false
 category: "Web Application"
 title: "Deskby — Workspace Marketplace Platform"

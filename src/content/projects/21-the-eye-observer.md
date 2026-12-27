@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 21
 featured: true
 category: "Website"
 title: "Revamp The Eye Observer Website"
@@ -14,11 +14,17 @@ gallery:
   - "/gallery/teo/teo-2.png"
   - "/gallery/teo/teo-3.png"
   - "/gallery/teo/teo-4.png"
+links:
+  - label:
+      en: "Demo"
+      id: "Demo"
+    url: "https://teo-fe.vercel.app"
 tech:
   - "Laravel"
   - "VueJS"
   - "NuxtJS"
   - "TypeScript"
+  - "Figma"
   - "GSAP"
   - "MySQL"
   - "Google Map API"

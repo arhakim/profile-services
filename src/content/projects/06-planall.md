@@ -1,5 +1,5 @@
 ---
-order: 16
+order: 6
 featured: false
 category: "Web Application"
 title: "PlanAll — Student Admission Platform"

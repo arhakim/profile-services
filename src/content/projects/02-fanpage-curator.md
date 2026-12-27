@@ -1,5 +1,5 @@
 ---
-order: 20
+order: 2
 featured: false
 category: "Web Application"
 title: "Fanpage Curator — Content Curator for Facebook Page"
@@ -27,5 +27,7 @@ tech:
   - "Bootstrap"
   - "JQuery"
   - "MySQL"
+  - "Facebook API"
+  - "Pixabay API"
 confidential: false
 ---

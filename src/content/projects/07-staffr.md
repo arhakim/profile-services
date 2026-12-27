@@ -1,5 +1,5 @@
 ---
-order: 15
+order: 7
 featured: false
 category: "Web Application"
 title: "Staffr — Profile Resume & Job Seeker Platform"
