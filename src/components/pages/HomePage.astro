@@ -176,14 +176,14 @@ const stats = [
       <div class="service-sticky max-w-6xl w-full mx-auto px-5 sm:px-8 py-6 sm:py-10">
         <div class="text-center mb-4 sm:mb-6">
           <h2 
-            class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
+            class="text-xl sm:text-4xl font-semibold text-foreground mb-1"
             data-reveal-y="-40"
             data-reveal="0.5"
           >
             {t('home.servicesTitle')}
           </h2>
           <p 
-            class="text-sm text-muted-foreground"
+            class="text-muted-foreground"
             data-reveal="0.6"
           >
             {t('home.servicesDesc')}
@@ -218,44 +218,46 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14 pb-6 sm:pb-8">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-          <div>
-            <h2 
-              class="text-xl sm:text-2xl font-semibold text-foreground mb-1"
-              data-reveal-y="-40"
-              data-reveal="0.5"
-            >
-              {t('home.featuredWorkTitle')}
-            </h2>
-            <p 
-              class="text-sm text-muted-foreground"
+    <section
+      class="project-gallery relative border-b border-border bg-secondary"
+      data-project-gallery
+    >
+      <div class="project-gallery-panel" data-project-panel>
+        <div class="max-w-6xl w-full mx-auto px-5 sm:px-8 mb-6 sm:mb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+            <div>
+              <h2 
+                class="text-4xl sm:text-4xl font-semibold text-foreground mb-1"
+                data-reveal-y="-40"
+                data-reveal="0.5"
+              >
+                {t('home.featuredWorkTitle')}
+              </h2>
+              <p 
+                class="text-muted-foreground"
+                data-reveal="0.6"
+              >
+                {t('home.featuredWorkDesc')}
+              </p>
+            </div>
+            <a
+              href={localePath(lang, "/projects")}
+              class="font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
               data-reveal="0.6"
             >
-              {t('home.featuredWorkDesc')}
-            </p>
+              {t('btn.viewProjects')} <ArrowRight size={13} className="inline" />
+            </a>
           </div>
-          <a
-            href={localePath(lang, "/projects")}
-            class="text-xs font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
-            data-reveal="0.6"
-          >
-            {t('btn.viewProjects')} <ArrowRight size={13} className="inline" />
-          </a>
         </div>
-      </div>
-      <div class="project-gallery relative" data-project-gallery>
-        <div class="project-gallery-panel" data-project-panel>
-          <div class="project-gallery-viewport" data-project-viewport>
-            <div class="project-gallery-strip" data-project-strip>
+        <div class="project-gallery-viewport" data-project-viewport>
+          <div class="project-gallery-strip" data-project-strip>
             {
               featuredProjects.map((proj, i) => (
                 <article
-                  class="project-gallery-card group flex flex-col sm:flex-row border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow"
+                  class="project-gallery-card group flex flex-col border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow"
                   data-reveal={0.7 + i * 0.1}
                 >
-                  <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-[50%] sm:shrink-0 sm:self-stretch sm:min-h-72">
+                  <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-full sm:shrink-0 sm:self-stretch sm:min-h-130">
                     {proj.data.gallery.length > 0 ? (
                       <ProjectGallery
                         images={proj.data.gallery}
@@ -284,12 +286,12 @@ const stats = [
                       </span>
                     </div>
                   </div>
-                  <div class="p-6 flex-1 flex flex-col min-w-0">
-                    <p class="text-xs text-muted-foreground font-medium mb-1">
+                  <div class="p-5 flex-1 flex flex-col min-w-0">
+                    <p class="text-[11px] text-muted-foreground font-medium mb-1">
                       {bl(proj.data.role, lang)}
                     </p>
-                    <h3 class="text-base sm:text-lg font-semibold text-foreground mb-2">{proj.data.title}</h3>
-                    <p class="text-sm sm:text-[15px] text-muted-foreground leading-relaxed mb-4 flex-1">
+                    <h3 class="text-[15px] font-semibold text-foreground mb-2">{proj.data.title}</h3>
+                    <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
                       {bl(proj.data.description, lang)}
                     </p>
                     { (proj.data.result || proj.data.challenge) && (
@@ -316,13 +318,6 @@ const stats = [
                         )}
                       </div>
                     )}
-                    {proj.data.note && (
-                      <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
-                        <p class="text-xs text-muted-foreground leading-relaxed">
-                          {bl(proj.data.note, lang)}
-                        </p>
-                      </div>
-                    )}
                     <div class="flex flex-wrap gap-1.5">
                       {proj.data.tech.slice(0, 4).map((tech) => (
                         <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
@@ -339,7 +334,20 @@ const stats = [
                 </article>
               ))
             }
-            </div>
+            <a
+              href={localePath(lang, "/projects")}
+              class="project-gallery-card project-gallery-card--cta group flex flex-col items-center justify-center gap-3 border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow p-8 text-center"
+            >
+              <span class="w-12 h-12 rounded-full bg-accent text-primary flex items-center justify-center transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowRight size={20} />
+              </span>
+              <span class="text-lg sm:text-xl font-semibold text-foreground">
+                {t("btn.viewProjects")}
+              </span>
+              <span class="text-sm text-muted-foreground">
+                {t("home.featuredWorkDesc")}
+              </span>
+            </a>
           </div>
         </div>
       </div>
@@ -498,7 +506,7 @@ const stats = [
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding-block: 0 3rem;
+    padding-block: 3rem;
   }
 
   .project-gallery-viewport {
@@ -521,9 +529,13 @@ const stats = [
   }
 
   .project-gallery-card {
-    width: min(88vw, 54rem);
+    width: min(84vw, 55rem);
     flex-shrink: 0;
     scroll-snap-align: center;
+  }
+
+  .project-gallery-card--cta {
+    width: min(84vw, 24rem);
   }
 
   @media (max-width: 767px) {
