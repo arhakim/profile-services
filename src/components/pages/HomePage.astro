@@ -159,16 +159,31 @@ const stats = [
     </section>
 
     <section
-      class="tagline-runway relative h-[200vh] border-b border-border bg-secondary"
+      class="tagline-runway relative border-b border-border bg-secondary"
       data-tagline-section
     >
-      <div class="sticky top-14 h-[calc(100svh-3.5rem)] px-8 py-14 flex flex-col justify-center text-center">
-        <p
-          class="text-2xl sm:text-3xl lg:text-6xl font-semibold leading-snug max-w-3xl mx-auto text-balance text-muted-foreground"
-          data-tagline
-        >
-          {profile.tagline}
-        </p>
+      <div class="tagline-stage">
+        <div class="w-full max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+          <div class="tagline-frame">
+            <div class="grid grid-cols-1 lg:grid-cols-12 lg:gap-x-8">
+              <div class="hidden lg:flex lg:col-span-1 justify-center" aria-hidden="true">
+                <div class="tagline-rail">
+                  <span class="tagline-rail-fill" data-tagline-progress></span>
+                </div>
+              </div>
+              <div class="lg:col-span-11 lg:col-start-2">
+                <p class="tagline-statement" data-tagline>{profile.tagline}</p>
+                <p class="tagline-credit mt-8 sm:mt-12">
+                  <span class="tagline-credit-rule" aria-hidden="true"></span>
+                  <span class="tagline-credit-names">
+                    <span class="font-medium text-foreground">{profile.name}</span>
+                    <span class="text-muted-foreground">{profile.role}</span>
+                  </span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -469,6 +484,73 @@ const stats = [
     color: color-mix(in oklab, var(--muted-foreground), var(--primary) calc(var(--reveal) * 100%));
   }
 
+  .tagline-runway {
+    height: 200vh;
+  }
+
+  .tagline-stage {
+    position: sticky;
+    top: 3.5rem;
+    height: calc(100svh - 3.5rem);
+    display: flex;
+    align-items: center;
+  }
+
+  .tagline-frame {
+    border-top: var(--rule-hair) solid var(--border);
+    padding-top: var(--space-2xl);
+  }
+
+  .tagline-statement {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-display-s);
+    line-height: 1.14;
+    letter-spacing: var(--tracking-display);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+    color: var(--muted-foreground);
+  }
+
+  .tagline-rail {
+    position: relative;
+    width: var(--space-3xs);
+    align-self: stretch;
+    background: var(--border);
+  }
+
+  .tagline-rail-fill {
+    position: absolute;
+    inset: 0;
+    --tagline-progress: 0;
+    transform-origin: top;
+    transform: scaleY(var(--tagline-progress));
+    background: var(--primary);
+  }
+
+  .tagline-credit {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: var(--text-xs);
+  }
+
+  .tagline-credit-rule {
+    flex: none;
+    width: var(--space-xl);
+    height: var(--rule-hair);
+    margin-top: 0.72em;
+    background: var(--primary);
+  }
+
+  .tagline-credit-names {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-sm);
+    row-gap: var(--space-2xs);
+  }
+
   .service-runway {
     height: 220vh;
   }
@@ -590,7 +672,16 @@ const stats = [
 
   @media (prefers-reduced-motion: reduce) {
     .tagline-runway {
-      height: 100vh;
+      height: auto;
+    }
+
+    .tagline-stage {
+      position: static;
+      height: auto;
+    }
+
+    .tagline-rail-fill {
+      transform: scaleY(1);
     }
 
     .service-runway {
@@ -641,15 +732,15 @@ const stats = [
       return span;
     });
 
+    const progress = taglineSection.querySelector<HTMLElement>("[data-tagline-progress]");
+
     if (reducedMotion) {
       wordEls.forEach((span) => span.style.setProperty("--reveal", "1"));
+      progress?.style.setProperty("--tagline-progress", "1");
     } else {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.to(wordEls, {
-        "--reveal": 1,
-        duration: 0.35,
-        ease: "none",
-        stagger: 0.12,
+
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: taglineSection,
           start: "top top",
@@ -657,6 +748,29 @@ const stats = [
           scrub: 0.5,
         },
       });
+
+      timeline.to(
+        wordEls,
+        {
+          "--reveal": 1,
+          duration: 0.35,
+          ease: "none",
+          stagger: 0.12,
+        },
+        0,
+      );
+
+      if (progress) {
+        timeline.to(
+          progress,
+          {
+            "--tagline-progress": 1,
+            duration: 0.35 + 0.12 * (wordEls.length - 1),
+            ease: "none",
+          },
+          0,
+        );
+      }
     }
   }
 

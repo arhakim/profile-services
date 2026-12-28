@@ -1,7 +1,7 @@
 # Design system (locked)
 
 Hallmark restyle of ar-hakim.com. Genre: editorial. Brand: terracotta accent and `/img/logo.png` kept.
-Depth: restyle (system only; layout, sections, copy and wiring unchanged).
+Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions).
 Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline script in `src/layouts/BaseLayout.astro`.
 
 ## Sources
@@ -79,6 +79,7 @@ Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`
 - **Badges:** solid (`bg-background` or `bg-primary`), never translucent, never blurred; above media via `z-10`.
 - **Cards:** `rounded-md border border-border bg-card`, hover `border-primary/50 transition-colors`.
 - **Detail rows:** label `text-[11px] font-medium text-muted-foreground`, body `text-xs text-foreground leading-relaxed`.
+- **Tagline runway (home):** 200vh band with a sticky `100svh` stage: hairline top rule, vertical progress rail at `lg+` filled by scroll, Newsreader statement at `--text-display-s` whose words reveal from `--muted-foreground` to `--primary` (`--reveal` word tween driven by ScrollTrigger), and a signed credit line (profile name + role). Reduced motion lays it out static at auto height with the reveal complete.
 - **Decorative dots/spinners** are not used.
 
 ## Dark mode
