@@ -1,0 +1,122 @@
+---
+import { ArrowRight, Download, ExternalLink, MessageCircle } from "lucide-react";
+import { makeT, type Lang } from "../lib/i18n";
+
+type CtaIcon = "arrow-right" | "external-link" | "message-circle" | "download";
+
+interface CtaButton {
+  label: string;
+  href: string;
+  /** Defaults to primary for the first button and secondary for the rest. */
+  variant?: "primary" | "secondary";
+  icon?: CtaIcon;
+  /** Icon placement relative to the label. Defaults to after the label. */
+  iconPosition?: "left" | "right";
+  download?: boolean;
+  target?: string;
+  rel?: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  desc?: string;
+  buttons?: CtaButton[];
+  /** Shows the pulsing open-for-work status badge above the heading. */
+  openToWork?: boolean;
+  /** Overrides the default localized status badge text. */
+  statusLabel?: string;
+  /** Base reveal delay in seconds; badge, heading, copy and buttons stagger from it. */
+  reveal?: number;
+  class?: string;
+}
+
+const {
+  lang,
+  title,
+  desc,
+  buttons = [],
+  openToWork = false,
+  statusLabel,
+  reveal = 0.2,
+  class: className,
+} = Astro.props;
+
+const t = makeT(lang);
+const revealAt = (offset: number) => Number((reveal + offset).toFixed(1));
+const icons = {
+  "arrow-right": ArrowRight,
+  "external-link": ExternalLink,
+  "message-circle": MessageCircle,
+  download: Download,
+};
+---
+
+<section class:list={["border-t border-border bg-accent", className]}>
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
+    {
+      openToWork && (
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 text-primary text-xs font-mono font-medium mb-4 border border-primary/15"
+          data-reveal-y="-40"
+          data-reveal={revealAt(0)}
+        >
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+          </span>
+          {statusLabel ?? t("cta.openTitle")}
+        </div>
+      )
+    }
+    <h2
+      class:list={[
+        "text-xl sm:text-2xl font-semibold text-foreground",
+        desc ? "mb-2" : "mb-7",
+      ]}
+      data-reveal={revealAt(0.1)}
+    >
+      {title}
+    </h2>
+    {
+      desc && (
+        <p
+          class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
+          data-reveal={revealAt(0.2)}
+        >
+          {desc}
+        </p>
+      )
+    }
+    {
+      buttons.length > 0 && (
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          {buttons.map((button, i) => {
+            const Icon = button.icon ? icons[button.icon] : null;
+            const variant = button.variant ?? (i === 0 ? "primary" : "secondary");
+            const iconBefore = button.iconPosition === "left";
+            return (
+              <a
+                href={button.href}
+                download={button.download ? "" : undefined}
+                target={button.target}
+                rel={button.rel}
+                class:list={[
+                  "inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md text-sm font-medium transition-colors border",
+                  variant === "primary"
+                    ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90"
+                    : "bg-background text-foreground border-border hover:bg-muted",
+                ]}
+                data-reveal={revealAt(0.3 + i * 0.1)}
+              >
+                {Icon && iconBefore && <Icon size={15} className="inline" />}
+                {button.label}
+                {Icon && !iconBefore && <Icon size={15} className="inline" />}
+              </a>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</section>

@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HireSection from "../HireSection.astro";
+import CtaSection from "../CtaSection.astro";
 import { bla, bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -272,24 +273,18 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
     </div>
   </section>
 
-  <section class="border-t border-border bg-accent">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-      <h2 
-        class="text-xl sm:text-2xl font-semibold text-foreground mb-2" 
-        data-reveal="1.9"
-      >
-        {t("home.ctaTitle")}
-      </h2>
-      <p class="text-sm text-muted-foreground mb-7 max-w-lg mx-auto leading-relaxed" data-reveal="2.2">
-        {t("home.ctaDesc")}
-      </p>
-      <a
-        href="https://wa.me/62"
-        class="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-        data-reveal="2"
-      >
-        <MessageCircle size={16} /> {t("btn.chatWhatsapp")}
-      </a>
-    </div>
-  </section>
+  <CtaSection
+    lang={lang}
+    reveal={1.9}
+    title={t("home.ctaTitle")}
+    desc={t("home.ctaDesc")}
+    buttons={[
+      {
+        label: t("btn.chatWhatsapp"),
+        href: "https://wa.me/62",
+        icon: "message-circle",
+        iconPosition: "left",
+      },
+    ]}
+  />
 </BaseLayout>

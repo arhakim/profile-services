@@ -1,15 +1,14 @@
 ---
 import { getCollection, getEntry } from "astro:content";
 import {
-  ArrowRight,
   BookOpen,
   Calendar,
   GraduationCap,
   MapPin,
-  MessageCircle,
 } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
+import CtaSection from "../CtaSection.astro";
 import { bla, bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -164,7 +163,7 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
+    <section class="bg-secondary">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <h2 
           class="text-base font-semibold text-foreground mb-8"
@@ -238,38 +237,26 @@ const stats = [
       </div>
     </section>
 
-    <section class="bg-accent">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-        <h2 
-          class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
-          data-reveal="0.8"
-        >
-          {t("about.ctaTitle")}
-        </h2>
-        <p 
-          class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
-          data-reveal="0.9"
-        >
-          {t("about.ctaDesc")}
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href={localePath(lang, "/services")}
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-black dark:border-slate-500"
-            data-reveal="1.0"
-          >
-            {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
-          </a>
-          <a
-            href="/contact"
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
-            data-reveal="1.1"
-          >
-            <MessageCircle size={15} className="inline" /> {t("btn.contact")}
-          </a>
-        </div>
-      </div>
-    </section>
+    <CtaSection
+      lang={lang}
+      reveal={0.8}
+      title={t("about.ctaTitle")}
+      desc={t("about.ctaDesc")}
+      buttons={[
+        {
+          label: t("btn.viewServices"),
+          href: localePath(lang, "/services"),
+          icon: "arrow-right",
+        },
+        {
+          label: t("btn.contact"),
+          href: localePath(lang, "/contact"),
+          variant: "secondary",
+          icon: "message-circle",
+          iconPosition: "left",
+        },
+      ]}
+    />
   </div>
 </BaseLayout>
 

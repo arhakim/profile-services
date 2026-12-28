@@ -2,7 +2,6 @@
 import { getCollection, getEntry } from "astro:content";
 import {
   ArrowRight,
-  ExternalLink,
   Star,
   Globe,
   Code2,
@@ -16,6 +15,7 @@ import StatCounters from "../islands/StatCounters";
 import TechStackMarquee from "../islands/TechStackMarquee";
 import ProjectGallery from "../islands/ProjectGallery";
 import SocialButtons from "../SocialButtons.astro";
+import CtaSection from "../CtaSection.astro";
 import { bl, makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
 
@@ -342,7 +342,7 @@ const stats = [
       </div>
     </section>
 
-    <section class="border-b border-border overflow-clip">
+    <section class="overflow-clip">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14">
         <h2 
           class="text-center text-xl sm:text-4xl font-semibold text-foreground mb-8 sm:mb-10"
@@ -403,41 +403,25 @@ const stats = [
       </div>
     </section>
 
-    <section class="bg-accent">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-8">
-          <div class="max-w-xl">
-            <div
-              class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 text-primary text-xs font-mono font-medium mb-4 border border-primary/15"
-              data-reveal-y="-40" data-reveal="1"
-            >
-              <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              {t('cta.openTitle')}
-            </div>
-            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2" data-reveal="0.4">{t('cta.openDesc')}</h2>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-            <a
-              href={localePath(lang, "/contact")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors border border-border hover:shadow-md"
-              data-reveal="0.6"
-            >
-              {t('btn.conversation')} <ArrowRight size={15} className="inline" />
-            </a>
-            <a
-              href={localePath(lang, "/services")}
-              class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors border border-border hover:shadow-md"
-              data-reveal="0.8"
-            >
-              {t("btn.viewServices")} <ExternalLink size={15} className="inline" />
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <CtaSection
+      lang={lang}
+      reveal={0.4}
+      openToWork
+      title={t("cta.openDesc")}
+      buttons={[
+        {
+          label: t("btn.conversation"),
+          href: localePath(lang, "/contact"),
+          icon: "arrow-right",
+        },
+        {
+          label: t("btn.viewServices"),
+          href: localePath(lang, "/services"),
+          variant: "secondary",
+          icon: "external-link",
+        },
+      ]}
+    />
   </div>
 </BaseLayout>
 

@@ -1,8 +1,9 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import { ArrowRight, Download, TrendingUp, Zap } from "lucide-react";
+import { TrendingUp, Zap } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import StatCounters from "../islands/StatCounters";
+import CtaSection from "../CtaSection.astro";
 import ExperienceTimeline, { type ExperienceItem } from "../islands/ExperienceTimeline";
 import { makeT, type Lang } from "../../lib/i18n";
 import { localePath } from "../../lib/routing";
@@ -133,7 +134,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
+    <section class="bg-secondary">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div 
           class="flex items-center gap-2 mb-8"
@@ -165,39 +166,27 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       </div>
     </section>
 
-    <section class="bg-accent">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-        <h2 
-          class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
-          data-reveal="0.3"
-        >
-          {t("exp.ctaTitle")}
-        </h2>
-        <p 
-          class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
-          data-reveal="0.5"
-        >
-          {t("exp.ctaDesc")}
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center">
-          <a
-            href={localePath(lang, "/services")}
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-            data-reveal="0.7"
-          >
-            {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
-          </a>
-          <a
-            href="/resume-andri-rahman-hakim.pdf"
-            download
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
-            data-reveal="0.8"
-          >
-            <Download size={15} className="inline" /> {t("btn.downloadResume")}
-          </a>
-        </div>
-      </div>
-    </section>
+    <CtaSection
+      lang={lang}
+      reveal={0.3}
+      title={t("exp.ctaTitle")}
+      desc={t("exp.ctaDesc")}
+      buttons={[
+        {
+          label: t("btn.viewServices"),
+          href: localePath(lang, "/services"),
+          icon: "arrow-right",
+        },
+        {
+          label: t("btn.downloadResume"),
+          href: "/resume-andri-rahman-hakim.pdf",
+          variant: "secondary",
+          icon: "download",
+          iconPosition: "left",
+          download: true,
+        },
+      ]}
+    />
   </div>
 </BaseLayout>
 
