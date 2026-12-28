@@ -16,7 +16,7 @@ tagline:
   id: "Website yang tidak dirawat itu seperti toko yang tidak dibersihkan — klien noticed."
 longDescription:
   en: "After launch, many forget that websites need regular maintenance: updating dependencies, backing up data, monitoring uptime, and handling small issues before they become big problems. This retainer package ensures your application stays healthy without you having to worry about managing it yourself."
-  id: "Setelah launch, banyak yang lupa bahwa website butuh perawatan rutin: update dependencies, backup data, monitoring uptime, dan penanganan isu kecil sebelum jadi masalah besar. Paket retainer ini memastikan aplikasi lu tetap sehat tanpa lu harus pusing ngurusin sendiri."
+  id: "Setelah launch, banyak yang lupa bahwa website butuh perawatan rutin: update dependencies, backup data, monitoring uptime, dan penanganan isu kecil sebelum jadi masalah besar. Paket retainer ini memastikan aplikasi anda tetap sehat tanpa anda harus pusing ngurusin sendiri."
 includes:
   en:
     - "Monthly dependency & framework updates"
@@ -75,7 +75,7 @@ process:
       id: "Penanganan Isu"
     description:
       en: "Report via WhatsApp or email, I respond in business hours and handle minor issues same day."
-      id: "Lu lapor via WhatsApp atau email, saya respons dalam jam kerja dan handle isu minor dalam hari yang sama."
+      id: "Anda lapor via WhatsApp atau email, saya respons dalam jam kerja dan handle isu minor dalam hari yang sama."
   - step: "04"
     title:
       en: "Monthly Report"
@@ -107,21 +107,15 @@ pricing:
       id: "Full coverage, respons < 4 jam"
 faqs:
   - q:
-      en: "What's the minimum contract period?"
-      id: "Apakah kontrak minimal berapa bulan?"
-    a:
-      en: "Minimum 3 months. After that, can continue month-to-month or stop with 1 month notice."
-      id: "Minimal 3 bulan. Setelah itu bisa lanjut bulan ke bulan atau berhenti dengan notice 1 bulan sebelumnya."
-  - q:
       en: "What if an issue requires more than 2 hours?"
       id: "Bagaimana kalau isu yang muncul butuh lebih dari 2 jam?"
     a:
       en: "I'll inform you first. Large issues outside retainer scope are handled at a separately agreed rate — nothing can be charged unilaterally."
-      id: "Saya informasikan duluan. Isu besar di luar scope retainer dikerjakan dengan rate terpisah yang disepakati — tidak ada yang bisa dicharge sepihak."
+      id: "Saya informasikan terlebih dulu. Isu besar di luar scope retainer dikerjakan dengan rate terpisah yang disepakati — tidak ada yang bisa dicharge sepihak."
   - q:
       en: "Can I start a retainer without a previous development project?"
       id: "Apakah bisa mulai retainer tanpa project development sebelumnya?"
     a:
       en: "Yes. But an onboarding audit is needed first to understand your system condition, usually a one-time setup fee of Rp 500,000."
-      id: "Bisa. Tapi perlu onboarding audit dulu untuk pahami kondisi sistem lu, biasanya satu kali biaya setup Rp 500.000."
+      id: "Bisa. Tapi perlu onboarding audit dulu untuk pahami kondisi sistem anda, biasanya satu kali biaya setup Rp 500.000."
 ---

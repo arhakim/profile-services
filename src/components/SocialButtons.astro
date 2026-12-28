@@ -1,8 +1,12 @@
 ---
+import { getEntry } from "astro:content";
 import { Github, Download } from "lucide-react";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {}
+
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
 
 const { class: className, ...attrs } = Astro.props;
 
@@ -12,7 +16,7 @@ const linkClass =
 
 <div class:list={["flex items-center gap-3", className]} {...attrs}>
   <a
-    href="https://github.com/arhakim"
+    href={profileEntry.data.socials.github}
     target="_blank"
     rel="noopener noreferrer"
     class={linkClass}
@@ -20,7 +24,7 @@ const linkClass =
     <Github size={13} /> GitHub
   </a>
   <a
-    href="https://gitlab.com/arhakim"
+    href={profileEntry.data.socials.gitlab}
     target="_blank"
     rel="noopener noreferrer"
     class={linkClass}

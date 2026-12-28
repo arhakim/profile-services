@@ -8,15 +8,15 @@ name:
   id: "Bug Fixing & Security Audit"
 description:
   en: "Identify and fix bugs, security vulnerabilities, or slow performance in your web application."
-  id: "Identifikasi dan perbaiki bug, celah keamanan, atau performa lambat di aplikasi web lu."
+  id: "Identifikasi dan perbaiki bug, celah keamanan, atau performa lambat di aplikasi web anda."
 duration: "1–7 hari kerja"
 price: "Mulai Rp 1.500.000"
 tagline:
-  en: "Bugs don't just annoy users — they damage your business reputation and revenue."
-  id: "Bug bukan cuma ganggu user — dia ganggu reputasi dan revenue bisnis lu."
+  en: "Bugs don't just annoy users, but they damage your business reputation and revenue."
+  id: "Bug bukan bukan hanya menganggu user, tapi juga mengganggu reputasi dan revenue bisnis anda."
 longDescription:
-  en: "App error in production? Performance suddenly dropping? Security vulnerability found? I help identify the root cause — not just patch the symptoms — and provide a clear report on what went wrong, why, and how to prevent it from happening again."
-  id: "Aplikasi lu error di production? Performa drop tiba-tiba? Ada celah keamanan yang ditemukan? Saya bantu identifikasi root cause — bukan cuma tambal simptom — dan berikan laporan jelas tentang apa yang salah, kenapa, dan bagaimana mencegahnya terulang."
+  en: "App error in production? Performance suddenly dropping? Security vulnerability found? I help identify the root cause and provide a clear report on what went wrong, why, and how to prevent it from happening again."
+  id: "Aplikasi anda error di production? Performa drop tiba-tiba? Ada celah keamanan yang ditemukan? Saya bantu identifikasi root cause dan berikan laporan jelas tentang apa yang salah, kenapa, dan bagaimana mencegahnya terulang."
 includes:
   en:
     - "Code review and bug identification"
@@ -39,12 +39,10 @@ includes:
 suitable:
   en:
     - "Apps that suddenly error after update / deploy"
-    - "Teams wanting a second opinion before launch"
     - "Businesses concerned about application security"
     - "Websites needing a performance or security audit"
   id:
     - "Aplikasi yang tiba-tiba error setelah update / deploy"
-    - "Tim yang mau second opinion sebelum launch"
     - "Bisnis yang khawatir soal keamanan aplikasi"
     - "Website yang performa atau keamanannya perlu diaudit"
 deliverables:
@@ -63,7 +61,7 @@ process:
       id: "Intake & Akses"
     description:
       en: "You explain the bug or security concern. I request access to code or environment needed (staging / read-only production)."
-      id: "Lu jelaskan bug atau concern keamanan yang ada. Saya minta akses code atau environment yang diperlukan (staging / production read-only)."
+      id: "Anda jelaskan bug atau concern keamanan yang ada. Saya minta akses code atau environment yang diperlukan (staging / production read-only)."
   - step: "02"
     title:
       en: "Investigation"
@@ -84,7 +82,7 @@ process:
       id: "Fixing"
     description:
       en: "Fixes made in a separate branch, tested, then PR to your repo or directly deployed to staging."
-      id: "Perbaikan dilakukan di branch terpisah, ditest, lalu PR ke repo lu atau langsung deploy ke staging."
+      id: "Perbaikan dilakukan di branch terpisah, ditest, lalu PR ke repo anda atau langsung deploy ke staging."
   - step: "05"
     title:
       en: "Verification"
@@ -120,7 +118,7 @@ faqs:
       id: "Bagaimana kalau bug-nya lebih banyak dari yang dikira?"
     a:
       en: "I'll inform you in the findings report before fixing starts. You can choose which to prioritize based on budget."
-      id: "Saya informasikan di laporan temuan sebelum fixing dimulai. Lu bisa pilih mana yang mau diprioritaskan sesuai budget."
+      id: "Saya informasikan di laporan temuan sebelum fixing dimulai. anda bisa pilih mana yang mau diprioritaskan sesuai budget."
   - q:
       en: "Is my application data safe?"
       id: "Apakah data aplikasi saya aman?"

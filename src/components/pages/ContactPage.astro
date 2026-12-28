@@ -23,12 +23,17 @@ const t = makeT(lang);
 const seoEntry = await getEntry("pages", "contact");
 if (!seoEntry) throw new Error("Missing pages/contact content entry");
 
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
+
 const platforms = [
-  { name: "Upwork", href: "https://upwork.com", flag: "global" as const },
-  { name: "Sribulancer", href: "https://sribulancer.com", flag: "local" as const },
-  { name: "Projects.co.id", href: "https://projects.co.id", flag: "local" as const },
-  { name: "Fastwork", href: "https://fastwork.id", flag: "local" as const },
+  { name: "Upwork", href: profileEntry.data.jobPortals.upwork, flag: "global" as const },
+  { name: "Sribulancer", href: profileEntry.data.jobPortals.sribulancer, flag: "local" as const },
+  { name: "Projects.co.id", href: profileEntry.data.jobPortals.projectscoid, flag: "local" as const },
+  { name: "Fastwork", href: profileEntry.data.jobPortals.fastwork, flag: "local" as const },
 ];
+
+const phone = profileEntry.data.phone.replace(/\D/g, "");
 
 const contactChannels = [
   {
@@ -39,7 +44,7 @@ const contactChannels = [
       id: "Respons paling cepat. Cocok untuk diskusi singkat atau tanya-tanya dulu.",
     },
     action: { en: "Chat Now", id: "Chat Sekarang" },
-    href: "https://wa.me/6281234567890",
+    href: "https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20diskusi",
     primary: true,
     note: {
       en: "Usually replies within 1–2 hours during business hours",
@@ -54,11 +59,11 @@ const contactChannels = [
       id: "Untuk inquiry formal, brief project, atau pertanyaan detail yang butuh lampiran.",
     },
     action: { en: "Send Email", id: "Kirim Email" },
-    href: "mailto:andri@ar-hakim.com",
+    href: "mailto:" + profileEntry.data.email,
     primary: false,
-    note: { en: "andri@ar-hakim.com", id: "andri@ar-hakim.com" },
+    note: { en: profileEntry.data.email, id: profileEntry.data.email },
   },
-  {
+  /* {
     icon: Send,
     label: "Telegram",
     description: {
@@ -69,18 +74,18 @@ const contactChannels = [
     href: "https://t.me/arhakim",
     primary: false,
     note: { en: "@arhakim", id: "@arhakim" },
-  },
+  }, */
   {
     icon: Linkedin,
     label: "LinkedIn",
     description: {
-      en: "For professional connections, references, or if you're an HR / recruiter.",
-      id: "Untuk koneksi profesional, referensi, atau kalau lu HR / recruiter.",
+      en: "For professional connections.",
+      id: "Untuk koneksi profesional.",
     },
     action: { en: "View Profile", id: "Lihat Profil" },
-    href: "https://linkedin.com/in/arhakim",
+    href: profileEntry.data.socials.linkedin,
     primary: false,
-    note: { en: "linkedin.com/in/arhakim", id: "linkedin.com/in/arhakim" },
+    note: { en: profileEntry.data.socials.linkedin, id: profileEntry.data.socials.linkedin },
   },
 ].map((ch) => ({
   ...ch,
@@ -90,7 +95,7 @@ const contactChannels = [
 }));
 
 const infoItems = [
-  { label: t("label.location"), value: t("label.locationValue"), note: t("label.locationNote") },
+  { label: t("label.location"), value: profileEntry.data.location, note: t("label.locationNote") },
   { label: t("label.hours"), value: t("label.hoursValue"), note: t("label.hoursNote") },
   { label: t("label.responseTime"), value: t("label.responseWA"), note: t("label.responseEmail") },
 ];
@@ -108,17 +113,23 @@ const infoItems = [
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div class="max-w-xl">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-6 border border-primary/10"
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent text-primary text-xs font-mono font-medium mb-6 border border-primary/10 opacity-0"
+            data-reveal
+            data-reveal-y="-30"
           >
             <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
             {t("badge.available")}
           </div>
           <h1
-            class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight leading-tight mb-4"
+            class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight leading-tight mb-4 opacity-0"
+            data-reveal="0.2"
           >
             {t("contact.title")}
           </h1>
-          <p class="text-sm sm:text-base text-muted-foreground leading-relaxed">
+          <p 
+            class="text-sm sm:text-base text-muted-foreground leading-relaxed opacity-0"
+            data-reveal="0.4"
+          >
             {t("contact.desc")}
           </p>
         </div>
@@ -129,15 +140,16 @@ const infoItems = [
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {
-            contactChannels.map((ch) => {
+            contactChannels.map((ch, i) => {
               const Icon = ch.icon;
               return (
                 <div
-                  class={`flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm ${
+                  class={`flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm opacity-0 ${
                     ch.primary
                       ? "border-primary/30 ring-1 ring-primary/10 bg-card"
                       : "border-border bg-card"
                   }`}
+                  data-reveal={0.2 + i * 0.2}
                 >
                   <div class="flex items-start justify-between gap-4 mb-4">
                     <div
@@ -158,18 +170,20 @@ const infoItems = [
                     {ch.description}
                   </p>
                   <p class="text-xs text-muted-foreground font-mono mb-5">{ch.note}</p>
-                  <a
-                    href={ch.href}
-                    target={ch.href.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    class={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                      ch.primary
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                        : "border border-border text-foreground hover:bg-muted"
-                    }`}
-                  >
-                    {ch.action} <ArrowRight size={14} className="inline" />
-                  </a>
+                  { ch.href && (
+                    <a
+                      href={ch.href}
+                      target={ch.href.startsWith("http") ? "_blank" : undefined}
+                      rel="noopener noreferrer"
+                      class={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        ch.primary
+                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                          : "border border-border text-foreground hover:bg-muted"
+                      }`}
+                    >
+                      {ch.action} <ArrowRight size={14} className="inline" />
+                    </a>
+                  )}
                 </div>
               );
             })
@@ -178,7 +192,7 @@ const infoItems = [
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
+    <!-- <section class="border-b border-border bg-secondary">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <div class="max-w-lg">
@@ -196,7 +210,7 @@ const infoItems = [
             </p>
           </div>
           <a
-            href="https://wa.me/6281234567890?text=Halo%20Andri%2C%20saya%20mau%20booking%20konsultasi%20gratis%2015%20menit"
+            href={"https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20booking%20konsultasi%20gratis%2015%20menit"}
             target="_blank"
             rel="noopener noreferrer"
             class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
@@ -205,25 +219,34 @@ const infoItems = [
           </a>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
-        <div class="flex items-center gap-2 mb-2">
+        <div 
+          class="flex items-center gap-2 mb-2"
+          data-reveal="0.2"
+        >
           <Briefcase size={14} className="text-primary" />
           <p class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
             {t("contact.platformTitle")}
           </p>
         </div>
-        <p class="text-sm text-muted-foreground mb-7 max-w-lg">{t("contact.platformDesc")}</p>
+        <p 
+          class="text-sm text-muted-foreground mb-7 max-w-lg"
+          data-reveal="0.4"
+        >
+          {t("contact.platformDesc")}
+        </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {
-            platforms.map((p) => (
+            platforms.map((p, i) => (
               <a
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-muted/40 transition-all"
+                data-reveal={0.4 + i * 0.1}
               >
                 <div class="flex items-center gap-3">
                   <div class="w-7 h-7 rounded-md bg-muted flex items-center justify-center shrink-0">
@@ -248,8 +271,8 @@ const infoItems = [
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {
-            infoItems.map((item) => (
-              <div>
+            infoItems.map((item, i) => (
+              <div data-reveal={0.6 + i * 0.1}>
                 <p class="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-2">
                   {item.label}
                 </p>

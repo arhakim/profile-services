@@ -1,7 +1,5 @@
 ---
-name:
-  en: "Andri Rahman Hakim"
-  id: "Andri Rahman Hakim"
+name: "Andri Rahman Hakim"
 role:
   en: "Fullstack Web Developer"
   id: "Fullstack Web Developer"
@@ -22,12 +20,24 @@ statYearsValue: 15
 statYears:
   en: "Years of experience"
   id: "Tahun pengalaman"
-statProjectsValue: 50
+statProjectsValue: 30
 statProjects:
   en: "Projects delivered"
   id: "Project selesai"
-statClientsValue: 20
+statClientsValue: 13
 statClients:
   en: "Clients served"
   id: "Klien yang dilayani"
+email: "arhakim.512@protonmail.com"
+phone: "+6281933976815"
+location: "Kebumen, Indonesia"
+socials:
+  github: "https://github.com/arhakim"
+  gitlab: "https://gitlab.com/arhakim"
+  linkedin: "https://linkedin.com/in/andrirahmanhakim"
+jobPortals:
+  upwork: "https://www.linkedin.com/in/andrirahmanhakim"
+  sribulancer: "https://www.linkedin.com/in/andrirahmanhakim"
+  projectscoid: "https://projects.co.id/public/browse_users/view/a24711/andri-rahman-hakim"
+  fastwork: "https://fastwork.id/byob/vL7pFSTRQJ"
 ---

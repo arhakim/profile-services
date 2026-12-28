@@ -30,14 +30,6 @@ const seoEntry = await getEntry("pages", "services");
 if (!seoEntry) throw new Error("Missing pages/services content entry");
 
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
-const longTermServices = (await getCollection("long-term-services")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const globalFaqs = (await getCollection("global-faqs")).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const longTerm = longTermServices[0];
-
 const serviceIcons = {
   Globe,
   Code2,
@@ -46,6 +38,18 @@ const serviceIcons = {
   RefreshCw,
   Users,
 };
+
+const longTermServices = (await getCollection("long-term-services")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const longTerm = longTermServices[0];
+const globalFaqs = (await getCollection("global-faqs")).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const profileEntry = await getEntry("profile", "profile")
+if (!profileEntry) throw new Error("Missing profile/profile content entry");
+const phone = profileEntry.data.phone.replace(/\D/g, "");
 ---
 
 <BaseLayout
@@ -68,13 +72,14 @@ const serviceIcons = {
         </span>
       </div>
       <h1 
-        class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3"
+        class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3 opacity-0"
         data-reveal="0.2"
       >
         {t("home.servicesTitle")}
       </h1>
       <p 
-        class="text-sm text-muted-foreground max-w-xl leading-relaxed"
+        class="text-sm text-muted-foreground max-w-xl leading-relaxed opacity-0"
+        data-reveal="0.4"
       >
         {t("home.servicesDesc")}
       </p>
@@ -83,24 +88,19 @@ const serviceIcons = {
 
   <section class="border-t border-border">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
-      <div class="mb-10">
-        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">
-          {t("home.servicesTitle")}
-        </h2>
-        <p class="text-sm text-muted-foreground">{t("home.servicesDesc")}</p>
-      </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {
-          services.map((svc) => {
+          services.map((svc, i) => {
             const Icon = serviceIcons[svc.data.icon] ?? Globe;
             const detailHref = localePath(lang, `/services/${svc.id}/`);
             return (
               <div
-                class={`relative flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm ${
+                class={`relative flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm opacity-0 ${
                   svc.data.popular
                     ? "border-primary/30 bg-card ring-1 ring-primary/10"
                     : "border-border bg-card"
                 }`}
+                data-reveal={0.6 + i * 0.1}
               >
                 {svc.data.popular && (
                   <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-accent text-primary text-[11px] font-mono font-medium border border-primary/15">
@@ -152,12 +152,23 @@ const serviceIcons = {
       <section class="border-t border-border bg-secondary">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
           <div class="mb-10">
-            <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">
+            <h2 
+              class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
+              data-reveal="0.7"
+            >
               {t("home.longtermTitle")}
             </h2>
-            <p class="text-sm text-muted-foreground">{t("home.longtermDesc")}</p>
+            <p 
+              class="text-sm text-muted-foreground" 
+              data-reveal="0.8"
+            >
+              {t("home.longtermDesc")}
+            </p>
           </div>
-          <div class="rounded-lg border border-border bg-card">
+          <div 
+            class="rounded-lg border border-border bg-card"
+            data-reveal="0.9"
+          >
             <div class="flex flex-col lg:flex-row lg:divide-x divide-border">
               <div class="flex-1 p-6 sm:p-8">
                 <div class="w-10 h-10 rounded-md bg-accent text-primary flex items-center justify-center mb-5">
@@ -193,6 +204,7 @@ const serviceIcons = {
                     class={`p-4 rounded-lg border ${
                       i === 0 ? "border-primary/25 bg-accent/40" : "border-border bg-secondary"
                     }`}
+                    data-reveal={1 + i * 0.1}
                   >
                     <p class="text-xs font-medium text-muted-foreground mb-1">
                       {bl(p.label, lang)}
@@ -204,8 +216,9 @@ const serviceIcons = {
                   </div>
                 ))}
                 <a
-                  href="https://wa.me/62"
+                  href={"https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20diskusi"}
                   class="mt-2 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                  data-reveal="1.1"
                 >
                   <MessageCircle size={14} /> {t("home.chatDiscuss")}
                 </a>
@@ -222,12 +235,25 @@ const serviceIcons = {
   <section class="border-t border-border">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
       <div class="max-w-2xl">
-        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("home.faqTitle")}</h2>
-        <p class="text-sm text-muted-foreground mb-10">{t("home.faqDesc")}</p>
+        <h2 
+          class="text-xl sm:text-2xl font-semibold text-foreground mb-2" 
+          data-reveal="1.6"
+        >
+          {t("home.faqTitle")}
+        </h2>
+        <p 
+          class="text-sm text-muted-foreground mb-10" 
+          data-reveal="1.7"
+        >
+          {t("home.faqDesc")}
+        </p>
         <div class="space-y-2">
           {
-            globalFaqs.map((faq) => (
-              <details class="group border border-border rounded-lg overflow-hidden">
+            globalFaqs.map((faq, i) => (
+              <details 
+                class="group border border-border rounded-lg overflow-hidden" 
+                data-reveal={1.8 + i * 0.05}
+              >
                 <summary class="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium text-foreground hover:bg-muted transition-colors cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                   <span>{bl(faq.data.question, lang)}</span>
                   <ChevronDown
@@ -248,13 +274,19 @@ const serviceIcons = {
 
   <section class="border-t border-border bg-accent">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-      <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-2">{t("home.ctaTitle")}</h2>
-      <p class="text-sm text-muted-foreground mb-7 max-w-lg mx-auto leading-relaxed">
+      <h2 
+        class="text-xl sm:text-2xl font-semibold text-foreground mb-2" 
+        data-reveal="1.9"
+      >
+        {t("home.ctaTitle")}
+      </h2>
+      <p class="text-sm text-muted-foreground mb-7 max-w-lg mx-auto leading-relaxed" data-reveal="2.2">
         {t("home.ctaDesc")}
       </p>
       <a
         href="https://wa.me/62"
         class="inline-flex items-center gap-2 px-6 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+        data-reveal="2"
       >
         <MessageCircle size={16} /> {t("btn.chatWhatsapp")}
       </a>

@@ -6,7 +6,7 @@ name:
   id: "Dedicated Developer / Team Extension"
 description:
   en: "Need an extra developer for a sprint or medium-term project? I can join as part of your team — remote, flexible, and communicative."
-  id: "Butuh developer tambahan untuk sprint atau proyek jangka menengah? Saya bisa masuk sebagai bagian dari tim lu — remote, flexible, dan komunikatif."
+  id: "Butuh developer tambahan untuk sprint atau proyek jangka menengah? Saya bisa masuk sebagai bagian dari tim anda — remote, flexible, dan komunikatif."
 details:
   en:
     - "Part-time ~20 hours/week"

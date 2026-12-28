@@ -1,4 +1,6 @@
 ---
+import { getEntry } from "astro:content";
+import { Image } from 'astro:assets';
 import { ArrowUp } from "lucide-react";
 import { makeT, type Lang, type TKey } from "../lib/i18n";
 import { localePath } from "../lib/routing";
@@ -19,16 +21,19 @@ const navLinks: { labelKey: TKey; path: string }[] = [
   { labelKey: "nav.services", path: "/services" },
   { labelKey: "nav.contact", path: "/contact" },
 ];
+
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
 ---
 
 <footer class="border-t border-border bg-background">
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10">
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
       <div class="flex flex-col items-start sm:items-center gap-1" data-reveal>
-        <a href={localePath(lang, "/")} class="font-mono text-sm font-medium text-foreground">
-          <img src="/img/logo.png" alt="Logo" width={30} height={30} class="inline mr-2" />
+        <a href="/" class="font-mono text-sm font-medium text-foreground">
+          <Image src="/img/logo.png" alt="Logo" width={30} height={30} class="inline mr-2" />
         </a>
-        <p class="text-xs text-muted-foreground mt-1">Andri Rahman Hakim — {t("footer.role")}</p>
+        <p class="text-xs text-muted-foreground mt-1">{profileEntry.data.name} — {t("footer.role")}</p>
       </div>
       <nav class="flex flex-wrap gap-x-5 gap-y-2">
         {
@@ -47,7 +52,7 @@ const navLinks: { labelKey: TKey; path: string }[] = [
     <div class="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <SocialButtons />
       <div class="flex flex-col items-start sm:items-end gap-1.5">
-        <p class="text-xs text-muted-foreground font-mono">{t("label.locationValue")}</p>
+        <p class="text-xs text-muted-foreground font-mono">{profileEntry.data.location}</p>
         <a
           href="#"
           data-back-to-top
@@ -59,7 +64,7 @@ const navLinks: { labelKey: TKey; path: string }[] = [
     </div>
     <div class="mt-4">
       <p class="text-xs text-muted-foreground">
-        © {year} Andri Rahman Hakim. {t("footer.copyright")}
+        © {year} {profileEntry.data.name}. {t("footer.copyright")}
       </p>
     </div>
   </div>

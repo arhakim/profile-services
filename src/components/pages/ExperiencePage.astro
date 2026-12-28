@@ -82,7 +82,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
         <div 
           class="flex items-center gap-2 mb-4 opacity-0" 
-          data-reveal="0.2" 
+          data-reveal
           data-reveal-y="-30"
         >
           <TrendingUp size={15} className="text-primary" />
@@ -92,13 +92,13 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
         </div>
         <h1 
           class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight mb-3 opacity-0"
-          data-reveal="0.4"
+          data-reveal="0.2"
         >
           {t("exp.title")}
         </h1>
         <p 
           class="text-sm text-muted-foreground leading-relaxed max-w-xl opacity-0"
-          data-reveal="0.6"
+          data-reveal="0.4"
         >
           {t("exp.desc")}
         </p>
@@ -108,7 +108,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
     <section class="border-b border-border bg-secondary">
       <div 
         class="max-w-6xl mx-auto px-5 sm:px-8 py-8 opacity-0"
-        data-reveal="0.8"
+        data-reveal="0.6"
       >
         <StatCounters stats={stats} client:visible />
       </div>
@@ -122,7 +122,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       <div
         class="experience-sticky sticky top-0 flex h-svh overflow-hidden pt-14 pb-1 sm:pb-2 lg:pb-6 opacity-0"
         data-experience-sticky
-        data-reveal="1.0"
+        data-reveal="0.8"
       >
         <div
           class="experience-viewport my-auto w-full max-w-6xl max-h-full mx-auto px-5 sm:px-8 overflow-y-auto"
@@ -137,7 +137,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div 
           class="flex items-center gap-2 mb-8"
-          data-reveal="1.2"
+          data-reveal="0.2"
         >
           <Zap size={15} className="text-primary" />
           <h2 class="text-base font-semibold text-foreground">{t("exp.skillsTitle")}</h2>
@@ -147,7 +147,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
             skillGroups.map((group, i) => (
               <div 
                 class="p-5 rounded-lg border border-border bg-card"
-                data-reveal={1.2 + i * 0.1}
+                data-reveal={0.2 + i * 0.1}
               >
                 <p class="text-sm font-semibold text-foreground mb-3">{group.title}</p>
                 <ul class="space-y-2">
@@ -169,13 +169,13 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
         <h2 
           class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
-          data-reveal="1.3"
+          data-reveal="0.3"
         >
           {t("exp.ctaTitle")}
         </h2>
         <p 
           class="text-sm text-muted-foreground mb-7 max-w-md mx-auto leading-relaxed"
-          data-reveal="1.5"
+          data-reveal="0.5"
         >
           {t("exp.ctaDesc")}
         </p>
@@ -183,7 +183,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
           <a
             href={localePath(lang, "/services")}
             class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-            data-reveal="1.7"
+            data-reveal="0.7"
           >
             {t("btn.viewServices")} <ArrowRight size={15} className="inline" />
           </a>
@@ -191,7 +191,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
             href="/resume-andri-rahman-hakim.pdf"
             download
             class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xs border border-black dark:border-slate-500 bg-background text-foreground text-sm font-medium hover:bg-muted transition-colors"
-            data-reveal="1.8"
+            data-reveal="0.8"
           >
             <Download size={15} className="inline" /> {t("btn.downloadResume")}
           </a>

@@ -1,4 +1,5 @@
 ---
+import { getEntry } from "astro:content";
 import { Briefcase, ExternalLink } from "lucide-react";
 import { makeT, type Lang } from "../lib/i18n";
 
@@ -9,11 +10,14 @@ interface Props {
 const { lang } = Astro.props;
 const t = makeT(lang);
 
+const profileEntry = await getEntry("profile", "profile");
+if (!profileEntry) throw new Error("Missing profile content entry");
+
 const platforms = [
-  { name: "Upwork", href: "https://upwork.com", flag: "global" as const },
-  { name: "Sribulancer", href: "https://sribulancer.com", flag: "local" as const },
-  { name: "Projects.co.id", href: "https://projects.co.id", flag: "local" as const },
-  { name: "Fastwork", href: "https://fastwork.id", flag: "local" as const },
+  { name: "Upwork", href: profileEntry.data.jobPortals.upwork, flag: "global" as const },
+  { name: "Sribulancer", href: profileEntry.data.jobPortals.sribulancer, flag: "local" as const },
+  { name: "Projects.co.id", href: profileEntry.data.jobPortals.projectscoid, flag: "local" as const },
+  { name: "Fastwork", href: profileEntry.data.jobPortals.fastwork, flag: "local" as const },
 ];
 ---
 
@@ -21,23 +25,37 @@ const platforms = [
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
     <div class="flex flex-col lg:flex-row lg:items-start lg:gap-16 gap-8">
       <div class="lg:w-72 shrink-0">
-        <div class="flex items-center gap-2 mb-3">
+        <div 
+          class="flex items-center gap-2 mb-3"
+          data-reveal="0.2"
+        >
           <Briefcase size={15} className="text-primary" />
           <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
             {t("home.hireTitle")}
           </span>
         </div>
-        <h2 class="text-xl sm:text-2xl font-semibold text-foreground mb-3">{t("home.hireTitle")}</h2>
-        <p class="text-sm text-muted-foreground leading-relaxed">{t("home.hireDesc")}</p>
+        <h2 
+          class="text-xl sm:text-2xl font-semibold text-foreground mb-3"
+          data-reveal="0.3"
+        >
+          {t("home.hireTitle")}
+        </h2>
+        <p 
+          class="text-sm text-muted-foreground leading-relaxed" 
+          data-reveal="0.4"
+        >
+          {t("home.hireDesc")}
+        </p>
       </div>
       <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
         {
-          platforms.map((p) => (
+          platforms.map((p, i) => (
             <a
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
               class="group flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-muted/40 transition-all"
+              data-reveal={0.5 + i * 0.05}
             >
               <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0">

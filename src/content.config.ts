@@ -169,7 +169,7 @@ const site = defineCollection({
 const profile = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/profile' }),
   schema: z.object({
-    name: localized,
+    name: z.string(),
     role: localized,
     tagline: localized,
     sub: localized,
@@ -180,6 +180,25 @@ const profile = defineCollection({
     statProjectsValue: z.number(),
     statClients: localized,
     statClientsValue: z.number(),
+    email: z.string(),
+    phone: z.string(),
+    location: z.string(),
+    socials: z.object({
+      github: z.string().optional(),
+      gitlab: z.string().optional(),
+      linkedin: z.string().optional()
+    }),
+    jobPortals: z.object({
+      indeed: z.string().optional(),
+      glassdoor: z.string().optional(),
+      jobstreet: z.string().optional(),
+      kalibrr: z.string().optional(),
+      linkedin: z.string().optional(),
+      sribulancer: z.string().optional(),
+      projectscoid: z.string().optional(),
+      upwork: z.string().optional(),
+      fastwork: z.string().optional()
+    }),
   }),
 });
 
