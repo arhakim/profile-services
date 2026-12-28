@@ -166,7 +166,7 @@ export default function TechStackMarquee({
   return (
     <div className="w-full">
       {title && (
-        <p className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
+        <p className="text-xs font-medium text-muted-foreground">
           {title}
         </p>
       )}

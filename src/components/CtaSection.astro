@@ -35,7 +35,7 @@ interface Props {
   title: string;
   desc?: string;
   buttons?: CtaButton[];
-  /** Shows the pulsing open-for-work status badge above the heading. */
+  /** Shows the open-for-work status badge above the heading. */
   openToWork?: boolean;
   /** Overrides the default localized status badge text. */
   statusLabel?: string;
@@ -72,14 +72,10 @@ const icons = {
     {
       openToWork && (
         <div
-          class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-background/70 text-primary text-xs font-mono font-medium mb-4 border border-primary/15"
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-background text-primary text-xs font-medium mb-4 border border-primary/25"
           data-reveal-y="-40"
           data-reveal={revealAt(0)}
         >
-          <span class="relative flex h-2 w-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-          </span>
           {statusLabel ?? t("cta.openTitle")}
         </div>
       )
@@ -117,7 +113,7 @@ const icons = {
                 target={button.target}
                 rel={button.rel}
                 class:list={[
-                  "inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-md text-sm font-medium transition-colors border",
+                  "inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-md text-sm font-medium transition-colors border",
                   variant === "primary"
                     ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90"
                     : "bg-background text-foreground border-border hover:bg-muted",

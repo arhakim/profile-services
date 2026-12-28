@@ -99,7 +99,7 @@ const stats = [
       </div>
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
         <div 
-          class="logo-stage sticky top-0 w-full opacity-0" 
+          class="logo-stage relative w-full opacity-0" 
           data-logo-stage 
           data-reveal-y="-70" 
           data-reveal
@@ -113,25 +113,25 @@ const stats = [
             />
           </div>
         </div>
-        <div class="backdrop-blur-sm flex flex-col py-10">
+        <div class="flex flex-col py-10">
           <div class="flex flex-col md:flex-row justify-between">
             <div class="flex flex-col gap-1">
               <p 
-                class="self-stretch font-normal font-['Consolas'] leading-8 opacity-0"
+                class="self-stretch font-normal leading-8 opacity-0"
                 data-reveal-x="-40"
                 data-reveal="0.5"
               >
                 {t("home.greeting")}
               </p>
               <h1
-                class="text-4xl lg:text-5xl font-semibold text-foreground text-shadow-lg leading-[1.1] tracking-tight opacity-0"
+                class="text-4xl lg:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight opacity-0"
                 data-reveal-y="-40"
                 data-reveal="0.5"
               >
                 {profile.name}
               </h1>
               <p 
-                class="text-lg sm:text-xl text-primary text-shadow-lg font-medium opacity-0" 
+                class="text-lg sm:text-xl text-primary font-medium opacity-0" 
                 data-reveal="0.7"
               >
                 {profile.role}
@@ -162,7 +162,7 @@ const stats = [
       class="tagline-runway relative h-[200vh] border-b border-border bg-secondary"
       data-tagline-section
     >
-      <div class="sticky top-0 h-screen px-8 py-14 flex flex-col justify-center text-center">
+      <div class="sticky top-14 h-[calc(100svh-3.5rem)] px-8 py-14 flex flex-col justify-center text-center">
         <p
           class="text-2xl sm:text-3xl lg:text-6xl font-semibold leading-snug max-w-3xl mx-auto text-balance text-muted-foreground"
           data-tagline
@@ -199,7 +199,7 @@ const stats = [
                 <a
                   href={detailHref}
                   data-service-card
-                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-border rounded-md bg-card hover:shadow-md transition-[border-color,box-shadow] ${
+                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-border rounded-md bg-card hover:border-primary/50 transition-colors ${
                     isBento ? `w-full justify-center ${bentoSpans[i] ?? ""}` : ""
                   } ${isFeature ? "md:p-7 lg:p-8" : ""}`}
                 >
@@ -243,7 +243,7 @@ const stats = [
             {
               featuredProjects.map((proj, i) => (
                 <article
-                  class="project-gallery-card group flex flex-col border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow"
+                  class="project-gallery-card group flex flex-col border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors"
                   data-reveal={0.7 + i * 0.1}
                 >
                   <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-full sm:shrink-0 sm:self-stretch sm:min-h-130">
@@ -264,13 +264,13 @@ const stats = [
                       </div>
                     )}
                     <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
-                    <div class="pointer-events-none absolute top-3 left-3">
-                      <span class="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
+                    <div class="absolute top-3 left-3 z-10">
+                      <span class="px-2 py-0.5 rounded-md bg-background text-foreground text-[11px] font-medium border border-border">
                         {proj.data.category}
                       </span>
                     </div>
-                    <div class="pointer-events-none absolute top-3 right-3">
-                      <span class="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
+                    <div class="absolute top-3 right-3 z-10">
+                      <span class="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[11px] font-medium flex items-center gap-1">
                         <Star size={9} /> {t("badge.featured")}
                       </span>
                     </div>
@@ -287,7 +287,7 @@ const stats = [
                       <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
                         { proj.data.result && (
                           <div>
-                            <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            <p class="text-[11px] font-medium text-muted-foreground mb-1">
                               {t("label.result")}
                             </p>
                             <p class="text-xs text-foreground leading-relaxed">
@@ -297,7 +297,7 @@ const stats = [
                         )}
                         { proj.data.challenge && (
                           <div>
-                            <p class="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                            <p class="text-[11px] font-medium text-muted-foreground mb-1">
                               {t("label.challenge")}
                             </p>
                             <p class="text-xs text-foreground leading-relaxed">
@@ -325,7 +325,7 @@ const stats = [
             }
             <a
               href={localePath(lang, "/projects")}
-              class="project-gallery-card project-gallery-card--cta group flex flex-col items-center justify-center gap-3 border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow p-8 text-center"
+              class="project-gallery-card project-gallery-card--end group flex flex-col items-center justify-center gap-3 border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors p-8 text-center"
             >
               <span class="w-12 h-12 rounded-full bg-accent text-primary flex items-center justify-center transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <ArrowRight size={20} />
@@ -366,7 +366,7 @@ const stats = [
                     aria-hidden={copy > 0 || undefined}
                   >
                     {row.map((tm) => (
-                      <article class="testimonial-card flex flex-col p-5 hover:shadow-md border border-border rounded-md bg-card">
+                      <article class="testimonial-card flex flex-col p-5 hover:border-primary/50 transition-colors border border-border rounded-md bg-card">
                         <div class="flex gap-0.5 mb-4">
                           {Array.from({ length: tm.data.rating }).map((_, i) => (
                             <Star key={i} size={13} className="text-primary fill-primary" />
@@ -427,6 +427,12 @@ const stats = [
 </BaseLayout>
 
 <style>
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
   .logo-stage {
     perspective: 900px;
   }
@@ -437,13 +443,13 @@ const stats = [
   }
 
   .logo-img {
-    filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.14));
-    transition: filter 0.4s ease;
+    filter: var(--logo-shadow);
+    transition: filter var(--dur-long) var(--ease-out);
     backface-visibility: hidden;
   }
 
   .logo-stage:hover .logo-img {
-    filter: drop-shadow(0 20px 24px rgb(0 0 0 / 0.24));
+    filter: var(--logo-shadow-hover);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -508,7 +514,7 @@ const stats = [
     scroll-snap-align: center;
   }
 
-  .project-gallery-card--cta {
+  .project-gallery-card--end {
     width: min(84vw, 24rem);
   }
 

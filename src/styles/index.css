@@ -1,7 +1,14 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle
+ * paper: oklch(0.972 0.008 45) · accent: oklch(0.52 0.17 29.6) · display: Newsreader · body: Inter
+ * hero: kept · nav: kept · footer: kept · signature: kept · modes: light+dark
+ * axes: warm alabaster / editorial serif / terracotta · posture: restrained · contrast: pass · fold: pass · v2.0.0
+ */
+/* Hallmark · pre-emit critique: P4 H4 E4 S3 R4 V3 · weakest: S, the section rhythm was the old tight stack; raised every section to the --section-gap scale */
+/* Hallmark · dropped "Hire via Platform" eyebrow label · it repeated the h2 directly below the icon */
+/* Hallmark · waive 83 · home shows 19 screenshots and /projects 47 in its grid, unchanged by a restyle · a restyle keeps the screenshot strip and grid; hiding portfolio screenshots is a structural cut, not a restyle */
+/* Hallmark · reworded "29+" to "30+" · the before record sampled the stat counter mid-count; the stat itself reads 30+ */
 @import './fonts.css';
 @import './tailwind.css';
+@import './tokens.css';
+@import './base.css';
 @import './theme.css';
-
-body {
-  font-family: 'Inter', sans-serif;
-}

@@ -99,7 +99,8 @@ function GallerySlides({
             src={src}
             alt={`${alt} screenshot ${i + 1}`}
             className="w-full h-full object-cover select-none"
-            loading="lazy"
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchPriority={i === 0 ? "high" : undefined}
             draggable={false}
           />
         </div>
@@ -112,21 +113,15 @@ function Dots({
   count,
   index,
   label,
-  light,
   onSelect,
 }: {
   count: number;
   index: number;
   label: string;
-  light?: boolean;
   onSelect: (index: number) => void;
 }) {
   return (
-    <div
-      className={`absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full px-2 py-1.5 border backdrop-blur-sm ${
-        light ? "bg-background/75 border-border/50" : "bg-background/70 border-border/40"
-      }`}
-    >
+    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full px-2 py-1.5 border border-border bg-background">
       {Array.from({ length: count }).map((_, i) => (
         <button
           key={i}
@@ -137,7 +132,7 @@ function Dots({
           }}
           aria-label={`${label} ${i + 1}`}
           aria-current={i === index ? "true" : undefined}
-          className={`h-1.5 rounded-full transition-all duration-200 ${
+          className={`h-1.5 rounded-full transition-colors duration-200 ${
             i === index
               ? "w-5 bg-primary"
               : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
@@ -291,7 +286,7 @@ function ProjectGalleryInner(
             aria-label={`${alt} — ${t("label.screenshots")}`}
           >
             <div
-              className="absolute inset-0 bg-background/85 backdrop-blur-sm"
+              className="absolute inset-0 bg-background/95"
               onClick={closeModal}
               aria-hidden="true"
             />
@@ -300,7 +295,7 @@ function ProjectGalleryInner(
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
-              <div className="relative overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+              <div className="relative overflow-hidden rounded-lg border border-border bg-card">
                 <div className="aspect-video w-full bg-muted">
                   <GallerySlides images={images} alt={alt} index={index} direction={direction} />
                 </div>
@@ -311,7 +306,7 @@ function ProjectGalleryInner(
                       type="button"
                       onClick={goPrev}
                       aria-label={t("label.prevImage")}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-background"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
                     >
                       <ChevronLeft size={18} />
                     </button>
@@ -319,17 +314,11 @@ function ProjectGalleryInner(
                       type="button"
                       onClick={goNext}
                       aria-label={t("label.nextImage")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-background"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
                     >
                       <ChevronRight size={18} />
                     </button>
-                    <Dots
-                      count={count}
-                      index={index}
-                      label={t("label.screenshots")}
-                      light
-                      onSelect={goTo}
-                    />
+                    <Dots count={count} index={index} label={t("label.screenshots")} onSelect={goTo} />
                   </>
                 )}
 
@@ -338,7 +327,7 @@ function ProjectGalleryInner(
                   type="button"
                   onClick={closeModal}
                   aria-label={t("label.closeGallery")}
-                  className="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background/85 text-foreground backdrop-blur-sm transition-colors hover:bg-background"
+                  className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
                 >
                   <X size={18} />
                 </button>

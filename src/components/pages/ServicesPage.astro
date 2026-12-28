@@ -61,14 +61,14 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
   ogImage={seoEntry.data.ogImage}
 >
   <section class="border-b border-border">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-10 sm:pt-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-16 sm:pb-14">
       <div 
         class="flex items-center gap-2 mb-4 opacity-0"
         data-reveal
         data-reveal-y="-30"
       >
         <Briefcase size={15} className="text-primary" />
-        <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
+        <span class="text-xs font-medium text-primary">
           {t("nav.services")}
         </span>
       </div>
@@ -96,7 +96,7 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
             const detailHref = localePath(lang, `/services/${svc.id}/`);
             return (
               <div
-                class={`relative flex flex-col p-5 rounded-lg border transition-shadow hover:shadow-sm opacity-0 ${
+                class={`relative flex flex-col p-5 rounded-lg border hover:border-primary/50 transition-colors opacity-0 ${
                   svc.data.popular
                     ? "border-primary/30 bg-card ring-1 ring-primary/10"
                     : "border-border bg-card"
@@ -104,7 +104,7 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                 data-reveal={0.6 + i * 0.1}
               >
                 {svc.data.popular && (
-                  <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-accent text-primary text-[11px] font-mono font-medium border border-primary/15">
+                  <span class="absolute top-4 right-4 px-2 py-0.5 rounded-full bg-accent text-primary text-[11px] font-medium border border-primary/25">
                     {t("badge.popular")}
                   </span>
                 )}
@@ -197,7 +197,7 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                 </a>
               </div>
               <div class="lg:w-80 p-6 sm:p-8 flex flex-col gap-4">
-                <p class="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+                <p class="text-xs font-medium text-muted-foreground mb-1">
                   {t("home.pricingOptions")}
                 </p>
                 {longTerm.data.pricing.map((p, i) => (
@@ -234,16 +234,16 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
   <HireSection lang={lang} />
 
   <section class="border-t border-border">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
-      <div class="max-w-2xl">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+      <div>
         <h2 
-          class="text-xl sm:text-2xl font-semibold text-foreground mb-2" 
+          class="text-foreground mb-2" 
           data-reveal="1.6"
         >
           {t("home.faqTitle")}
         </h2>
         <p 
-          class="text-sm text-muted-foreground mb-10" 
+          class="text-sm text-muted-foreground mb-10 max-w-2xl" 
           data-reveal="1.7"
         >
           {t("home.faqDesc")}
@@ -294,3 +294,11 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
     ]}
   />
 </BaseLayout>
+
+<style>
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

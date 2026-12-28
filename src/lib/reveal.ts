@@ -80,7 +80,7 @@ export function revealElement(el: HTMLElement, options: RevealOptions = {}): () 
         y: 0,
         duration: 0.5,
         delay,
-        ease: "back.out(1.2)",
+        ease: "power2.out",
         overwrite: "auto",
       });
     },

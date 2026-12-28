@@ -97,10 +97,9 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
             </div>
             {svc.popular && (
               <span 
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-accent text-primary text-xs font-mono font-medium border border-primary/15 mb-4"
+                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-primary text-xs font-medium border border-primary/25 mb-4"
                 data-reveal="0.5"
               >
-                <span class="w-1.5 h-1.5 rounded-full bg-primary" />
                 {t("badge.popular")}
               </span>
             )}
@@ -381,7 +380,7 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
               return (
                 <a
                   href={localePath(lang, `/services/${s.id}/`)}
-                  class="text-left flex flex-col gap-3 p-4 rounded-lg border border-border bg-card hover:border-primary/30 hover:shadow-sm transition-all group"
+                  class="text-left flex flex-col gap-3 p-4 rounded-lg border border-border bg-card hover:border-primary/50 transition-colors group"
                   data-reveal={1.1 + i * 0.1}
                 >
                   <div class="w-8 h-8 rounded-md bg-muted text-muted-foreground flex items-center justify-center group-hover:bg-accent group-hover:text-primary transition-colors">
@@ -426,3 +425,11 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
     />
   </div>
 </BaseLayout>
+
+<style>
+  h1, h2, h3, h4 {
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+</style>

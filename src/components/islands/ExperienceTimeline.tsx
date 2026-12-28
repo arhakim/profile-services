@@ -183,7 +183,7 @@ export default function ExperienceTimeline({
   return (
     <div ref={rootRef} className="flex flex-col lg:flex-row gap-2 sm:gap-6 lg:gap-16">
       <div className="lg:w-56 shrink-0">
-        <p className="hidden lg:block text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider mb-3">
+        <p className="hidden lg:block text-xs font-medium text-muted-foreground mb-3">
           Timeline
         </p>
         <nav
@@ -206,7 +206,7 @@ export default function ExperienceTimeline({
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
-                <span className="block font-mono text-[10px] mb-0.5 opacity-60">
+                <span className="block font-mono text-[11px] mb-0.5 opacity-60">
                   {exp.period.split("–")[0].trim()}
                 </span>
                 <span className="block leading-tight">
@@ -270,12 +270,11 @@ export default function ExperienceTimeline({
                     </h3>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {exp.current && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent border border-primary/15 text-primary text-[10px] font-mono font-medium">
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent border border-primary/25 text-primary text-[11px] font-medium">
                           {labels.active}
                         </span>
                       )}
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border bg-muted text-muted-foreground border-border">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-muted text-muted-foreground border-border">
                         {exp.type}
                       </span>
                     </div>

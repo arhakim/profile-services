@@ -59,7 +59,7 @@ function ProjectCard({
   labels: ProjectLabels;
 }) {
   return (
-    <article className="group flex flex-col flex-1 border border-border rounded-md overflow-hidden bg-card hover:shadow-md transition-shadow">
+    <article className="group flex flex-col flex-1 border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors">
       <div className="relative overflow-hidden bg-muted aspect-video">
         {project.gallery.length > 0 ? (
           <ProjectGallery images={project.gallery} alt={project.title} lang={lang} />
@@ -73,12 +73,12 @@ function ProjectCard({
           </div>
         )}
         <div className="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
-        <div className="pointer-events-none absolute top-3 left-3 flex items-center gap-1.5">
-          <span className="px-2 py-0.5 rounded-md bg-background/90 backdrop-blur-sm text-foreground text-[11px] font-mono font-medium border border-border/50">
+        <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+          <span className="px-2 py-0.5 rounded-md bg-background text-foreground text-[11px] font-medium border border-border">
             {project.category}
           </span>
           {project.featured && (
-            <span className="px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-primary-foreground text-[11px] font-mono font-medium flex items-center gap-1">
+            <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[11px] font-medium flex items-center gap-1">
               <Star size={9} /> {labels.featured}
             </span>
           )}
@@ -96,7 +96,7 @@ function ProjectCard({
           <div className="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
             { project.result && (
               <div>
-                <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                <p className="text-[11px] font-medium text-muted-foreground mb-1">
                   {labels.result}
                 </p>
                 <p className="text-xs text-foreground leading-relaxed">
@@ -190,7 +190,7 @@ function CategoryButton({
     <button
       ref={ref}
       onClick={onClick}
-      className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xs border border-border text-xs font-medium transition-colors ${
+      className={`shrink-0 flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-xs border border-border text-xs font-medium transition-colors ${
         active
           ? "bg-primary text-primary-foreground"
           : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -198,8 +198,8 @@ function CategoryButton({
     >
       {label}
       <span
-        className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
-          active ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground"
+        className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full ${
+          active ? "bg-background text-primary" : "bg-muted text-muted-foreground"
         }`}
       >
         {count}
@@ -244,7 +244,7 @@ function ProjectEntry({
             <div className="mt-1 px-4 py-4 rounded-md border border-border bg-card space-y-3">
               { project.challenge && (
                 <div>
-                  <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                  <p className="text-[11px] font-medium text-muted-foreground mb-1.5">
                     {labels.challenge}
                   </p>
                   <p className="text-sm text-muted-foreground leading-relaxed">
@@ -253,7 +253,7 @@ function ProjectEntry({
                 </div>
               )}
               <div>
-                <p className="text-[11px] font-mono font-medium text-muted-foreground uppercase tracking-wide mb-1.5">
+                <p className="text-[11px] font-medium text-muted-foreground mb-1.5">
                   {labels.techFull}
                 </p>
                 <div className="flex flex-wrap gap-1.5">

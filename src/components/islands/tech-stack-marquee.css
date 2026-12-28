@@ -1,3 +1,4 @@
+/* Hallmark · restyle · TechStackMarquee track: fades at both edges, pauses on hover/focus, calms under prefers-reduced-motion */
 /* Fade the icons out at both edges instead of a hard clip. */
 .tech-marquee {
   -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);

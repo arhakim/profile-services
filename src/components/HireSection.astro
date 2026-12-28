@@ -26,13 +26,10 @@ const platforms = [
     <div class="flex flex-col lg:flex-row lg:items-start lg:gap-16 gap-8">
       <div class="lg:w-72 shrink-0">
         <div 
-          class="flex items-center gap-2 mb-3"
+          class="flex items-start gap-2 mb-4"
           data-reveal="0.2"
         >
-          <Briefcase size={15} className="text-primary" />
-          <span class="text-xs font-mono font-medium text-primary uppercase tracking-wider">
-            {t("home.hireTitle")}
-          </span>
+          <Briefcase size={18} className="text-primary mt-1.5" />
         </div>
         <h2 
           class="text-xl sm:text-2xl font-semibold text-foreground mb-3"
@@ -54,7 +51,7 @@ const platforms = [
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/30 hover:bg-muted/40 transition-all"
+              class="group flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-muted transition-colors"
               data-reveal={0.5 + i * 0.05}
             >
               <div class="flex items-center gap-3">
@@ -64,7 +61,7 @@ const platforms = [
                 <span class="text-sm font-medium text-foreground">{p.name}</span>
               </div>
               <span
-                class={`text-[10px] font-mono font-medium px-2 py-0.5 rounded-full shrink-0 ${
+                class={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
                   p.flag === "global"
                     ? "bg-accent text-primary border border-primary/15"
                     : "bg-muted text-muted-foreground border border-border"

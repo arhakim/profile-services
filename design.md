@@ -1,0 +1,90 @@
+# Design system (locked)
+
+Hallmark restyle of ar-hakim.com. Genre: editorial. Brand: terracotta accent and `/img/logo.png` kept.
+Depth: restyle (system only; layout, sections, copy and wiring unchanged).
+Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline script in `src/layouts/BaseLayout.astro`.
+
+## Sources
+
+| File | Owns |
+| --- | --- |
+| `src/styles/tokens.css` | Every token: palette, type scale, spacing, easings, durations, radii, semantic aliases, dark values |
+| `src/styles/base.css` | Element defaults that win over utilities: overflow clipping, focus ring, heading scale, active/disabled states, reduced motion |
+| `src/styles/theme.css` | Tailwind v4 `@theme inline` bridge: the project's token names (`--background`, `--primary`, …) and `--font-mono`, radii |
+| `src/styles/fonts.css` | The three faces |
+| `src/styles/index.css` | Stamp, contract, and import order: fonts, tailwind, tokens, base, theme |
+
+Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `text-primary`, `bg-primary`, `bg-accent`, `border-border`) rather than the palette tokens directly.
+
+## Colour
+
+| Role | Light (oklch) | Dark (oklch) |
+| --- | --- | --- |
+| `--background` (paper) | `0.972 0.008 45` | `0.155 0.012 42` |
+| `--secondary` / `--muted` | `0.948 0.011 45` | `0.195 0.013 42` / `0.235 0.014 42` |
+| `--card` | `0.972 0.008 45` | `0.195 0.013 42` |
+| `--foreground` (ink) | `0.225 0.018 38` | `0.945 0.008 42` |
+| `--muted-foreground` | `0.44 0.016 40` | `0.7 0.014 42` |
+| `--border` / `--input` | `0.86 0.014 42` | `0.31 0.014 42` |
+| `--primary` (terracotta) | `0.52 0.17 29.6` | `0.7 0.145 29.6` |
+| `--primary-foreground` | `0.985 0.006 42` | `0.17 0.012 42` |
+| `--accent` (soft band) | `0.945 0.022 30` | `0.26 0.045 30` |
+| `--accent-foreground` | `0.42 0.16 29.6` | `0.8 0.12 29.6` |
+| `--ring` (focus) | `0.52 0.19 29.6` | `0.72 0.16 29.6` |
+
+- Hue stays on the brand terracotta (29.6). Paper carries a warm hue of 45, never cream (55–105).
+- No pure `#fff` or `#000`; every neutral has chroma ≥ 0.008.
+- Contrast ≥ 4.5:1 for body text, buttons and links in both modes (light ink/paper 15.8, accent/paper 5.52, accent-ink/accent 5.74; dark 16.6, 6.89, 6.74).
+- Accent posture: restrained. The accent covers under 5% of a screen: one filled primary per screen, soft accent bands for callouts, terracotta text for signals.
+- No colour literals outside `tokens.css`. Sheen, logo shadows and surfaces are tokens (`--color-sheen`, `--logo-shadow`, …).
+
+## Type
+
+- **Display:** Newsreader (weight 600, tracking `-0.022em`), headings `h1`–`h4` by `base.css`: `h1` `--text-display-s` (~60px at 1440), `h2` `--text-section` (~52px), `h3` `--text-title` (~25px), `h4` `--text-lg`. Every head carries `text-wrap: balance`, `overflow-wrap: break-word`, `min-width: 0`.
+- **Body:** Inter 16px, line-height 1.55; prose measure ≤ 65ch (aliases at 68ch). `p` gets `text-wrap: pretty`.
+- **Figures only:** JetBrains Mono (prices, durations, periods, step numbers, stat count).
+- Three families total. Never declare any other `--font-*` token (no `--font-size`, `--font-weight-*`).
+- Labels are body face, small (`text-xs` / `text-[11px]`), sentence case, untracked. No uppercase, no tracked caps, no mono labels.
+- Headings are foreground ink; terracotta is for the role line, links and the small section label.
+
+## Shape, surface, depth
+
+- Radii: `--radius-card: 4px` for cards/inputs, `999px` for pills and badges; `--radius` drives Tailwind `rounded-md`/`lg`.
+- Surface ladder: paper → (hairline border) → tinted `bg-secondary` band → well `bg-muted`. Cards commit to a hairline border, never a border plus a shadow. No `shadow-*`, no `backdrop-blur`.
+- Borders do the separating: `border-border`; hover on a card turns its border `border-primary/50` and transitions colour only.
+
+## Space and rhythm
+
+- Section vertical padding ≥ 64px per side near a band change and ≥ 112px between same-colour sections; vary the rhythm (hero, content band, CTA band, footer).
+- Footer is a `bg-secondary` band with `pt-20 pb-12`.
+- Container: `max-w-6xl mx-auto px-5 sm:px-8`. Nav height 56px (`h-14`), sticky `top-0`; any second sticky offset by `top-14`.
+
+## Motion
+
+- Durations: `--dur-micro 120ms`, `--dur-short 220ms`, `--dur-long 420ms`; easing `--ease-out`, `--ease-in`, `--ease-in-out` (no overshoot, no bounce).
+- Only `transform`, `opacity`, colour and border-colour animate. Never `transition: all`, never width/height/top/left.
+- Reveals run through `src/lib/reveal.ts` with `power2.out`; reduced motion sets everything visible in place.
+- Hover pauses the tech marquee and the testimonial track; `prefers-reduced-motion` stops both.
+
+## States
+
+- `:focus-visible`: 2px solid `--ring` (`var(--color-focus)`), 2px offset, instant — set in `base.css`.
+- `:active`: `a:active, button:active` 0.82 opacity. `:disabled`: 0.55 opacity + `not-allowed`.
+- Controls in marketing surfaces stand 42–54px tall (`min-h-11`).
+- Hover signals are colour/border changes only.
+
+## Component conventions
+
+- **Buttons:** one filled terracotta primary per screen (`bg-primary text-primary-foreground border-primary hover:bg-primary/90`), secondary `bg-background text-foreground border-border hover:bg-muted`; `min-h-11 px-6 py-2.5 rounded-md text-sm font-medium transition-colors`.
+- **Badges:** solid (`bg-background` or `bg-primary`), never translucent, never blurred; above media via `z-10`.
+- **Cards:** `rounded-md border border-border bg-card`, hover `border-primary/50 transition-colors`.
+- **Detail rows:** label `text-[11px] font-medium text-muted-foreground`, body `text-xs text-foreground leading-relaxed`.
+- **Decorative dots/spinners** are not used.
+
+## Dark mode
+
+Dark values live only in the `.dark` block of `tokens.css`; `@custom-variant dark (&:is(.dark *))` stays in `theme.css`. Cards in dark are lighter than the canvas (`paper-2`), shadows are off, accents lift lightness and drop chroma slightly, hue never moves. No `@media (prefers-color-scheme)` rules fight the explicit Light/Dark toggle.
+
+## Hallmark stamp
+
+The stamp is the first block of `src/styles/index.css` (`genre: editorial · theme: brand · redesign: restyle · modes: light+dark · posture: restrained`). Waivers in force: gate 83 (screenshot-heavy pages, kept unchanged by a restyle); recorded reword: `"29+" to "30+"` (stat count-up sampled mid-animation in the before record).

@@ -60,7 +60,7 @@ export default function StatCounters({
 }) {
   return (
     <div
-      className={`flex flex-row justify-around gap-8 sm:gap-12${className ? ` ${className}` : ""}`}
+      className={`flex flex-row flex-wrap justify-center gap-x-6 gap-y-4 sm:flex-nowrap sm:justify-around sm:gap-12${className ? ` ${className}` : ""}`}
     >
       {stats.map((stat) => (
         <StatCounter key={stat.label} {...stat} />
