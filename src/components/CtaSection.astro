@@ -1,8 +1,21 @@
 ---
-import { ArrowRight, Download, ExternalLink, MessageCircle } from "lucide-react";
+import {
+  ArrowRight,
+  Download,
+  ExternalLink,
+  Linkedin,
+  Mail,
+  MessageCircle,
+} from "lucide-react";
 import { makeT, type Lang } from "../lib/i18n";
 
-type CtaIcon = "arrow-right" | "external-link" | "message-circle" | "download";
+type CtaIcon =
+  | "arrow-right"
+  | "external-link"
+  | "message-circle"
+  | "download"
+  | "mail"
+  | "linkedin";
 
 interface CtaButton {
   label: string;
@@ -49,6 +62,8 @@ const icons = {
   "external-link": ExternalLink,
   "message-circle": MessageCircle,
   download: Download,
+  mail: Mail,
+  linkedin: Linkedin,
 };
 ---
 

@@ -276,12 +276,18 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
   <CtaSection
     lang={lang}
     reveal={1.9}
-    title={t("home.ctaTitle")}
-    desc={t("home.ctaDesc")}
+    title={t("svc.ctaTitle")}
+    desc={t("svc.ctaDesc")}
     buttons={[
       {
-        label: t("btn.chatWhatsapp"),
-        href: "https://wa.me/62",
+        label: t("svc.ctaBtn1"),
+        href: localePath(lang, "/contact"),
+        icon: "arrow-right",
+      },
+      {
+        label: t("svc.ctaBtn2"),
+        href: "https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20diskusi",
+        variant: "secondary",
         icon: "message-circle",
         iconPosition: "left",
       },

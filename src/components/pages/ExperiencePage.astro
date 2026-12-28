@@ -173,17 +173,16 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       desc={t("exp.ctaDesc")}
       buttons={[
         {
-          label: t("btn.viewServices"),
-          href: localePath(lang, "/services"),
+          label: t("exp.ctaBtn1"),
+          href: localePath(lang, "/projects"),
           icon: "arrow-right",
         },
         {
-          label: t("btn.downloadResume"),
-          href: "/resume-andri-rahman-hakim.pdf",
+          label: t("exp.ctaBtn2"),
+          href: localePath(lang, "/contact"),
           variant: "secondary",
-          icon: "download",
+          icon: "message-circle",
           iconPosition: "left",
-          download: true,
         },
       ]}
     />

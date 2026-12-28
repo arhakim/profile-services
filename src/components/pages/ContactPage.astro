@@ -11,6 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaSection from "../CtaSection.astro";
 import { makeT, type Lang } from "../../lib/i18n";
 
 interface Props {
@@ -267,7 +268,7 @@ const infoItems = [
       </div>
     </section>
 
-    <section class="border-b border-border bg-secondary">
+    <section class="bg-secondary">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 sm:py-12">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {
@@ -284,5 +285,32 @@ const infoItems = [
         </div>
       </div>
     </section>
+
+    <CtaSection
+      lang={lang}
+      reveal={0.9}
+      title={t("contact.ctaTitle")}
+      desc={t("contact.ctaDesc")}
+      buttons={[
+        {
+          label: t("contact.ctaBtn1"),
+          href: "mailto:" + profileEntry.data.email,
+          icon: "mail",
+          iconPosition: "left",
+        },
+        {
+          label: t("contact.ctaBtn2"),
+          href:
+            lang === "en"
+              ? (profileEntry.data.socials.linkedin ?? "mailto:" + profileEntry.data.email)
+              : "https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20diskusi",
+          variant: "secondary",
+          icon: lang === "en" ? "linkedin" : "message-circle",
+          iconPosition: "left",
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+      ]}
+    />
   </div>
 </BaseLayout>

@@ -407,16 +407,17 @@ const stats = [
       lang={lang}
       reveal={0.4}
       openToWork
-      title={t("cta.openDesc")}
+      title={t("home.ctaTitle")}
+      desc={t("home.ctaDesc")}
       buttons={[
         {
-          label: t("btn.conversation"),
+          label: t("home.ctaBtn1"),
           href: localePath(lang, "/contact"),
           icon: "arrow-right",
         },
         {
-          label: t("btn.viewServices"),
-          href: localePath(lang, "/services"),
+          label: t("home.ctaBtn2"),
+          href: localePath(lang, "/projects"),
           variant: "secondary",
           icon: "external-link",
         },
