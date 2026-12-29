@@ -289,7 +289,7 @@ export default function ProjectsExplorer({
     <div>
       <section className="border-b border-border bg-secondary sticky top-14 z-40">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex items-center gap-1 overflow-x-auto py-3" data-lenis-prevent>
+          <div className="flex items-center gap-1 overflow-x-auto py-3">
             {categories.map((cat, i) => (
               <CategoryButton
                 key={cat}

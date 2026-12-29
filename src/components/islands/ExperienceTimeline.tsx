@@ -187,7 +187,6 @@ export default function ExperienceTimeline({
         <nav
           ref={navRef}
           className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
-          data-lenis-prevent
           data-reveal="1.0"
         >
           {experiences.map((exp, i) => {
