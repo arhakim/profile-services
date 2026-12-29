@@ -1,6 +1,6 @@
 ---
 import { getEntry } from "astro:content";
-import { Github, Download } from "lucide-react";
+import { Github, Linkedin, Download } from "lucide-react";
 import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"div"> {}
@@ -23,6 +23,14 @@ const linkClass = "btn btn-secondary btn-sm gap-1.5 px-3 py-1.5 text-xs text-mut
     <Github size={13} /> GitHub
   </a>
   <a
+    href={profileEntry.data.socials.linkedin}
+    target="_blank"
+    rel="noopener noreferrer"
+    class={linkClass}
+  >
+    <Linkedin size={13} /> LinkedIn
+  </a>
+  <!-- <a
     href={profileEntry.data.socials.gitlab}
     target="_blank"
     rel="noopener noreferrer"
@@ -34,7 +42,7 @@ const linkClass = "btn btn-secondary btn-sm gap-1.5 px-3 py-1.5 text-xs text-mut
       ></path>
     </svg>
     GitLab
-  </a>
+  </a> -->
   <a
     href="/resume-andri-rahman-hakim.pdf"
     target="_blank"
