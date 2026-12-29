@@ -1,7 +1,7 @@
 # Design system (locked)
 
 Hallmark restyle of ar-hakim.com. Genre: editorial. Brand: terracotta accent and `/img/logo.png` kept.
-Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions), and a developer-layer pass added semantic component classes, a technical-metadata role for the mono face, and Lenis smooth scrolling.
+Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions), and a developer-layer pass added semantic component classes, a technical-metadata role for the mono face, and Lenis smooth scrolling; the home service cards were later recomposed on the same system.
 Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline script in `src/layouts/BaseLayout.astro`.
 
 ## Sources
@@ -79,6 +79,7 @@ Use the semantic component classes above for visual style, Tailwind utilities fo
 - **Buttons:** `btn` plus `btn-primary` (one filled terracotta per screen) or `btn-secondary`; modifiers `btn-sm`, `btn-block`; icon-only controls use `btn-icon` or `btn-icon-outline`. Layout utilities (`min-h-11`, padding, width) stay in markup only where a one-off size is needed.
 - **Badges:** `.badge` (solid `bg-background` outline) or `.badge-accent` (stone surface `--accent`, terracotta-deep text), never translucent, never blurred; above media via `z-10`. Tech chips use `.tag`; icon surfaces use `.icon-tile` (stone by default, `bg-muted` override where muted).
 - **Cards:** `.card`; interactive cards add `.card-interactive` (hover border terracotta mix); highlighted cards add `.card-featured` (terracotta-mix border plus hairline ring).
+- **Service cards (home):** 5-card bento; the featured cell spans 2×2 with `.card-featured`, a larger Newsreader title, and the first three includes; every card has a top row of `.icon-tile`, mono order index and popular `.badge-accent`, title and description, then a hairline footer with mono duration/price and an arrow `.icon-tile`. Left-aligned; desktop deals the cards in on scroll, while mobile and reduced motion keep them in normal flow.
 - **Paper grid:** `.paper-grid` draws the 48px hairline blueprint grid on hero and CTA bands (token-derived lines, never a literal colour).
 - **CTA band:** `bg-secondary` with `.paper-grid`, never a tinted accent fill; status line is a `.badge` above the heading.
 - **Footer colophon:** a mono `text-[11px]` line beside the copyright naming the real stack (Astro, Tailwind CSS, GSAP, Lenis) and faces (Newsreader, Inter, JetBrains Mono).
