@@ -51,22 +51,16 @@ const platforms = [
               href={p.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="group flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-muted transition-colors"
+              class="card card-interactive group flex items-center justify-between gap-4 px-4 py-3.5 rounded-lg hover:bg-muted"
               data-reveal={0.5 + i * 0.05}
             >
               <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-md bg-muted flex items-center justify-center shrink-0">
+                <div class="icon-tile w-8 h-8 bg-muted">
                   <ExternalLink size={13} className="text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
                 <span class="text-sm font-medium text-foreground">{p.name}</span>
               </div>
-              <span
-                class={`text-[11px] font-medium px-2 py-0.5 rounded-full shrink-0 ${
-                  p.flag === "global"
-                    ? "bg-accent text-primary border border-primary/15"
-                    : "bg-muted text-muted-foreground border border-border"
-                }`}
-              >
+              <span class={`badge shrink-0 ${p.flag === "global" ? "badge-accent" : ""}`}>
                 {p.flag === "global" ? t("label.global") : t("label.local")}
               </span>
             </a>

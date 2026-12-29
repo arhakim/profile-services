@@ -11,6 +11,7 @@ import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { makeT, type Lang } from "../../lib/i18n";
+import { startSmoothScroll, stopSmoothScroll } from "../../lib/smoothScroll";
 
 export interface ProjectGalleryProps {
   images: string[];
@@ -234,11 +235,13 @@ function ProjectGalleryInner(
     window.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    stopSmoothScroll();
     closeButtonRef.current?.focus();
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      startSmoothScroll();
     };
   }, [open, closeModal, goNext, goPrev]);
 
@@ -295,7 +298,7 @@ function ProjectGalleryInner(
               onMouseEnter={() => setPaused(true)}
               onMouseLeave={() => setPaused(false)}
             >
-              <div className="relative overflow-hidden rounded-lg border border-border bg-card">
+              <div className="card relative overflow-hidden rounded-lg">
                 <div className="aspect-video w-full bg-muted">
                   <GallerySlides images={images} alt={alt} index={index} direction={direction} />
                 </div>
@@ -306,7 +309,7 @@ function ProjectGalleryInner(
                       type="button"
                       onClick={goPrev}
                       aria-label={t("label.prevImage")}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+                      className="btn-icon btn-icon-outline absolute left-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full"
                     >
                       <ChevronLeft size={18} />
                     </button>
@@ -314,7 +317,7 @@ function ProjectGalleryInner(
                       type="button"
                       onClick={goNext}
                       aria-label={t("label.nextImage")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+                      className="btn-icon btn-icon-outline absolute right-3 top-1/2 -translate-y-1/2 z-20 h-11 w-11 rounded-full"
                     >
                       <ChevronRight size={18} />
                     </button>
@@ -327,14 +330,14 @@ function ProjectGalleryInner(
                   type="button"
                   onClick={closeModal}
                   aria-label={t("label.closeGallery")}
-                  className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-foreground transition-colors hover:bg-muted"
+                  className="btn-icon btn-icon-outline absolute right-3 top-3 z-20 h-11 w-11 rounded-full"
                 >
                   <X size={18} />
                 </button>
               </div>
 
               {count > 1 && (
-                <p className="mt-3 text-center font-mono text-[11px] text-muted-foreground">
+                <p className="mt-3 text-center font-mono text-xs text-muted-foreground">
                   {index + 1} / {count}
                 </p>
               )}

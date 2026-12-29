@@ -59,7 +59,7 @@ function ProjectCard({
   labels: ProjectLabels;
 }) {
   return (
-    <article className="group flex flex-col flex-1 border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors">
+    <article className="card card-interactive group flex flex-col flex-1 overflow-hidden">
       <div className="relative overflow-hidden bg-muted aspect-video">
         {project.gallery.length > 0 ? (
           <ProjectGallery images={project.gallery} alt={project.title} lang={lang} />
@@ -74,11 +74,9 @@ function ProjectCard({
         )}
         <div className="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
         <div className="absolute top-3 left-3 z-10 flex items-center gap-1.5">
-          <span className="px-2 py-0.5 rounded-md bg-background text-foreground text-[11px] font-medium border border-border">
-            {project.category}
-          </span>
+          <span className="badge">{project.category}</span>
           {project.featured && (
-            <span className="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[11px] font-medium flex items-center gap-1">
+            <span className="badge badge-accent">
               <Star size={9} /> {labels.featured}
             </span>
           )}
@@ -93,7 +91,7 @@ function ProjectCard({
           {bl(project.description, lang)}
         </p>
         { project.result && (
-          <div className="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
+          <div className="rounded-md border border-border bg-secondary px-3 py-2.5 mb-4 space-y-3">
             { project.result && (
               <div>
                 <p className="text-[11px] font-medium text-muted-foreground mb-1">
@@ -107,24 +105,19 @@ function ProjectCard({
           </div>
         )}
         {project.note && (
-          <div className="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4">
+          <div className="rounded-md border border-border bg-secondary px-3 py-2.5 mb-4">
             <p className="text-xs text-muted-foreground leading-relaxed">{bl(project.note, lang)}</p>
           </div>
         )}
         {project.tech.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-4">
             {project.tech.slice(0, 5).map((tech) => (
-              <span
-                key={tech}
-                className="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium"
-              >
+              <span key={tech} className="tag">
                 {tech}
               </span>
             ))}
             {project.tech.length > 5 && (
-              <span className="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border">
-                +{project.tech.length - 5}
-              </span>
+              <span className="tag">+{project.tech.length - 5}</span>
             )}
           </div>
         )}
@@ -190,20 +183,12 @@ function CategoryButton({
     <button
       ref={ref}
       onClick={onClick}
-      className={`shrink-0 flex items-center gap-1.5 min-h-11 px-3.5 py-2 rounded-xs border border-border text-xs font-medium transition-colors ${
-        active
-          ? "bg-primary text-primary-foreground"
-          : "text-muted-foreground hover:text-foreground hover:bg-muted"
+      className={`btn min-h-11 shrink-0 gap-1.5 px-3.5 py-2 text-xs ${
+        active ? "btn-primary" : "btn-secondary"
       }`}
     >
       {label}
-      <span
-        className={`text-[11px] font-medium px-1.5 py-0.5 rounded-full ${
-          active ? "bg-background text-primary" : "bg-muted text-muted-foreground"
-        }`}
-      >
-        {count}
-      </span>
+      <span className="font-mono text-[11px] font-medium opacity-80">{count}</span>
     </button>
   );
 }
@@ -232,7 +217,7 @@ function ProjectEntry({
         <div className="mt-2">
           <button
             onClick={onToggle}
-            className="w-full flex items-center justify-between px-4 py-2.5 rounded-md border border-border bg-secondary text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+            className="btn btn-secondary w-full justify-between px-4 py-2.5 text-xs font-normal text-muted-foreground"
           >
             <span>{expanded ? labels.hideDetail : labels.showDetail}</span>
             <ChevronDown
@@ -241,7 +226,7 @@ function ProjectEntry({
             />
           </button>
           {expanded && (
-            <div className="mt-1 px-4 py-4 rounded-md border border-border bg-card space-y-3">
+            <div className="card mt-1 px-4 py-4 space-y-3">
               { project.challenge && (
                 <div>
                   <p className="text-[11px] font-medium text-muted-foreground mb-1.5">
@@ -258,10 +243,7 @@ function ProjectEntry({
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 rounded text-[11px] bg-muted text-foreground border border-border font-medium"
-                    >
+                    <span key={tech} className="tag">
                       {tech}
                     </span>
                   ))}
@@ -307,7 +289,7 @@ export default function ProjectsExplorer({
     <div>
       <section className="border-b border-border bg-secondary sticky top-14 z-40">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="flex items-center gap-1 overflow-x-auto py-3">
+          <div className="flex items-center gap-1 overflow-x-auto py-3" data-lenis-prevent>
             {categories.map((cat, i) => (
               <CategoryButton
                 key={cat}

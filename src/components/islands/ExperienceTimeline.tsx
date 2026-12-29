@@ -3,6 +3,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building2, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { bl, bla, type BLA, type BL, type Lang } from "../../lib/i18n";
+import { scrollToY } from "../../lib/smoothScroll";
 
 export interface ExperienceItem {
   company: string;
@@ -174,10 +175,7 @@ export default function ExperienceTimeline({
     }
 
     const progress = (index + 0.5) / total;
-    window.scrollTo({
-      top: trigger.start + (trigger.end - trigger.start) * progress,
-      behavior: "smooth",
-    });
+    scrollToY(trigger.start + (trigger.end - trigger.start) * progress);
   };
 
   return (
@@ -189,6 +187,7 @@ export default function ExperienceTimeline({
         <nav
           ref={navRef}
           className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
+          data-lenis-prevent
           data-reveal="1.0"
         >
           {experiences.map((exp, i) => {
@@ -202,7 +201,7 @@ export default function ExperienceTimeline({
                 onClick={() => selectExperience(i)}
                 className={`shrink-0 text-left px-3 py-1.5 lg:py-2 rounded-md text-xs transition-colors ${
                   isActive
-                    ? "bg-accent text-primary font-medium"
+                    ? "bg-accent text-foreground font-medium"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
@@ -242,9 +241,9 @@ export default function ExperienceTimeline({
                   onClick={() => selectExperience(i)}
                   className={`w-9 h-9 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                     exp.current
-                      ? "border-primary bg-accent text-primary"
+                      ? "border-primary bg-card text-primary"
                       : isActive
-                        ? "border-primary/40 bg-accent/60 text-primary"
+                        ? "border-primary/40 bg-secondary text-primary"
                         : "border-border bg-card text-muted-foreground hover:border-primary/30"
                   }`}
                 >
@@ -270,13 +269,9 @@ export default function ExperienceTimeline({
                     </h3>
                     <div className="flex items-center gap-1.5 shrink-0">
                       {exp.current && (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent border border-primary/25 text-primary text-[11px] font-medium">
-                          {labels.active}
-                        </span>
+                        <span className="badge badge-accent">{labels.active}</span>
                       )}
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium border bg-muted text-muted-foreground border-border">
-                        {exp.type}
-                      </span>
+                      <span className="badge">{exp.type}</span>
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
@@ -322,10 +317,7 @@ export default function ExperienceTimeline({
                       <p className="text-xs font-medium text-foreground mb-2">{labels.techStack}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {exp.tech.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 rounded-md bg-muted border border-border text-xs text-foreground font-medium"
-                          >
+                          <span key={tech} className="tag px-2.5 py-1">
                             {tech}
                           </span>
                         ))}

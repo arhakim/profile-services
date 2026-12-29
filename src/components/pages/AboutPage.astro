@@ -147,7 +147,7 @@ const stats = [
                 <div class="flex flex-wrap gap-1.5">
                   {group.items.map((item, i) => (
                     <span 
-                      class="stack-chip px-2.5 py-1 rounded-xs bg-muted text-xs text-foreground font-medium border border-border cursor-default select-none transition-[translate,scale,rotate,background-color,border-color,color] duration-200 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-105 motion-safe:hover:-rotate-2 hover:z-10 hover:bg-accent hover:text-accent-foreground hover:border-primary/40"
+                      class="stack-chip font-mono px-2.5 py-1 rounded-xs bg-muted text-xs text-foreground font-medium border border-border cursor-default select-none transition-[translate,scale,rotate,background-color,border-color,color] duration-200 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:scale-105 motion-safe:hover:-rotate-2 hover:z-10 hover:bg-accent hover:text-accent-foreground hover:border-primary/40"
                       data-reveal={0.8 + g * 0.1 + i * 0.05}>
                       {item.name}
                     </span>
@@ -176,7 +176,7 @@ const stats = [
                   class="flex flex-col items-center" 
                   data-reveal={0.3 + i * 0.1}
                 >
-                  <div class="w-8 h-8 rounded-full border-2 border-primary/30 bg-accent text-primary flex items-center justify-center shrink-0">
+                  <div class="w-8 h-8 rounded-full border-2 border-primary/30 bg-card text-primary flex items-center justify-center shrink-0">
                     {i === 0 ? <GraduationCap size={14} /> : <BookOpen size={14} />}
                   </div>
                   {i < education.length - 1 && <div class="w-px flex-1 bg-border my-1 min-h-8" />}

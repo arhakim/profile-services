@@ -62,19 +62,22 @@ if (!profileEntry) throw new Error("Missing profile content entry");
         </a>
       </div>
     </div>
-    <div class="mt-4">
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
       <p class="text-xs text-muted-foreground">
         © {year} {profileEntry.data.name}. {t("footer.copyright")}
       </p>
+      <p class="font-mono text-xs text-muted-foreground">{t("footer.colophon")}</p>
     </div>
   </div>
 </footer>
 
 <script>
+  import { scrollToY } from "../lib/smoothScroll";
+
   document.querySelectorAll<HTMLElement>("[data-back-to-top]").forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToY(0);
     });
   });
 </script>

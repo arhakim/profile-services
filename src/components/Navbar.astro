@@ -11,6 +11,8 @@ const { lang } = Astro.props;
 const t = makeT(lang);
 const targetLang = otherLang(lang);
 const langSwitchHref = swapLocalePath(Astro.url.pathname, targetLang);
+const langLabel = targetLang === "en" ? "EN" : "ID";
+const langLabelLong = targetLang === "en" ? "English" : "Bahasa Indonesia";
 const path = defaultLocalePath(Astro.url.pathname);
 
 const navLinks: { labelKey: TKey; path: string }[] = [
@@ -58,14 +60,14 @@ const isActive = (linkPath: string) =>
       <a
         href={langSwitchHref}
         hreflang={targetLang}
-        class="px-2.5 py-1.5 rounded-xs text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+        class="btn btn-secondary btn-sm"
       >
-        {targetLang === "en" ? "EN" : "ID"}
+        {langLabel}
       </a>
       <button
         type="button"
         data-theme-toggle
-        class="p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+        class="btn-icon"
         aria-label="Toggle theme"
       >
         <span data-theme-icon="light" class="hidden"><Sun size={14} /></span>
@@ -77,7 +79,7 @@ const isActive = (linkPath: string) =>
     <button
       type="button"
       data-menu-button
-      class="md:hidden p-1.5 rounded-xs text-muted-foreground hover:bg-muted transition-colors"
+      class="btn-icon md:hidden"
       aria-label="Toggle menu"
       aria-expanded="false"
     >
@@ -105,14 +107,14 @@ const isActive = (linkPath: string) =>
       <a
         href={langSwitchHref}
         hreflang={targetLang}
-        class="px-3 py-1.5 rounded-xs text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border"
+        class="btn btn-secondary btn-sm"
       >
-        {targetLang === "en" ? "English" : "Bahasa Indonesia"}
+        {langLabelLong}
       </a>
       <button
         type="button"
         data-theme-toggle
-        class="flex items-center gap-1.5 px-3 py-1.5 rounded-xs text-xs text-muted-foreground hover:text-foreground hover:bg-muted transition-colors border border-border capitalize"
+        class="btn btn-secondary btn-sm capitalize"
       >
         <span data-theme-icon="light" class="hidden"><Sun size={14} /></span>
         <span data-theme-icon="dark" class="hidden"><Moon size={14} /></span>

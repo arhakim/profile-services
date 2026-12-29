@@ -128,6 +128,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
         <div
           class="experience-viewport my-auto w-full max-w-6xl max-h-full mx-auto px-5 sm:px-8 overflow-y-auto"
           data-experience-viewport
+          data-lenis-prevent
         >
           <ExperienceTimeline experiences={items} lang={lang} labels={labels} client:visible />
         </div>
@@ -147,7 +148,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
           {
             skillGroups.map((group, i) => (
               <div 
-                class="p-5 rounded-lg border border-border bg-card"
+                class="card p-5 rounded-lg"
                 data-reveal={0.2 + i * 0.1}
               >
                 <p class="text-sm font-semibold text-foreground mb-3">{group.title}</p>

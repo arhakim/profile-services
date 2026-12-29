@@ -1,7 +1,7 @@
 # Design system (locked)
 
 Hallmark restyle of ar-hakim.com. Genre: editorial. Brand: terracotta accent and `/img/logo.png` kept.
-Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions).
+Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions), and a developer-layer pass added semantic component classes, a technical-metadata role for the mono face, and Lenis smooth scrolling.
 Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline script in `src/layouts/BaseLayout.astro`.
 
 ## Sources
@@ -12,9 +12,10 @@ Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline 
 | `src/styles/base.css` | Element defaults that win over utilities: overflow clipping, focus ring, heading scale, active/disabled states, reduced motion |
 | `src/styles/theme.css` | Tailwind v4 `@theme inline` bridge: the project's token names (`--background`, `--primary`, …) and `--font-mono`, radii |
 | `src/styles/fonts.css` | The three faces |
-| `src/styles/index.css` | Stamp, contract, and import order: fonts, tailwind, tokens, base, theme |
+| `src/styles/components.css` | Semantic component classes: `btn`, `btn-primary`, `btn-secondary`, `btn-sm`, `btn-block`, `btn-icon`, `btn-icon-outline`, `card`, `card-interactive`, `card-featured`, `badge`, `badge-accent`, `tag`, `icon-tile`, `paper-grid` |
+| `src/styles/index.css` | Stamp, contract, and import order: fonts, tailwind, tokens, base, theme, lenis, components |
 
-Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `text-primary`, `bg-primary`, `bg-accent`, `border-border`) rather than the palette tokens directly.
+Use the semantic component classes above for visual style, Tailwind utilities for layout, spacing and size (e.g. `btn btn-primary`, `card card-interactive p-5`, `badge`), and the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`, `bg-muted`, `text-foreground`, `text-muted-foreground`, `text-primary`, `bg-primary`, `bg-accent`, `border-border`) rather than the palette tokens directly.
 
 ## Colour
 
@@ -28,11 +29,11 @@ Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`
 | `--border` / `--input` | `0.86 0.014 42` | `0.31 0.014 42` |
 | `--primary` (terracotta) | `0.52 0.17 29.6` | `0.7 0.145 29.6` |
 | `--primary-foreground` | `0.985 0.006 42` | `0.17 0.012 42` |
-| `--accent` (soft band) | `0.945 0.022 30` | `0.26 0.045 30` |
+| `--accent` (soft band) | `0.935 0.010 50` | `0.255 0.012 48` |
 | `--accent-foreground` | `0.42 0.16 29.6` | `0.8 0.12 29.6` |
 | `--ring` (focus) | `0.52 0.19 29.6` | `0.72 0.16 29.6` |
 
-- Hue stays on the brand terracotta (29.6). Paper carries a warm hue of 45, never cream (55–105).
+- The brand hue stays on terracotta (29.6) in `--primary`, `--accent-foreground`, `--ring`. The soft `--accent` surface is a warm neutral stone (hue ~50, chroma ≤ 0.012), never pink: badges, active nav and icon tiles sit on stone and use terracotta text, not the other way round. Paper carries a warm hue of 45, never cream (55–105).
 - No pure `#fff` or `#000`; every neutral has chroma ≥ 0.008.
 - Contrast ≥ 4.5:1 for body text, buttons and links in both modes (light ink/paper 15.8, accent/paper 5.52, accent-ink/accent 5.74; dark 16.6, 6.89, 6.74).
 - Accent posture: restrained. The accent covers under 5% of a screen: one filled primary per screen, soft accent bands for callouts, terracotta text for signals.
@@ -42,7 +43,7 @@ Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`
 
 - **Display:** Newsreader (weight 600, tracking `-0.022em`), headings `h1`–`h4` by `base.css`: `h1` `--text-display-s` (~60px at 1440), `h2` `--text-section` (~52px), `h3` `--text-title` (~25px), `h4` `--text-lg`. Every head carries `text-wrap: balance`, `overflow-wrap: break-word`, `min-width: 0`.
 - **Body:** Inter 16px, line-height 1.55; prose measure ≤ 65ch (aliases at 68ch). `p` gets `text-wrap: pretty`.
-- **Figures only:** JetBrains Mono (prices, durations, periods, step numbers, stat count).
+- **Figures and technical metadata:** JetBrains Mono (prices, durations, periods, step numbers, stat counts, tech tags and stack chips, section indices, gallery counters, the footer colophon). It is the outlier face for code-adjacent facts, not a label face.
 - Three families total. Never declare any other `--font-*` token (no `--font-size`, `--font-weight-*`).
 - Labels are body face, small (`text-xs` / `text-[11px]`), sentence case, untracked. No uppercase, no tracked caps, no mono labels.
 - Headings are foreground ink; terracotta is for the role line, links and the small section label.
@@ -75,9 +76,12 @@ Use the project's semantic utilities (`bg-background`, `bg-card`, `bg-secondary`
 
 ## Component conventions
 
-- **Buttons:** one filled terracotta primary per screen (`bg-primary text-primary-foreground border-primary hover:bg-primary/90`), secondary `bg-background text-foreground border-border hover:bg-muted`; `min-h-11 px-6 py-2.5 rounded-md text-sm font-medium transition-colors`.
-- **Badges:** solid (`bg-background` or `bg-primary`), never translucent, never blurred; above media via `z-10`.
-- **Cards:** `rounded-md border border-border bg-card`, hover `border-primary/50 transition-colors`.
+- **Buttons:** `btn` plus `btn-primary` (one filled terracotta per screen) or `btn-secondary`; modifiers `btn-sm`, `btn-block`; icon-only controls use `btn-icon` or `btn-icon-outline`. Layout utilities (`min-h-11`, padding, width) stay in markup only where a one-off size is needed.
+- **Badges:** `.badge` (solid `bg-background` outline) or `.badge-accent` (stone surface `--accent`, terracotta-deep text), never translucent, never blurred; above media via `z-10`. Tech chips use `.tag`; icon surfaces use `.icon-tile` (stone by default, `bg-muted` override where muted).
+- **Cards:** `.card`; interactive cards add `.card-interactive` (hover border terracotta mix); highlighted cards add `.card-featured` (terracotta-mix border plus hairline ring).
+- **Paper grid:** `.paper-grid` draws the 48px hairline blueprint grid on hero and CTA bands (token-derived lines, never a literal colour).
+- **CTA band:** `bg-secondary` with `.paper-grid`, never a tinted accent fill; status line is a `.badge` above the heading.
+- **Footer colophon:** a mono `text-[11px]` line beside the copyright naming the real stack (Astro, Tailwind CSS, GSAP, Lenis) and faces (Newsreader, Inter, JetBrains Mono).
 - **Detail rows:** label `text-[11px] font-medium text-muted-foreground`, body `text-xs text-foreground leading-relaxed`.
 - **Tagline runway (home):** 200vh band with a sticky `100svh` stage: hairline top rule, vertical progress rail at `lg+` filled by scroll, Newsreader statement at `--text-display-s` whose words reveal from `--muted-foreground` to `--primary` (`--reveal` word tween driven by ScrollTrigger), and a signed credit line (profile name + role). Reduced motion lays it out static at auto height with the reveal complete.
 - **Decorative dots/spinners** are not used.

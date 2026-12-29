@@ -93,7 +93,7 @@ const footnoteLinkLabel = footnote?.link?.replace(/^https?:\/\//, "").replace(/\
             class="text-right shrink-0 opacity-0" 
             data-reveal="0.6"
           >
-            <p class="text-2xl font-semibold text-foreground">{items.length}</p>
+            <p class="text-2xl font-mono font-semibold text-foreground num">{items.length}</p>
             <p class="text-xs text-muted-foreground">{t("proj.displayed")}</p>
           </div>
         </div>
@@ -132,9 +132,7 @@ const footnoteLinkLabel = footnote?.link?.replace(/^https?:\/\//, "").replace(/\
               {footnote.tech.length > 0 && (
                 <div class="flex flex-wrap gap-1.5 mt-3">
                   {footnote.tech.map((tech) => (
-                    <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
-                      {tech}
-                    </span>
+                    <span class="tag">{tech}</span>
                   ))}
                 </div>
               )}

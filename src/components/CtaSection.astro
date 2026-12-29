@@ -67,19 +67,8 @@ const icons = {
 };
 ---
 
-<section class:list={["border-t border-border bg-accent", className]}>
+<section class:list={["border-t border-border bg-secondary paper-grid", className]}>
   <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16 text-center">
-    {
-      openToWork && (
-        <div
-          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-background text-primary text-xs font-medium mb-4 border border-primary/25"
-          data-reveal-y="-40"
-          data-reveal={revealAt(0)}
-        >
-          {statusLabel ?? t("cta.openTitle")}
-        </div>
-      )
-    }
     <h2
       class:list={[
         "text-xl sm:text-2xl font-semibold text-foreground",
@@ -112,12 +101,7 @@ const icons = {
                 download={button.download ? "" : undefined}
                 target={button.target}
                 rel={button.rel}
-                class:list={[
-                  "inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-md text-sm font-medium transition-colors border",
-                  variant === "primary"
-                    ? "bg-primary text-primary-foreground border-primary hover:bg-primary/90"
-                    : "bg-background text-foreground border-border hover:bg-muted",
-                ]}
+                class:list={["btn", variant === "primary" ? "btn-primary" : "btn-secondary"]}
                 data-reveal={revealAt(0.3 + i * 0.1)}
               >
                 {Icon && iconBefore && <Icon size={15} className="inline" />}
@@ -126,6 +110,16 @@ const icons = {
               </a>
             );
           })}
+        </div>
+      )
+    }
+    {
+      openToWork && (
+        <div
+          class="badge mt-6 px-3.5 py-1.5 text-xs text-primary"
+          data-reveal={revealAt(0.5)}
+        >
+          {statusLabel ?? t("cta.openTitle")}
         </div>
       )
     }

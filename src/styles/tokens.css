@@ -31,7 +31,7 @@
   --color-rule: oklch(0.86 0.014 42);
   --color-accent: oklch(0.52 0.17 29.6);
   --color-accent-ink: oklch(0.985 0.006 42);
-  --color-accent-soft: oklch(0.945 0.022 30);
+  --color-accent-soft: oklch(0.935 0.01 50);
   --color-accent-deep: oklch(0.42 0.16 29.6);
   --color-focus: oklch(0.52 0.19 29.6);
   --color-error: oklch(0.52 0.19 27);
@@ -85,7 +85,7 @@
   --color-rule: oklch(0.31 0.014 42);
   --color-accent: oklch(0.7 0.145 29.6);
   --color-accent-ink: oklch(0.17 0.012 42);
-  --color-accent-soft: oklch(0.26 0.045 30);
+  --color-accent-soft: oklch(0.255 0.012 48);
   --color-accent-deep: oklch(0.8 0.12 29.6);
   --color-focus: oklch(0.72 0.16 29.6);
   --color-sheen: oklch(0.945 0.008 42 / 0.28);

@@ -93,10 +93,7 @@ const stats = [
 >
   <div>
     <section class="relative border-b border-border overflow-clip">
-      <div
-        class="absolute inset-0 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] bg-size[48px_48px] opacity-40"
-      >
-      </div>
+      <div class="paper-grid absolute inset-0 opacity-60" aria-hidden="true"></div>
       <div class="relative max-w-6xl mx-auto px-5 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-28">
         <div 
           class="logo-stage relative w-full opacity-0" 
@@ -214,11 +211,11 @@ const stats = [
                 <a
                   href={detailHref}
                   data-service-card
-                  class={`group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden border border-border rounded-md bg-card hover:border-primary/50 transition-colors ${
+                  class={`card card-interactive group flex flex-col items-center gap-4 p-4 sm:p-6 lg:p-7 min-h-0 overflow-hidden ${
                     isBento ? `w-full justify-center ${bentoSpans[i] ?? ""}` : ""
                   } ${isFeature ? "md:p-7 lg:p-8" : ""}`}
                 >
-                  <div class={`w-10 h-10 sm:w-12 sm:h-12 rounded-md bg-muted text-muted-foreground flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:text-primary transition-colors ${isFeature ? "md:w-14 md:h-14" : ""}`}>
+                  <div class={`icon-tile w-10 h-10 sm:w-12 sm:h-12 bg-muted text-muted-foreground group-hover:bg-accent group-hover:text-primary transition-colors ${isFeature ? "md:w-14 md:h-14" : ""}`}>
                     <Icon size={isFeature ? 26 : 22} />
                   </div>
                   <div class="min-w-0 text-center">
@@ -253,12 +250,12 @@ const stats = [
               {t('home.featuredWorkDesc')}
             </p>
         </div>
-        <div class="project-gallery-viewport" data-project-viewport>
+        <div class="project-gallery-viewport" data-project-viewport data-lenis-prevent>
           <div class="project-gallery-strip" data-project-strip>
             {
               featuredProjects.map((proj, i) => (
                 <article
-                  class="project-gallery-card group flex flex-col border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors"
+                  class="project-gallery-card card card-interactive group flex flex-col overflow-hidden"
                   data-reveal={0.7 + i * 0.1}
                 >
                   <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-full sm:shrink-0 sm:self-stretch sm:min-h-130">
@@ -280,12 +277,10 @@ const stats = [
                     )}
                     <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
                     <div class="absolute top-3 left-3 z-10">
-                      <span class="px-2 py-0.5 rounded-md bg-background text-foreground text-[11px] font-medium border border-border">
-                        {proj.data.category}
-                      </span>
+                      <span class="badge">{proj.data.category}</span>
                     </div>
                     <div class="absolute top-3 right-3 z-10">
-                      <span class="px-2 py-0.5 rounded-md bg-primary text-primary-foreground text-[11px] font-medium flex items-center gap-1">
+                      <span class="badge badge-accent">
                         <Star size={9} /> {t("badge.featured")}
                       </span>
                     </div>
@@ -299,7 +294,7 @@ const stats = [
                       {bl(proj.data.description, lang)}
                     </p>
                     { (proj.data.result || proj.data.challenge) && (
-                      <div class="px-3 py-2.5 rounded-md bg-secondary border border-border mb-4 space-y-3">
+                      <div class="rounded-md border border-border bg-secondary px-3 py-2.5 mb-4 space-y-3">
                         { proj.data.result && (
                           <div>
                             <p class="text-[11px] font-medium text-muted-foreground mb-1">
@@ -324,14 +319,10 @@ const stats = [
                     )}
                     <div class="flex flex-wrap gap-1.5">
                       {proj.data.tech.slice(0, 4).map((tech) => (
-                        <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border font-medium">
-                          {tech}
-                        </span>
+                        <span class="tag">{tech}</span>
                       ))}
                       {proj.data.tech.length > 4 && (
-                        <span class="px-2 py-0.5 rounded text-[11px] bg-muted text-muted-foreground border border-border">
-                          +{proj.data.tech.length - 4}
-                        </span>
+                        <span class="tag">+{proj.data.tech.length - 4}</span>
                       )}
                     </div>
                   </div>
@@ -340,9 +331,9 @@ const stats = [
             }
             <a
               href={localePath(lang, "/projects")}
-              class="project-gallery-card project-gallery-card--end group flex flex-col items-center justify-center gap-3 border border-border rounded-md overflow-hidden bg-card hover:border-primary/50 transition-colors p-8 text-center"
+              class="project-gallery-card project-gallery-card--end card card-interactive group flex flex-col items-center justify-center gap-3 overflow-hidden p-8 text-center"
             >
-              <span class="w-12 h-12 rounded-full bg-accent text-primary flex items-center justify-center transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+              <span class="icon-tile w-12 h-12 rounded-full transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <ArrowRight size={20} />
               </span>
               <span class="text-lg sm:text-xl font-semibold text-foreground">
@@ -381,7 +372,7 @@ const stats = [
                     aria-hidden={copy > 0 || undefined}
                   >
                     {row.map((tm) => (
-                      <article class="testimonial-card flex flex-col p-5 hover:border-primary/50 transition-colors border border-border rounded-md bg-card">
+                      <article class="testimonial-card card flex flex-col p-5">
                         <div class="flex gap-0.5 mb-4">
                           {Array.from({ length: tm.data.rating }).map((_, i) => (
                             <Star key={i} size={13} className="text-primary fill-primary" />
@@ -391,7 +382,7 @@ const stats = [
                           "{bl(tm.data.quote, lang)}"
                         </blockquote>
                         <div class="flex items-center gap-3 pt-4 border-t border-border">
-                          <div class="w-9 h-9 rounded-full shrink-0 flex items-center justify-center overflow-hidden bg-accent text-primary">
+                          <div class="icon-tile w-9 h-9 shrink-0 rounded-full overflow-hidden">
                             {tm.data.avatarUrl ? (
                               <img
                                 src={tm.data.avatarUrl}

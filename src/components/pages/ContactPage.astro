@@ -41,25 +41,25 @@ const contactChannels = [
     icon: MessageCircle,
     label: "WhatsApp",
     description: {
-      en: "Fastest response. Great for quick questions or chatting before deciding.",
-      id: "Respons paling cepat. Cocok untuk diskusi singkat atau tanya-tanya dulu.",
+      en: "Quickest way to reach me. Good for short questions or a first chat before we commit to anything.",
+      id: "Cara tercepat menghubungi saya. Cocok untuk pertanyaan singkat atau obrolan awal sebelum memutuskan apa pun.",
     },
-    action: { en: "Chat Now", id: "Chat Sekarang" },
+    action: { en: "Chat on WhatsApp", id: "Chat lewat WhatsApp" },
     href: "https://wa.me/" + phone + "?text=Halo%20Andri%2C%20saya%20mau%20diskusi",
     primary: true,
     note: {
-      en: "Usually replies within 1–2 hours during business hours",
-      id: "Biasanya balas dalam 1–2 jam di jam kerja",
+      en: "Replies within 1–2 hours on working days",
+      id: "Dibalas dalam 1–2 jam di jam kerja",
     },
   },
   {
     icon: Mail,
     label: "Email",
     description: {
-      en: "For formal inquiries, project briefs, or detailed questions that need attachments.",
-      id: "Untuk inquiry formal, brief project, atau pertanyaan detail yang butuh lampiran.",
+      en: "For briefs, formal requests, or anything that comes with attachments.",
+      id: "Untuk brief, permintaan resmi, atau hal yang perlu dilampirkan.",
     },
-    action: { en: "Send Email", id: "Kirim Email" },
+    action: { en: "Send an email", id: "Kirim email" },
     href: "mailto:" + profileEntry.data.email,
     primary: false,
     note: { en: profileEntry.data.email, id: profileEntry.data.email },
@@ -80,10 +80,10 @@ const contactChannels = [
     icon: Linkedin,
     label: "LinkedIn",
     description: {
-      en: "For professional connections.",
-      id: "Untuk koneksi profesional.",
+      en: "If you would rather connect through LinkedIn.",
+      id: "Kalau Anda lebih suka terhubung lewat LinkedIn.",
     },
-    action: { en: "View Profile", id: "Lihat Profil" },
+    action: { en: "Open profile", id: "Buka profil" },
     href: profileEntry.data.socials.linkedin,
     primary: false,
     note: { en: profileEntry.data.socials.linkedin, id: profileEntry.data.socials.linkedin },
@@ -113,19 +113,20 @@ const infoItems = [
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-14 sm:pt-20 sm:pb-16">
         <div class="max-w-xl">
-          <div
-            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent text-primary text-xs font-medium mb-6 border border-primary/25 opacity-0"
-            data-reveal
-            data-reveal-y="-30"
-          >
-            {t("badge.available")}
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-3 mb-4">
+            <h1
+              class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight leading-tight mb-0 opacity-0"
+              data-reveal="0.2"
+            >
+              {t("contact.title")}
+            </h1>
+            <div
+              class="badge badge-accent px-3.5 py-1.5 text-xs opacity-0"
+              data-reveal="0.3"
+            >
+              {t("badge.available")}
+            </div>
           </div>
-          <h1
-            class="text-2xl sm:text-3xl font-semibold text-foreground tracking-tight leading-tight mb-4 opacity-0"
-            data-reveal="0.2"
-          >
-            {t("contact.title")}
-          </h1>
           <p 
             class="text-sm sm:text-base text-muted-foreground leading-relaxed opacity-0"
             data-reveal="0.4"
@@ -144,25 +145,17 @@ const infoItems = [
               const Icon = ch.icon;
               return (
                 <div
-                  class={`flex flex-col p-5 rounded-lg border hover:border-primary/50 transition-colors opacity-0 ${
-                    ch.primary
-                      ? "border-primary/30 ring-1 ring-primary/10 bg-card"
-                      : "border-border bg-card"
-                  }`}
+                  class={`card card-interactive ${ch.primary ? "card-featured" : ""} flex flex-col p-5 rounded-lg opacity-0`}
                   data-reveal={0.2 + i * 0.2}
                 >
                   <div class="flex items-start justify-between gap-4 mb-4">
                     <div
-                      class={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${
-                        ch.primary ? "bg-accent text-primary" : "bg-muted text-muted-foreground"
-                      }`}
+                      class={`icon-tile w-10 h-10 ${ch.primary ? "" : "bg-muted text-muted-foreground"}`}
                     >
                       <Icon size={20} />
                     </div>
                     {ch.primary && (
-                      <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-accent text-primary border border-primary/25">
-                        {t("badge.recommended")}
-                      </span>
+                      <span class="badge badge-accent">{t("badge.recommended")}</span>
                     )}
                   </div>
                   <p class="text-[15px] font-semibold text-foreground mb-1">{ch.label}</p>
@@ -175,11 +168,7 @@ const infoItems = [
                       href={ch.href}
                       target={ch.href.startsWith("http") ? "_blank" : undefined}
                       rel="noopener noreferrer"
-                      class={`inline-flex items-center justify-center gap-2 min-h-11 px-4 py-2.5 rounded-md text-sm font-medium transition-colors ${
-                        ch.primary
-                          ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                          : "border border-border text-foreground hover:bg-muted"
-                      }`}
+                      class={`btn ${ch.primary ? "btn-primary" : "btn-secondary"} px-4`}
                     >
                       {ch.action} <ArrowRight size={14} className="inline" />
                     </a>
@@ -243,11 +232,11 @@ const infoItems = [
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg border border-border bg-card hover:border-primary/50 hover:bg-muted transition-colors"
+                class="card card-interactive group flex items-center justify-between gap-3 px-4 py-3.5 rounded-lg hover:bg-muted"
                 data-reveal={0.4 + i * 0.1}
               >
                 <div class="flex items-center gap-3">
-                  <div class="w-7 h-7 rounded-md bg-muted flex items-center justify-center shrink-0">
+                  <div class="icon-tile w-7 h-7 bg-muted">
                     <ExternalLink
                       size={12}
                       className="text-muted-foreground group-hover:text-primary transition-colors"
@@ -255,7 +244,7 @@ const infoItems = [
                   </div>
                   <span class="text-sm font-medium text-foreground">{p.name}</span>
                 </div>
-                <span class="text-[11px] text-muted-foreground border border-border px-1.5 py-0.5 rounded-full">
+                <span class="badge">
                   {p.flag === "global" ? t("label.global") : t("label.local")}
                 </span>
               </a>
