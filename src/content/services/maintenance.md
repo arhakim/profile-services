@@ -7,115 +7,115 @@ name:
   en: "Monthly Maintenance & Retainer"
   id: "Maintenance & Retainer Bulanan"
 description:
-  en: "Regular updates, monitoring, backup, and handling minor issues every month."
-  id: "Update rutin, monitoring, backup, dan penanganan isu kecil setiap bulan tanpa perlu kontrak panjang."
+  en: "Regular updates, monitoring, backups, and small fixes every month, with no long contract."
+  id: "Update rutin, monitoring, backup, dan penanganan isu kecil setiap bulan, tanpa kontrak panjang."
 duration: "Ongoing / bulanan"
 price: "Mulai Rp 750.000/bulan"
 tagline:
-  en: "An unmaintained website is like an uncleaned store — clients notice."
-  id: "Website yang tidak dirawat itu seperti toko yang tidak dibersihkan — klien noticed."
+  en: "A website nobody looks after is like a shop nobody cleans. Clients notice."
+  id: "Website yang tidak dirawat itu seperti toko yang jarang dibersihkan. Klien pasti melihatnya."
 longDescription:
-  en: "After launch, many forget that websites need regular maintenance: updating dependencies, backing up data, monitoring uptime, and handling small issues before they become big problems. This retainer package ensures your application stays healthy without you having to worry about managing it yourself."
-  id: "Setelah launch, banyak yang lupa bahwa website butuh perawatan rutin: update dependencies, backup data, monitoring uptime, dan penanganan isu kecil sebelum jadi masalah besar. Paket retainer ini memastikan aplikasi anda tetap sehat tanpa anda harus pusing ngurusin sendiri."
+  en: "After launch, it's easy to forget that a website needs upkeep: dependency updates, data backups, uptime monitoring, and small fixes before they grow into big problems. This retainer keeps your application healthy so you don't have to think about it."
+  id: "Setelah launch, banyak yang lupa bahwa website butuh perawatan rutin: update dependencies, backup data, monitoring uptime, dan penanganan isu kecil sebelum jadi masalah besar. Paket retainer ini menjaga aplikasi Anda tetap sehat tanpa Anda harus mengurusnya sendiri."
 includes:
   en:
-    - "Monthly dependency & framework updates"
-    - "Regular database & file backups"
-    - "24/7 uptime monitoring (alert if down)"
-    - "Handling minor issues (< 2 hours per issue)"
+    - "Monthly dependency and framework updates"
+    - "Regular database and file backups"
+    - "24/7 uptime monitoring with down alerts"
+    - "Minor issue handling (under 2 hours per issue)"
     - "Periodic security checks"
-    - "Monthly report (uptime, issues handled, recommendations)"
-    - "Faster response priority vs. new clients"
+    - "Monthly report: uptime, issues handled, recommendations"
+    - "Faster response priority than new clients"
   id:
-    - "Update dependencies & framework (bulanan)"
-    - "Backup database & files rutin"
-    - "Monitoring uptime 24/7 (alert jika down)"
-    - "Penanganan isu minor (< 2 jam per isu)"
+    - "Update dependency dan framework setiap bulan"
+    - "Backup database dan file secara rutin"
+    - "Monitoring uptime 24/7 dengan alert saat down"
+    - "Penanganan isu minor (di bawah 2 jam per isu)"
     - "Cek keamanan berkala"
-    - "Laporan bulanan (uptime, isu yang ditangani, rekomendasi)"
-    - "Prioritas respons lebih cepat vs. klien baru"
+    - "Laporan bulanan: uptime, isu yang ditangani, rekomendasi"
+    - "Prioritas respons lebih cepat dibanding klien baru"
 suitable:
   en:
-    - "Businesses without an internal tech team"
-    - "E-commerce or applications that must always be up"
-    - "Startups wanting to focus on business, not server management"
+    - "Businesses without an in-house tech team"
+    - "E-commerce sites or apps that have to stay up"
+    - "Startups that would rather focus on business than servers"
     - "Clients who just finished a development project with me"
   id:
     - "Bisnis yang tidak punya tim tech internal"
     - "Website e-commerce atau aplikasi yang harus selalu up"
-    - "Startup yang mau fokus ke bisnis, bukan urusin server"
-    - "Klien yang baru selesai project development bersama saya"
+    - "Startup yang ingin fokus ke bisnis, bukan mengurus server"
+    - "Klien yang baru menyelesaikan project development bersama saya"
 deliverables:
   en:
     - "Monthly maintenance report"
     - "Backup logs"
     - "Monitoring dashboard access (on request)"
   id:
-    - "Laporan bulanan maintenance"
+    - "Laporan maintenance bulanan"
     - "Log backup"
-    - "Akses monitoring dashboard (jika diminta)"
+    - "Akses monitoring dashboard (bila diminta)"
 process:
   - step: "01"
     title:
       en: "Onboarding"
       id: "Onboarding"
     description:
-      en: "Initial audit of the application condition, access setup, and monitoring configuration. One-time at contract start."
-      id: "Audit kondisi awal aplikasi, setup akses, dan konfigurasi monitoring. Satu kali di awal kontrak."
+      en: "A one-time audit of the application's condition, access setup, and monitoring configuration at the start of the contract."
+      id: "Audit kondisi awal aplikasi, setup akses, dan konfigurasi monitoring. Dilakukan sekali di awal kontrak."
   - step: "02"
     title:
       en: "Routine Maintenance"
       id: "Maintenance Rutin"
     description:
-      en: "Updates, backups, and security checks done on schedule (usually start of month)."
-      id: "Update, backup, dan cek keamanan dilakukan sesuai jadwal (biasanya awal bulan)."
+      en: "Updates, backups, and security checks run on schedule, usually at the start of the month."
+      id: "Update, backup, dan cek keamanan dikerjakan sesuai jadwal, biasanya di awal bulan."
   - step: "03"
     title:
       en: "Issue Handling"
       id: "Penanganan Isu"
     description:
-      en: "Report via WhatsApp or email, I respond in business hours and handle minor issues same day."
-      id: "Anda lapor via WhatsApp atau email, saya respons dalam jam kerja dan handle isu minor dalam hari yang sama."
+      en: "Report an issue by WhatsApp or email. I answer within business hours and handle minor issues the same day."
+      id: "Laporkan isu lewat WhatsApp atau email. Saya respons di jam kerja dan menangani isu minor di hari yang sama."
   - step: "04"
     title:
       en: "Monthly Report"
       id: "Laporan Bulanan"
     description:
-      en: "Summary of month's activities: what was updated, issues handled, and recommendations."
-      id: "Ringkasan aktivitas bulan berjalan: apa yang di-update, isu yang ditangani, dan rekomendasi."
+      en: "A summary of the month: what was updated, which issues were handled, and what I recommend next."
+      id: "Ringkasan aktivitas bulan berjalan: apa yang di-update, isu yang ditangani, dan rekomendasi ke depan."
 pricing:
   - label:
-      en: "Basic — 1 small app"
-      id: "Basic — 1 aplikasi kecil"
+      en: "Basic - 1 small app"
+      id: "Basic - 1 aplikasi kecil"
     price: "Rp 750.000/bulan"
     note:
       en: "Update + backup + monitoring"
       id: "Update + backup + monitoring"
   - label:
-      en: "Standard — medium app"
-      id: "Standard — aplikasi medium"
+      en: "Standard - medium app"
+      id: "Standard - aplikasi medium"
     price: "Rp 1.500.000/bulan"
     note:
       en: "Basic + issue priority + detailed report"
       id: "Basic + prioritas isu + laporan detail"
   - label:
-      en: "Premium — multiple apps / e-commerce"
-      id: "Premium — multiple apps / e-commerce"
+      en: "Premium - multiple apps / e-commerce"
+      id: "Premium - beberapa aplikasi / e-commerce"
     price: "Rp 2.500.000+/bulan"
     note:
-      en: "Full coverage, < 4 hour response"
-      id: "Full coverage, respons < 4 jam"
+      en: "Full coverage, response under 4 hours"
+      id: "Full coverage, respons di bawah 4 jam"
 faqs:
   - q:
-      en: "What if an issue requires more than 2 hours?"
+      en: "What if an issue takes more than 2 hours?"
       id: "Bagaimana kalau isu yang muncul butuh lebih dari 2 jam?"
     a:
-      en: "I'll inform you first. Large issues outside retainer scope are handled at a separately agreed rate — nothing can be charged unilaterally."
-      id: "Saya informasikan terlebih dulu. Isu besar di luar scope retainer dikerjakan dengan rate terpisah yang disepakati — tidak ada yang bisa dicharge sepihak."
+      en: "I tell you first. Larger issues outside the retainer scope are handled at a separate rate we agree on, so nothing gets charged without your approval."
+      id: "Saya kabari lebih dulu. Isu besar di luar scope retainer dikerjakan dengan rate terpisah yang disepakati, jadi tidak ada biaya yang muncul sepihak."
   - q:
       en: "Can I start a retainer without a previous development project?"
       id: "Apakah bisa mulai retainer tanpa project development sebelumnya?"
     a:
-      en: "Yes. But an onboarding audit is needed first to understand your system condition, usually a one-time setup fee of Rp 500,000."
-      id: "Bisa. Tapi perlu onboarding audit dulu untuk pahami kondisi sistem anda, biasanya satu kali biaya setup Rp 500.000."
+      en: "Yes, but it starts with an onboarding audit so I understand your system's condition. That is usually a one-time setup fee of Rp 500.000."
+      id: "Bisa, tapi diawali onboarding audit untuk memahami kondisi sistem Anda. Biasanya ada biaya setup sekali sebesar Rp 500.000."
 ---

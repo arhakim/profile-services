@@ -1,9 +1,9 @@
 ---
 order: 4
 question:
-  en: "Is there a warranty after the project is complete?"
-  id: "Ada garansi setelah project selesai?"
+  en: "Is there a warranty once the project is done?"
+  id: "Apakah ada garansi setelah proyek selesai?"
 answer:
-  en: "Yes. All projects come with a 30-day bug-fixing warranty after handover for bugs originating from my work — not due to content changes or third-party updates."
-  id: "Ya. Semua project mendapat garansi bug fixing 30 hari setelah handover untuk bug yang bersumber dari pekerjaan saya — bukan karena perubahan konten atau update pihak ketiga."
+  en: "Yes. Every project includes a 30-day bug-fixing warranty after handover for bugs that come from my work - not from content changes or third-party updates."
+  id: "Ada. Setiap proyek mendapat garansi perbaikan bug 30 hari setelah handover untuk bug yang berasal dari pekerjaan saya, bukan dari perubahan konten atau update pihak ketiga."
 ---

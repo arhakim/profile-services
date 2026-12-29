@@ -5,109 +5,109 @@ featured: true
 icon: ShieldCheck
 name:
   en: "Bug Fixing & Security Audit"
-  id: "Bug Fixing & Security Audit"
+  id: "Perbaikan Bug & Audit Keamanan"
 description:
-  en: "Identify and fix bugs, security vulnerabilities, or slow performance in your web application."
-  id: "Identifikasi dan perbaiki bug, celah keamanan, atau performa lambat di aplikasi web anda."
-duration: "1–7 hari kerja"
+  en: "Find and fix bugs, security holes, or slow spots in your web application."
+  id: "Temukan dan perbaiki bug, celah keamanan, atau bagian yang lambat di aplikasi web Anda."
+duration: "1-7 hari kerja"
 price: "Mulai Rp 1.500.000"
 tagline:
-  en: "Bugs don't just annoy users, but they damage your business reputation and revenue."
-  id: "Bug bukan bukan hanya menganggu user, tapi juga mengganggu reputasi dan revenue bisnis anda."
+  en: "A bug does more than annoy users. It costs you trust and revenue."
+  id: "Bug bukan cuma bikin pengguna kesal. Reputasi dan pendapatan ikut kena."
 longDescription:
-  en: "App error in production? Performance suddenly dropping? Security vulnerability found? I help identify the root cause and provide a clear report on what went wrong, why, and how to prevent it from happening again."
-  id: "Aplikasi anda error di production? Performa drop tiba-tiba? Ada celah keamanan yang ditemukan? Saya bantu identifikasi root cause dan berikan laporan jelas tentang apa yang salah, kenapa, dan bagaimana mencegahnya terulang."
+  en: "Is your app throwing errors in production? Did performance drop overnight? Found a security hole? I trace the root cause first, then hand you a clear report: what broke, why, and how to keep it from coming back."
+  id: "Aplikasi Anda error di production? Performa tiba-tiba turun? Ada celah keamanan? Saya telusuri akar masalahnya dulu, lalu kirim laporan yang jelas: apa yang rusak, kenapa, dan bagaimana mencegahnya terulang."
 includes:
   en:
-    - "Code review and bug identification"
+    - "Code review and bug triage"
     - "Written root cause analysis"
-    - "Bug fixes (per agreed scope)"
-    - "Basic security audit (OWASP Top 10)"
-    - "Check dependencies with active CVEs"
-    - "SQL injection, XSS, CSRF exposure check"
-    - "Performance profiling (if relevant)"
-    - "Findings report & recommendations"
+    - "Bug fixes within the agreed scope"
+    - "Security audit against OWASP Top 10"
+    - "Dependency check for known CVEs"
+    - "SQL injection, XSS, and CSRF review"
+    - "Performance profiling where relevant"
+    - "Findings report with recommendations"
   id:
-    - "Code review dan identifikasi bug"
-    - "Root cause analysis tertulis"
-    - "Perbaikan bug (sesuai scope yang disepakati)"
-    - "Security audit dasar (OWASP Top 10)"
-    - "Cek dependencies dengan CVE aktif"
-    - "Cek SQL injection, XSS, CSRF exposure"
-    - "Performance profiling (jika relevan)"
-    - "Laporan temuan & rekomendasi"
+    - "Code review dan penelusuran bug"
+    - "Analisis akar masalah tertulis"
+    - "Perbaikan bug sesuai scope yang disepakati"
+    - "Audit keamanan dasar (OWASP Top 10)"
+    - "Pengecekan dependency terhadap CVE yang aktif"
+    - "Pemeriksaan SQL injection, XSS, dan CSRF"
+    - "Profiling performa bila relevan"
+    - "Laporan temuan dan rekomendasi"
 suitable:
   en:
-    - "Apps that suddenly error after update / deploy"
-    - "Businesses concerned about application security"
-    - "Websites needing a performance or security audit"
+    - "An app that starts erroring after an update or deploy"
+    - "Teams that want a second look at application security"
+    - "Sites due for a performance or security audit"
   id:
-    - "Aplikasi yang tiba-tiba error setelah update / deploy"
-    - "Bisnis yang khawatir soal keamanan aplikasi"
-    - "Website yang performa atau keamanannya perlu diaudit"
+    - "Aplikasi yang mendadak error setelah update atau deploy"
+    - "Tim yang ingin aplikasi webnya dicek dari sisi keamanan"
+    - "Website yang perlu diaudit performa atau keamanannya"
 deliverables:
   en:
     - "Audit report (PDF or Notion page)"
-    - "Fix as PR / commit"
-    - "Findings summary and follow-up recommendations"
+    - "Fixes as pull requests or commits"
+    - "Summary of findings with next-step advice"
   id:
-    - "Laporan audit (PDF atau Notion page)"
-    - "Fix dalam bentuk PR / commit"
-    - "Ringkasan temuan dan rekomendasi lanjutan"
+    - "Laporan audit (PDF atau halaman Notion)"
+    - "Perbaikan dalam bentuk PR atau commit"
+    - "Ringkasan temuan dan saran lanjutan"
 process:
   - step: "01"
     title:
       en: "Intake & Access"
-      id: "Intake & Akses"
+      id: "Awal & Akses"
     description:
-      en: "You explain the bug or security concern. I request access to code or environment needed (staging / read-only production)."
-      id: "Anda jelaskan bug atau concern keamanan yang ada. Saya minta akses code atau environment yang diperlukan (staging / production read-only)."
+      en: "You describe the bug or the security concern. I ask for the access I need: the code, or a staging or read-only production environment."
+      id: "Anda menjelaskan bug atau kekhawatiran keamanannya. Saya minta akses yang diperlukan: kode, atau environment staging maupun production read-only."
   - step: "02"
     title:
       en: "Investigation"
       id: "Investigasi"
     description:
-      en: "Reproduce the bug, trace root cause, and identify all affected points."
-      id: "Reproduce bug, trace root cause, dan identifikasi semua titik yang terdampak."
+      en: "I reproduce the bug, trace the root cause, and map every spot it affects."
+      id: "Saya reproduksi bug, telusuri akar masalahnya, dan petakan semua bagian yang terdampak."
   - step: "03"
     title:
       en: "Findings Report"
       id: "Laporan Temuan"
     description:
-      en: "I send a report containing: what was found, risk level (for security issues), and recommended fixes."
-      id: "Saya kirim laporan berisi: apa yang ditemukan, tingkat risiko (untuk security issue), dan rekomendasi perbaikan."
+      en: "I send a report: what I found, the risk level for security issues, and the fixes I recommend."
+      id: "Saya kirim laporan: apa yang ditemukan, tingkat risiko untuk isu keamanan, dan perbaikan yang saya rekomendasikan."
   - step: "04"
     title:
       en: "Fixing"
-      id: "Fixing"
+      id: "Perbaikan"
     description:
-      en: "Fixes made in a separate branch, tested, then PR to your repo or directly deployed to staging."
-      id: "Perbaikan dilakukan di branch terpisah, ditest, lalu PR ke repo anda atau langsung deploy ke staging."
+      en: "Fixes go on a separate branch, get tested, then reach you as a pull request or go straight to staging."
+      id: "Perbaikan dikerjakan di branch terpisah, diuji, lalu dikirim sebagai pull request atau langsung ke staging."
   - step: "05"
     title:
       en: "Verification"
       id: "Verifikasi"
     description:
-      en: "Confirm bug resolved in all relevant environments before closing."
-      id: "Konfirmasi bug resolved di semua environment yang relevan sebelum close."
+      en: "I confirm the fix holds across the relevant environments before closing the job."
+      id: "Saya pastikan perbaikannya bertahan di semua environment yang relevan sebelum pekerjaan ditutup."
 pricing:
   - label:
-      en: "Bug fixing (1–3 bugs, clear scope)"
-      id: "Bug fixing (1–3 bug, scope jelas)"
+      en: "Bug fixing (1-3 bugs, clear scope)"
+      id: "Perbaikan bug (1-3 bug, scope jelas)"
     price: "Rp 1.500.000"
     note:
-      en: "Estimated 1–3 business days"
-      id: "Estimasi 1–3 hari kerja"
+      en: "Estimated 1-3 business days"
+      id: "Estimasi 1-3 hari kerja"
   - label:
       en: "Basic security audit"
-      id: "Security audit dasar"
+      id: "Audit keamanan dasar"
     price: "Rp 2.500.000"
     note:
       en: "OWASP Top 10 review + report"
       id: "Review OWASP Top 10 + laporan"
   - label:
       en: "Investigation + audit + fixing"
-      id: "Investigasi + audit + fixing"
+      id: "Investigasi + audit + perbaikan"
     price: "Rp 3.500.000+"
     note:
       en: "End-to-end, depends on complexity"
@@ -115,20 +115,20 @@ pricing:
 faqs:
   - q:
       en: "What if there are more bugs than expected?"
-      id: "Bagaimana kalau bug-nya lebih banyak dari yang dikira?"
+      id: "Bagaimana kalau bug yang ditemukan lebih banyak?"
     a:
-      en: "I'll inform you in the findings report before fixing starts. You can choose which to prioritize based on budget."
-      id: "Saya informasikan di laporan temuan sebelum fixing dimulai. anda bisa pilih mana yang mau diprioritaskan sesuai budget."
+      en: "I tell you in the findings report before any fixing starts. You decide what to prioritise based on your budget."
+      id: "Saya sampaikan di laporan temuan sebelum perbaikan dimulai. Anda yang menentukan prioritas sesuai budget."
   - q:
       en: "Is my application data safe?"
       id: "Apakah data aplikasi saya aman?"
     a:
-      en: "I work on a least-privilege principle — only requesting access that's truly necessary. Can also set up in staging if more comfortable."
-      id: "Saya kerja dengan prinsip least privilege — hanya minta akses yang benar-benar perlu. Bisa juga setup di staging environment kalau lebih nyaman."
+      en: "I work on a least-privilege basis and only ask for the access I truly need. If you prefer, I can work in staging."
+      id: "Saya bekerja dengan prinsip least privilege dan hanya meminta akses yang benar-benar perlu. Kalau lebih nyaman, pekerjaan bisa dilakukan di staging."
   - q:
-      en: "Can you handle bugs in unfamiliar stacks?"
-      id: "Apakah bisa handle bug di stack yang tidak familiar?"
+      en: "Can you fix bugs in an unfamiliar stack?"
+      id: "Bisa menangani bug di stack yang kurang familiar?"
     a:
-      en: "Depends. I'm strong in PHP/Laravel, Node.js, Vue, React, and their ecosystem. Outside that, I'll be honest if I can't handle it well."
-      id: "Tergantung. Saya kuat di PHP/Laravel, Node.js, Vue, React, dan ekosistemnya. Di luar itu, saya akan jujur kalau tidak bisa handle dengan baik."
+      en: "Maybe. I'm strong in PHP/Laravel, Node.js, Vue, React, and their ecosystems. Outside that, I'll tell you honestly if I'm not the right person."
+      id: "Tergantung. Saya kuat di PHP/Laravel, Node.js, Vue, React, dan ekosistemnya. Di luar itu, saya akan jujur kalau saya bukan orang yang tepat."
 ---

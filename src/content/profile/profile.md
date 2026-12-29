@@ -4,18 +4,18 @@ role:
   en: "Fullstack Web Developer"
   id: "Fullstack Web Developer"
 tagline:
-  en: "I build web products that simplify business processes, enhance customer experiences, and create measurable value over the long term."
-  id: "Saya membangun produk web yang menyederhanakan proses bisnis, mudah digunakan oleh pengguna, dan menciptakan nilai yang dapat diukur dalam jangka panjang."
+  en: "I build web products that make business processes simpler, easier for customers to use, and measurably more valuable over time."
+  id: "Saya membangun produk web yang membuat proses bisnis lebih sederhana, nyaman dipakai pelanggan, dan bernilai terukur dalam jangka panjang."
 sub:
-  en: "15+ years of experience across startups, SMEs, agencies, and government institutions. Based in Kebumen, available worldwide."
-  id: "15+ tahun pengalaman lintas startup, UMKM, agency, dan instansi pemerintah. Berbasis di Kebumen, terbuka untuk klien di mana saja."
+  en: "15+ years working with startups, SMEs, agencies, and government institutions. Based in Kebumen, working with clients worldwide."
+  id: "15+ tahun bekerja dengan startup, UMKM, agency, dan instansi pemerintah. Berbasis di Kebumen, melayani klien dari mana saja."
 bio:
   en:
-    - "I'm a fullstack web developer with 15+ years of experience building and maintaining web applications, from simple landing pages to enterprise systems used by thousands of users every day."
-    - "My career started in the era of plain PHP and jQuery, evolved through various technology shifts, and now I primarily work with Laravel, Vue, React, and Node.js. I am also integrating AI Agent into my daily development workflow to speed up exploration, writing code, and solving repetitive tasks. However, I am of the principle that quality code is not enough just to run without errors, but also has to be neat, easy to read, and easy to modify and maintain by other team members in the future."
+    - "I'm a fullstack web developer with 15+ years of experience building and maintaining web applications, from a simple landing page to enterprise systems used by thousands of people every day."
+    - "My career began with plain PHP and jQuery, moved through several technology shifts, and now centres on Laravel, Vue, React, and Node.js. I also use AI agents in my daily workflow to speed up exploration, coding, and repetitive tasks. Still, code that merely runs without errors is not enough for me: it has to be neat, easy to read, and easy for the next developer to change and maintain."
   id:
-    - "Saya seorang fullstack web developer dengan 15+ tahun pengalaman membangun dan memaintain aplikasi web, dari landing page sederhana sampai sistem enterprise yang dipakai ribuan pengguna setiap hari."
-    - "Saya memulai karier sejak era PHP murni (native) dan jQuery, lalu terus beradaptasi mengikuti perkembangan teknologi hingga kini berfokus pada Laravel, Vue, React, dan Node.js. Saya juga mengintegrasikan AI Agent ke dalam alur kerja pengembangan sehari-hari untuk mempercepat eksplorasi, penulisan kode, dan penyelesaian tugas berulang. Namun, saya berprinsip bahwa kode yang berkualitas tidak cukup hanya sekadar berjalan tanpa error, tetapi juga harus rapi, mudah dibaca, serta gampang dimodifikasi dan dirawat oleh anggota tim lain di masa mendatang"
+    - "Saya fullstack web developer dengan 15+ tahun pengalaman membangun dan merawat aplikasi web, dari landing page sederhana sampai sistem enterprise yang dipakai ribuan pengguna setiap hari."
+    - "Karier saya dimulai di era PHP murni dan jQuery, lalu melewati beberapa pergantian teknologi sampai sekarang berfokus pada Laravel, Vue, React, dan Node.js. Saya juga memakai AI agent dalam alur kerja harian untuk mempercepat eksplorasi, penulisan kode, dan tugas berulang. Meski begitu, bagi saya kode yang sekadar jalan tanpa error belum cukup: kode harus rapi, mudah dibaca, dan mudah diubah serta dirawat oleh anggota tim berikutnya."
 statYearsValue: 15
 statYears:
   en: "Years of experience"
@@ -23,7 +23,7 @@ statYears:
 statProjectsValue: 30
 statProjects:
   en: "Projects delivered"
-  id: "Project selesai"
+  id: "Proyek selesai"
 statClientsValue: 13
 statClients:
   en: "Clients served"

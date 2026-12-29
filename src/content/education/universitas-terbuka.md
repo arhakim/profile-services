@@ -5,10 +5,10 @@ degree:
   id: "Sarjana Teknik Informatika"
 institution: "Universitas Terbuka"
 location: "Purwokerto"
-period: "2025 – Present"
+period: "2025 - Present"
 description:
-  en: "Continue learning formal education in the field of Information System and focused on software engineering and information systems."
-  id: "Melanjutkan pembelajaran pendidikan formal di bidang Sistem Informasi dan fokus pada rekayasa perangkat lunak dan sistem informasi."
+  en: "Continuing formal study in information systems, with a focus on software engineering."
+  id: "Melanjutkan pendidikan formal di bidang sistem informasi, dengan fokus pada rekayasa perangkat lunak."
 highlights:
   en: []
   id: []

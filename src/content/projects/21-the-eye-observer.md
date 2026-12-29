@@ -7,8 +7,8 @@ role:
   en: "Freelance Web Developer"
   id: "Freelance Web Developer"
 description:
-  en: "Implement a new professional website look. Update the CMS for the website by adding the Advance Custom Fields feature. Support on migrating existing data to the new website."
-  id: "Menerapkan tampilan situs web yang baru dan profesional. Update CMS untuk website dengan menambahkan fitur Advance Custom Fields. Dukungan migrasi data yang ada ke situs web baru."
+  en: "A new, more professional website design; CMS updates with Advanced Custom Fields; and migration of existing content to the new site."
+  id: "Tampilan website baru yang lebih profesional; pembaruan CMS dengan fitur Advanced Custom Fields; dan migrasi data lama ke situs baru."
 gallery:
   - "/gallery/teo/teo-1.png"
   - "/gallery/teo/teo-2.png"

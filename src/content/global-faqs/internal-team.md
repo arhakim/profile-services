@@ -2,8 +2,8 @@
 order: 5
 question:
   en: "Can you work alongside our internal team?"
-  id: "Bisa kerja bareng tim internal kami?"
+  id: "Bisa bekerja bersama tim internal kami?"
 answer:
-  en: "Absolutely. I'm used to joining as a contractor or extended team — following the team's workflow, attending standups, and communicating via tools you already use."
-  id: "Tentu. Saya terbiasa masuk sebagai contractor atau extended team — mengikuti workflow tim, hadir di standup, dan berkomunikasi lewat tools yang sudah anda pakai."
+  en: "Of course. I'm used to joining as a contractor or an extra pair of hands: I follow the team's workflow, join standups, and communicate through the tools you already use."
+  id: "Tentu. Saya terbiasa masuk sebagai kontraktor atau perpanjangan tim: mengikuti alur kerja tim, ikut standup, dan berkomunikasi lewat tools yang sudah Anda pakai."
 ---

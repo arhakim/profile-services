@@ -6,12 +6,12 @@ skillGroups:
     items:
       en:
         - "Fullstack: from database design to UI"
-        - "REST API design & documentation"
+        - "REST API design and documentation"
         - "Performance optimization"
       id:
-        - "Fullstack: dari desain database hingga UI"
-        - "REST API design & dokumentasi"
-        - "Performance optimization"
+        - "Fullstack: dari desain database sampai UI"
+        - "REST API design dan dokumentasi"
+        - "Optimasi performa"
   - title:
       en: "DevOps & Infrastructure"
       id: "DevOps & Infrastruktur"
@@ -29,9 +29,9 @@ skillGroups:
       id: "Kolaborasi"
     items:
       en:
-        - "Technical scoping & project estimation"
+        - "Technical scoping and project estimation"
         - "Working in agile/sprint teams"
       id:
-        - "Technical scoping & estimasi proyek"
+        - "Technical scoping dan estimasi proyek"
         - "Kerja dalam tim agile/sprint"
 ---

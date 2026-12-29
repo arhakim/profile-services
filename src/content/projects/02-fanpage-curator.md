@@ -2,21 +2,21 @@
 order: 2
 featured: false
 category: "Web Application"
-title: "Fanpage Curator — Content Curator for Facebook Page"
+title: "Fanpage Curator - Content Curator for Facebook Page"
 role:
   en: "Web Developer at DeTectSolution"
   id: "Web Developer at DeTectSolution"
 description:
-  en: "This application is aimed at business marketers to help promote their products by posting content to Facebook. In this application, users can set a scheduler to post content to Facebook and search content from several sources such as Google, YouTube, Morguefile, RSS Feed, etc."
-  id: "Aplikasi ini ditujukan bagi pebisnis untuk membantu mempromosikan produk mereka dengan memposting konten ke Facebook. Dalam aplikasi ini, pengguna dapat mengatur penjadwal untuk memposting konten ke Facebook dan mencari konten dari beberapa sumber seperti Google, YouTube, Morguefile, RSS Feed, dll."
+  en: "A tool for business marketers to promote products on Facebook: users can schedule posts and search for content from sources such as Google, YouTube, Morguefile, and RSS feeds."
+  id: "Alat bagi pemasar bisnis untuk mempromosikan produk di Facebook: pengguna bisa menjadwalkan postingan dan mencari konten dari sumber seperti Google, YouTube, Morguefile, dan RSS feed."
 gallery:
   - "/gallery/fpcurator/fpcurator.com-1.png"
   - "/gallery/fpcurator/fpcurator.com-2.png"
   - "/gallery/fpcurator/fpcurator.com-3.png"
   - "/gallery/fpcurator/fpcurator.com-4.png"
 note:
-  en: "Unfortunately, this platform has been shutted down, but I found this demo video on Youtube 😢"
-  id: "Sayangnya, platform ini sudah ditutup, kunjungi video Youtube untuk demonya 😢"
+  en: "The platform has since been shut down, but a demo video is still on YouTube."
+  id: "Platform ini sudah tidak beroperasi, tetapi video demonya masih ada di YouTube."
 links:
   - label:
       en: "Demo Video"

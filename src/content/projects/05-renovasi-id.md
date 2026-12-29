@@ -2,18 +2,18 @@
 order: 5
 featured: false
 category: "Web Application"
-title: "Renovasi.id — Online Marketplace for Home Renovation Services"
+title: "Renovasi.id - Online Marketplace for Home Renovation Services"
 role:
   en: "Freelance Web Developer"
   id: "Freelance Web Developer"
 description:
-  en: "An online marketplace that allows users to find and hire home renovation services."
-  id: "Platform online marketplace yang memungkinkan pengguna menemukan dan menyewa layanan renovasi rumah."
+  en: "An online marketplace where people can find and hire home renovation services."
+  id: "Marketplace online tempat orang mencari dan menyewa layanan renovasi rumah."
 gallery:
   - "/gallery/renovasi/renovasi.id-1.png"
 note:
-  en: "Unfortunately, this platform has been shutted down 😢"
-  id: "Sayangnya, platform ini sudah ditutup 😢"
+  en: "The platform has since been shut down."
+  id: "Platform ini sudah tidak beroperasi."
 tech:
   - "Laravel"
   - "Bootstrap"

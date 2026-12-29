@@ -1,9 +1,9 @@
 ---
 order: 2
 question:
-  en: "What's the payment system?"
+  en: "How does payment work?"
   id: "Bagaimana sistem pembayarannya?"
 answer:
-  en: "Generally 50% upfront as a deposit, 50% when the project is complete before handover. For large or long-term projects, it can be split per milestone. o maintain security, comfort, and trust, I recommend hiring through platforms such as: Upwork, Sribulancer, Projects.co.id, or Fastwork."
-  id: "Umumnya 50% di awal sebagai tanda jadi, 50% saat project selesai sebelum handover. Untuk project besar atau jangka panjang, bisa dicicil per milestone. Untuk menjaga keamanan, kenyamanan, dan kepercayaan, saya rekomendasikan untuk hire saya via platform, seperti: Upwork, Sribulancer, Projects.co.id, maupun Fastwork."
+  en: "Usually 50% upfront as a deposit and 50% on completion, before handover. For larger or long-term projects, we can split it by milestone. To keep things secure and comfortable for both sides, I recommend hiring through a platform such as Upwork, Sribulancer, Projects.co.id, or Fastwork."
+  id: "Umumnya 50% di awal sebagai tanda jadi dan 50% saat proyek selesai sebelum handover. Untuk proyek besar atau jangka panjang, pembayaran bisa dicicil per milestone. Demi keamanan dan kenyamanan kedua pihak, saya sarankan transaksi lewat platform seperti Upwork, Sribulancer, Projects.co.id, atau Fastwork."
 ---

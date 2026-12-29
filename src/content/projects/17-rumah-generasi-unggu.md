@@ -2,13 +2,13 @@
 order: 17
 featured: false
 category: "Website"
-title: "Rumah Generasi Unggu — Company Profile Website"
+title: "Rumah Generasi Unggul - Company Profile Website"
 role:
   en: "Freelance Web Developer"
   id: "Freelance Web Developer"
 description:
-  en: "A company profile website."
-  id: "Membangun website profil perusahaan."
+  en: "The company profile website for Rumah Generasi Unggul."
+  id: "Website profil perusahaan Rumah Generasi Unggul."
 gallery:
   - "/gallery/rgu/rumahgenerasiunggul.com-1.png"
   - "/gallery/rgu/rumahgenerasiunggul.com-2.png"

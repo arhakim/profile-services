@@ -2,13 +2,13 @@
 order: 22
 featured: true
 category: "Website"
-title: "Adadia - Profile Company Website"
+title: "Adadia - Company Profile Website"
 role:
   en: "Freelance Web Developer"
   id: "Freelance Web Developer"
 description:
-  en: "Modern company profile website supported by CMS updates using the Advanced Custom Fields feature."
-  id: "Modern website company profile dengan dukungan update CMS menggunakan fitur Advance Custom Fields."
+  en: "A modern company profile website with CMS updates powered by Advanced Custom Fields."
+  id: "Website company profile modern dengan pembaruan CMS memakai fitur Advanced Custom Fields."
 gallery:
   - "/gallery/adadia/adadia-1.png"
   - "/gallery/adadia/adadia-2.png"
