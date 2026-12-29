@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown, Code2, Github, Globe, Link as LinkIcon, ShieldCheck, Star } from "lucide-react";
 import { bl, type BL, type Lang } from "../../lib/i18n";
 import ProjectGallery from "./ProjectGallery";
@@ -271,6 +272,14 @@ export default function ProjectsExplorer({
 
   const filtered =
     activeCategory === "All" ? projects : projects.filter((p) => p.category === activeCategory);
+
+  // Filtering or expanding rewrites the page height: the CTA and every card
+  // below the strip were measured against the old layout, so their reveal
+  // triggers must be re-measured or they stay at opacity 0.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(frame);
+  }, [activeCategory, expandedId]);
 
   const counts: Record<CategoryKey, number> = {
     All: projects.length,
