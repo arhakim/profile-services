@@ -415,6 +415,26 @@ const stats = [
             </a>
           </div>
         </div>
+        {featuredProjects.length > 1 && (
+          <div
+            class="project-gallery-indicator"
+            data-project-indicator
+            role="group"
+            aria-label={t("home.featuredWorkTitle")}
+          >
+            {featuredProjects.map((proj, i) => (
+              <button
+                type="button"
+                class="project-gallery-indicator-btn"
+                data-project-indicator-btn={i}
+                aria-label={`${t("badge.featured")}: ${proj.data.title}`}
+                aria-current={i === 0 ? "true" : undefined}
+              >
+                <span class="project-gallery-indicator-bar" aria-hidden="true"></span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </section>
 
@@ -724,6 +744,47 @@ const stats = [
     opacity: 0;
   }
 
+  .project-gallery-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3xs);
+    margin-top: var(--space-xs);
+  }
+
+  .project-gallery-indicator-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .project-gallery-indicator-bar {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+    transform: scaleY(1);
+    transition-property: background-color, transform;
+    transition-duration: var(--dur-micro);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .project-gallery-indicator-btn:hover .project-gallery-indicator-bar {
+    background-color: var(--muted-foreground);
+  }
+
+  .project-gallery-indicator-btn[aria-current="true"] .project-gallery-indicator-bar {
+    background-color: var(--primary);
+    transform: scaleY(1.5);
+  }
+
   .project-gallery-body {
     padding: var(--space-lg);
   }
@@ -742,7 +803,7 @@ const stats = [
 
   @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
     .project-gallery-card {
-      height: min(43rem, calc(100svh - 16rem));
+      height: min(43rem, calc(100svh - 18rem));
     }
 
     .project-gallery-title {
@@ -877,6 +938,8 @@ const stats = [
 <script>
   import { gsap } from "gsap";
   import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { revealElement } from "../../lib/reveal";
+  import { scrollToY } from "../../lib/smoothScroll";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1021,6 +1084,19 @@ const stats = [
         gsap.set(serviceCards, { clearProps: "all" });
       };
     });
+
+    // Below md the deck has no pinned stage, so each card gets the standard
+    // reveal as it enters the viewport instead of sitting still.
+    serviceMedia.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+      const cleanups = serviceCards.map((card, index) =>
+        revealElement(card, { delay: 0.08 * index, y: 24 }),
+      );
+
+      return () => {
+        cleanups.forEach((cleanup) => cleanup());
+        gsap.set(serviceCards, { clearProps: "all" });
+      };
+    });
   }
 
   const projectGallery = document.querySelector<HTMLElement>("[data-project-gallery]");
@@ -1031,6 +1107,86 @@ const stats = [
     gsap.registerPlugin(ScrollTrigger);
 
     const galleryMedia = gsap.matchMedia();
+    const projectCards = Array.from(
+      projectStrip.querySelectorAll<HTMLElement>("article.project-gallery-card"),
+    );
+    const projectDots = Array.from(
+      projectGallery.querySelectorAll<HTMLButtonElement>("[data-project-indicator-btn]"),
+    );
+    let pinnedTrigger: ScrollTrigger | null = null;
+
+    const setActiveProject = (activeIndex: number) => {
+      projectDots.forEach((dot, index) => {
+        if (index === activeIndex) {
+          dot.setAttribute("aria-current", "true");
+        } else {
+          dot.removeAttribute("aria-current");
+        }
+      });
+    };
+
+    const updateActiveProject = () => {
+      if (!projectCards.length) return;
+
+      const viewportRect = projectViewport.getBoundingClientRect();
+      const viewportCenter = viewportRect.left + viewportRect.width / 2;
+      let activeIndex = 0;
+      let closest = Number.POSITIVE_INFINITY;
+
+      projectCards.forEach((card, index) => {
+        const rect = card.getBoundingClientRect();
+        const distance = Math.abs(rect.left + rect.width / 2 - viewportCenter);
+        if (distance < closest) {
+          closest = distance;
+          activeIndex = index;
+        }
+      });
+
+      setActiveProject(activeIndex);
+    };
+
+    const goToProject = (index: number) => {
+      const card = projectCards[index];
+      if (!card) return;
+
+      const viewportRect = projectViewport.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      if (pinnedTrigger) {
+        const currentX = Number(gsap.getProperty(projectStrip, "x")) || 0;
+        const naturalCenter = cardRect.left - currentX + cardRect.width / 2;
+        const viewportCenter = viewportRect.left + viewportRect.width / 2;
+        const scrollLength = Math.max(0, projectStrip.scrollWidth - projectViewport.clientWidth);
+
+        if (scrollLength <= 0) return;
+
+        const targetX = Math.min(
+          0,
+          Math.max(-scrollLength, viewportCenter - naturalCenter),
+        );
+        const progress = -targetX / scrollLength;
+        scrollToY(pinnedTrigger.start + (pinnedTrigger.end - pinnedTrigger.start) * progress);
+        return;
+      }
+
+      const maxScroll = Math.max(0, projectViewport.scrollWidth - projectViewport.clientWidth);
+      const naturalCenter =
+        cardRect.left - viewportRect.left + projectViewport.scrollLeft + cardRect.width / 2;
+      const targetLeft = Math.min(maxScroll, Math.max(0, naturalCenter - viewportRect.width / 2));
+
+      projectViewport.scrollTo({
+        left: targetLeft,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    };
+
+    projectDots.forEach((dot, index) => {
+      dot.addEventListener("click", () => goToProject(index));
+    });
+    projectViewport.addEventListener("scroll", updateActiveProject, { passive: true });
+    window.addEventListener("resize", updateActiveProject);
+    ScrollTrigger.addEventListener("refresh", updateActiveProject);
+    updateActiveProject();
 
     // A fine-pointer desktop pins the section and scrubs the strip sideways;
     // touch screens and reduced-motion visitors get the native, swipeable
@@ -1043,7 +1199,7 @@ const stats = [
 
         projectGallery.classList.add("is-pinned");
 
-        gsap.to(projectStrip, {
+        const tween = gsap.to(projectStrip, {
           x: () => -getScrollLength(),
           ease: "none",
           scrollTrigger: {
@@ -1054,11 +1210,17 @@ const stats = [
             scrub: true,
             anticipatePin: 1,
             invalidateOnRefresh: true,
+            onUpdate: updateActiveProject,
           },
         });
 
+        pinnedTrigger = tween.scrollTrigger ?? null;
+        updateActiveProject();
+
         return () => {
+          pinnedTrigger = null;
           projectGallery.classList.remove("is-pinned");
+          updateActiveProject();
         };
       },
     );
