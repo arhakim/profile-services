@@ -68,9 +68,15 @@ const services = (await getCollection("services")).sort((a, b) => a.data.order -
 const bentoServices = services.filter((svc) => svc.data.featured);
 const isBento = bentoServices.length === 5;
 const serviceGridClass = isBento
-  ? "grid grid-cols-1 auto-rows-auto md:grid-cols-4 md:grid-rows-2 md:auto-rows-fr gap-3 md:flex-1 md:min-h-0"
+  ? "grid grid-cols-1 auto-rows-auto md:grid-cols-6 md:grid-rows-2 md:auto-rows-fr lg:grid-cols-4 lg:grid-rows-2 lg:auto-rows-fr gap-3 md:flex-1 md:min-h-0"
   : "grid grid-cols-1 md:grid-cols-3 auto-rows-auto md:auto-rows-fr gap-3 md:flex-1 md:min-h-0";
-const bentoSpans = ["md:col-span-2 md:row-span-2", "", "", "", ""];
+const bentoSpans = bentoServices.map((svc, index) =>
+  index === 0
+    ? "md:col-span-3 lg:col-span-2 lg:row-span-2"
+    : svc.data.popular
+      ? "md:col-span-3 lg:col-span-1"
+      : "md:col-span-2 lg:col-span-1",
+);
 const serviceIcons = {
   Globe,
   Code2,
@@ -252,7 +258,7 @@ const stats = [
                     </p>
 
                     {isFeature && (
-                      <div class="mt-6 hidden border-t border-border pt-4 md:block">
+                      <div class="mt-6 hidden border-t border-border pt-4 lg:block">
                         <p class="text-xs font-medium text-foreground">{t("svc.includes")}</p>
                         <ul class="mt-3 space-y-2">
                           {svc.data.includes[lang].slice(0, 3).map((item) => (
