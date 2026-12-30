@@ -46,6 +46,9 @@ const featuredProjects = projects.filter((p) => p.data.featured);
 const profileEntry = await getEntry("profile", "profile");
 if (!profileEntry) throw new Error("Missing profile content entry");
 
+const quoteEntry = await getEntry("quote", "quote");
+if (!quoteEntry) throw new Error("Missing quote content entry");
+
 const skillsEntry = await getEntry("skills", "tech-stacks");
 if (!skillsEntry) throw new Error("Missing skills/tech-stacks content entry");
 const techIcons = skillsEntry.data.techStack.flatMap((group) => group.items);
@@ -178,12 +181,11 @@ const stats = [
                 </div>
               </div>
               <div class="lg:col-span-11 lg:col-start-2">
-                <p class="tagline-statement" data-tagline>{profile.tagline}</p>
+                <p class="tagline-statement" data-tagline>{quoteEntry.data.text}</p>
                 <p class="tagline-credit mt-8 sm:mt-12">
                   <span class="tagline-credit-rule" aria-hidden="true"></span>
                   <span class="tagline-credit-names">
-                    <span class="font-medium text-foreground">{profile.name}</span>
-                    <span class="text-muted-foreground">{profile.role}</span>
+                    <span class="font-medium text-foreground">{quoteEntry.data.name}</span>
                   </span>
                 </p>
               </div>

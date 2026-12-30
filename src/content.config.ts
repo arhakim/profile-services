@@ -167,7 +167,7 @@ const site = defineCollection({
 
 // Single entry holding the personal profile copy shown on the homepage.
 const profile = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/profile' }),
+  loader: glob({ pattern: 'profile.md', base: './src/content/profile' }),
   schema: z.object({
     name: z.string(),
     role: localized,
@@ -233,6 +233,15 @@ const skills = defineCollection({
   }),
 });
 
+// Single entry holding the quote shown on the homepage.
+const quote = defineCollection({
+  loader: glob({ pattern: 'quote.md', base: './src/content/profile' }),
+  schema: z.object({
+    text: z.string(),
+    name: z.string(),
+  }),
+});
+
 export const collections = {
   services,
   'long-term-services': longTermServices,
@@ -245,4 +254,5 @@ export const collections = {
   profile,
   skills,
   site,
+  quote,
 };
