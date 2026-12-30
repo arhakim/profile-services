@@ -9,8 +9,12 @@ name:
 description:
   en: "A custom web system for your business: CRM, internal dashboard, marketplace, or SaaS platform."
   id: "Sistem web kustom sesuai kebutuhan bisnis: CRM, dashboard internal, marketplace, atau platform SaaS."
-duration: "Tergantung scope"
-price: "Mulai Rp 15.000.000"
+duration: 
+  en: "Depending on the scope"
+  id: "Tergantung scope"
+price: 
+  en: "Start from Rp 15.000.000"
+  id: "Mulai Rp 15.000.000"
 tagline:
   en: "A web system built around how your business actually works."
   id: "Sistem web yang dibangun mengikuti cara kerja bisnis Anda."

@@ -5,7 +5,7 @@ category: "Web Application"
 title: "Staffr - Profile Resume & Job Seeker Platform"
 role:
   en: "Freelance Web Developer"
-  id: "Freelance Backend Web Developer"
+  id: "Freelance Web Developer"
 description:
   en: "A platform for users in India to build a resume profile and search for jobs."
   id: "Platform bagi pengguna di India untuk membuat profil resume dan mencari lowongan kerja."

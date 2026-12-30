@@ -16,8 +16,8 @@ gallery:
   - "/gallery/teo/teo-4.png"
 links:
   - label:
-      en: "Demo"
-      id: "Demo"
+      en: "Staging"
+      id: "Staging"
     url: "https://teo-fe.vercel.app"
 tech:
   - "Laravel"

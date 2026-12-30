@@ -5,7 +5,9 @@ role:
   en: "Senior Web Developer"
   id: "Senior Web Developer"
 type: Full-time
-period: "Apr 2021 - Apr 2025"
+period: 
+  en: "Apr 2021 - Apr 2025"
+  id: "Apr 2021 - Apr 2025"
 duration:
   en: "4 years"
   id: "4 tahun"

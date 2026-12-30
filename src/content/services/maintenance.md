@@ -9,8 +9,12 @@ name:
 description:
   en: "Regular updates, monitoring, backups, and small fixes every month, with no long contract."
   id: "Update rutin, monitoring, backup, dan penanganan isu kecil setiap bulan, tanpa kontrak panjang."
-duration: "Ongoing / bulanan"
-price: "Mulai Rp 750.000/bulan"
+duration: 
+  en: "Ongoing / monthly"
+  id: "Ongoing / bulanan"
+price: 
+  en: "Start from Rp 750.000/month"
+  id: "Mulai Rp 750.000/bulan"
 tagline:
   en: "A website nobody looks after is like a shop nobody cleans. Clients notice."
   id: "Website yang tidak dirawat itu seperti toko yang jarang dibersihkan. Klien pasti melihatnya."

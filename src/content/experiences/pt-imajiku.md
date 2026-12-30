@@ -5,7 +5,9 @@ role:
   en: "Web Developer"
   id: "Web Developer"
 type: Full-time
-period: "Dec 2013 - Feb 2014"
+period: 
+  en: "Dec 2013 - Feb 2014"
+  id: "Des 2013 - Feb 2014"
 duration:
   en: "2 months"
   id: "2 bulan"

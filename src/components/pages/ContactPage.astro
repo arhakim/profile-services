@@ -162,7 +162,7 @@ const infoItems = [
                   <p class="text-sm text-muted-foreground leading-relaxed mb-1 flex-1">
                     {ch.description}
                   </p>
-                  <p class="text-xs text-muted-foreground mb-5">{ch.note}</p>
+                  <p class="text-xs text-muted-foreground text-balance mb-5">{ch.note}</p>
                   { ch.href && (
                     <a
                       href={ch.href}
@@ -213,7 +213,7 @@ const infoItems = [
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <div 
-          class="flex items-center gap-2 mb-3"
+          class="flex items-center gap-2 mb-3 capitalize"
           data-reveal="0.2"
         >
           <Briefcase size={18} className="text-primary shrink-0" />

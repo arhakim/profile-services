@@ -5,7 +5,9 @@ role:
   en: "Junior Programmer"
   id: "Junior Programmer"
 type: Full-time
-period: "Sept 2008 - Jul 2013"
+period: 
+  en: "Sept 2008 - Jul 2013"
+  id: "Sept 2008 - Jul 2013"
 duration:
   en: "4 years 10 months"
   id: "4 tahun 10 bulan"

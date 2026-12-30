@@ -5,7 +5,9 @@ role:
   en: "Fullstack Web Developer"
   id: "Fullstack Web Developer"
 type: Full-time
-period: "Feb 2014 - Dec 2014"
+period: 
+  en: "Feb 2014 - Dec 2014"
+  id: "Feb 2014 - Des 2014"
 duration:
   en: "10 months"
   id: "10 bulan"

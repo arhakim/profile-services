@@ -106,7 +106,10 @@ const stats = [
             >
               {
                 copy.bio.map((p, i) => (
-                  <p data-reveal={0.4 + i * 0.1}>
+                  <p 
+                    class="text-justify" 
+                    data-reveal={0.4 + i * 0.1}
+                  >
                     {p}
                   </p>
                 ))
@@ -129,7 +132,7 @@ const stats = [
     <section class="border-b border-border">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-14">
         <h2 
-          class="text-base font-semibold text-foreground mb-8"
+          class="text-base font-semibold text-foreground mb-8 capitalize"
           data-reveal="0.8"
         >
           {t("about.techTitle")}

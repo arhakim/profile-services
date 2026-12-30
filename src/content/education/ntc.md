@@ -1,25 +1,25 @@
 ---
 order: 3
 degree:
-  en: "Associate's Degree in Software Engineering (Diploma 2)"
-  id: "Diploma 2 Rekayasa Perangkat Lunak (setara Associate's Degree)"
+  en: "Diploma 2 (D2) in Software Engineering"
+  id: "Diploma 2 (D2) Rekayasa Perangkat Lunak"
 institution: "NIIT & Telkom Center"
 location: "Bandung"
 period: "2006 - 2007"
 description:
-  en: "Focused on software engineering."
-  id: "Fokus pada rekayasa perangkat lunak."
+  en: "Learned software engineering by building an application each semester and doing short system analysis assignments every three months."
+  id: "Belajar rekayasa perangkat lunak dengan membangun satu aplikasi setiap semester dan mengerjakan tugas analisis sistem tiap tiga bulan."
 highlights:
   en:
-    - "Graduated with a score of 3.05"
-    - "Built an application project every semester"
-    - "Ran an informatics system analysis and research assignment every three months"
-    - "Relevant coursework: application development, web development, and SDLC (software development life cycle)"
-    - "Programming basics: C++, Java (J2EE, J2SE, J2ME), SQL, Linux shell scripting, C#, Flash scripting, HTML, CSS, JavaScript"
+    - "Graduated with a 3.05/4.00 GPA"
+    - "Built one application project every semester"
+    - "Did a system analysis and research assignment every three months"
+    - "Courses: application development, database management system, and SDLC"
+    - "Coding basics: C++, Java, SQL, Linux shell scripting, HTML, CSS, and JavaScript"
   id:
-    - "Lulus dengan nilai 3,05"
-    - "Mengerjakan satu proyek aplikasi setiap semester"
-    - "Menganalisis dan meneliti sistem informatika setiap tiga bulan"
-    - "Materi yang relevan: pengembangan aplikasi, pengembangan web, dan SDLC (siklus hidup pengembangan perangkat lunak)"
-    - "Dasar bahasa pemrograman: C++, Java (J2EE, J2SE, J2ME), SQL, shell scripting Linux, C#, skrip Flash, HTML, CSS, JavaScript"
+    - "Lulus dengan IPK 3,05 (dari 4,00)"
+    - "Membangun satu proyek aplikasi setiap semester"
+    - "Mengerjakan tugas analisis dan riset sistem setiap tiga bulan"
+    - "Mata kuliah: pengembangan aplikasi, sistem manajemen database, dan SDLC"
+    - "Dasar pemrograman: C++, Java, SQL, shell scripting Linux, HTML, CSS, dan JavaScript"
 ---

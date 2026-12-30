@@ -9,8 +9,12 @@ name:
 description:
   en: "Find and fix bugs, security holes, or slow spots in your web application."
   id: "Temukan dan perbaiki bug, celah keamanan, atau bagian yang lambat di aplikasi web Anda."
-duration: "1-7 hari kerja"
-price: "Mulai Rp 1.500.000"
+duration: 
+  en: "1-7 working days"
+  id: "1-7 hari kerja"
+price: 
+  en: "Start from Rp 1.500.000"
+  id: "Mulai Rp 1.500.000"
 tagline:
   en: "A bug does more than annoy users. It costs you trust and revenue."
   id: "Bug bukan cuma bikin pengguna kesal. Reputasi dan pendapatan ikut kena."

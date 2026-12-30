@@ -34,7 +34,7 @@ const items: ExperienceItem[] = experiences.map((exp) => ({
   company: exp.data.company,
   role: exp.data.role,
   type: exp.data.type,
-  period: exp.data.period,
+  period: exp.data.period[lang],
   duration: exp.data.duration,
   location: exp.data.location,
   current: exp.data.current,
@@ -141,7 +141,7 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
           data-reveal="0.2"
         >
           <Zap size={15} className="text-primary" />
-          <h2 class="text-base font-semibold text-foreground">{t("exp.skillsTitle")}</h2>
+          <h2 class="text-base font-semibold text-foreground capitalize">{t("exp.skillsTitle")}</h2>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {

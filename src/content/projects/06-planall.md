@@ -7,8 +7,8 @@ role:
   en: "Freelance Web Developer"
   id: "Freelance Web Developer"
 description:
-  en: "A platform for applying to universities and colleges."
-  id: "Platform untuk mendaftar ke universitas dan perguruan tinggi."
+  en: "A platform that provides a variety of references, ranging from requirements and fees for applying to universities and colleges, living expenses, and accommodation."
+  id: "Platform yang menyediakan berbagai referensi, mulai dari syarat dan biaya untuk mendaftar ke universitas dan perguruan tinggi, biaya hidup dan tempat tinggal."
 gallery:
   - "/gallery/planall/planall.com-1.png"
   - "/gallery/planall/planall.com-2.png"

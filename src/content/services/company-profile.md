@@ -9,8 +9,12 @@ name:
 description:
   en: "A professional website for your business: landing page or multi-page, SEO-ready, and comfortable on mobile."
   id: "Website profesional untuk bisnis Anda: landing page atau multi-page, siap SEO, dan nyaman dibuka di ponsel."
-duration: "7-14 hari kerja"
-price: "Mulai Rp 3.500.000"
+duration: 
+  en: "7-14 working days"
+  id: "7-14 hari kerja"
+price: 
+  en: "Start from Rp 3.500.000"
+  id: "Mulai Rp 3.500.000"
 tagline:
   en: "A website that makes your business easy to trust."
   id: "Website yang membuat bisnis Anda mudah dipercaya."

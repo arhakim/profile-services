@@ -239,8 +239,8 @@ export default function ExperienceTimeline({
   };
 
   return (
-    <div ref={rootRef} className="flex flex-col lg:flex-row gap-2 sm:gap-6 lg:gap-16">
-      <div className="hidden lg:block lg:w-56 shrink-0">
+    <div ref={rootRef} className="flex flex-col lg:flex-row gap-2 sm:gap-6 lg:gap-10">
+      <div className="hidden lg:block lg:w-70 shrink-0">
         <p className="hidden lg:block text-xs font-medium text-muted-foreground mb-3">
           Timeline
         </p>
@@ -263,8 +263,8 @@ export default function ExperienceTimeline({
                 <span className="block font-mono text-[11px] mb-0.5 opacity-60">
                   {exp.period.split("–")[0].trim()}
                 </span>
-                <span className="block leading-tight">
-                  {exp.company.length > 28 ? exp.company.slice(0, 26) + "…" : exp.company}
+                <span className="block leading-tight line-clamp-2">
+                  {exp.company}
                 </span>
               </button>
             );
@@ -365,7 +365,7 @@ export default function ExperienceTimeline({
                 >
                   <div className="min-h-0 overflow-hidden">
                     <div className="pt-2.5 sm:pt-4 space-y-2 sm:space-y-5">
-                      <p className="text-sm text-muted-foreground leading-relaxed">
+                      <p className="text-justify text-sm text-muted-foreground leading-relaxed">
                         {bl(exp.summary, lang)}
                       </p>
                       <div>
@@ -374,7 +374,7 @@ export default function ExperienceTimeline({
                           {bla(exp.highlights, lang).map((h) => (
                             <li
                               key={h}
-                              className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                              className="text-justify flex items-start gap-2.5 text-sm text-muted-foreground"
                             >
                               <CheckCircle2 size={13} className="text-primary shrink-0 mt-0.5" />
                               {h}

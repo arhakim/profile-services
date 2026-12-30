@@ -67,6 +67,12 @@ techStack:
       - name: "Vuetify"
         icon: "simple-icons:vuetify"
         iconColor: "logos:vuetifyjs"
+      - name: "Astro"
+        icon: "devicon-plain:astro"
+        iconColor: "vscode-icons:file-type-astro"
+      - name: "Vitepress"
+        icon: "simple-icons:vitepress"
+        iconColor: "selfhst:vitepress"
   - category:
       en: "Database"
       id: "Database"
@@ -84,8 +90,8 @@ techStack:
         icon: "simple-icons:neon"
         iconColor: "devicon:neon"
   - category:
-      en: "DevOps & Tools"
-      id: "DevOps & Tools"
+      en: "DevOps"
+      id: "DevOps"
     items:
       - name: "Git"
         icon: "bxl:git"

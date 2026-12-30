@@ -9,8 +9,12 @@ name:
 description:
   en: "Move from cPanel to a VPS, with NGINX, SSL, and deployment configured properly."
   id: "Pindah dari cPanel ke VPS, lengkap dengan setup NGINX, SSL, dan konfigurasi deployment yang benar."
-duration: "2-5 hari kerja"
-price: "Mulai Rp 1.750.000"
+duration: 
+  en: "2-5 working days"
+  id: "2-5 hari kerja"
+price: 
+  en: "Start from Rp 1.750.000"
+  id: "Mulai Rp 1.750.000"
 tagline:
   en: "Move from shared hosting to a VPS with as little downtime as possible."
   id: "Pindah dari shared hosting ke VPS dengan downtime seminimal mungkin."

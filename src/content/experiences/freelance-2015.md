@@ -5,7 +5,9 @@ role:
   en: "Fullstack Web Developer"
   id: "Fullstack Web Developer"
 type: Freelance
-period: "Jan 2015 - Sept 2020"
+period: 
+  en: "Jan 2015 - Sept 2020"
+  id: "Jan 2015 - Sept 2020"
 duration:
   en: "5 years 8 months"
   id: "5 tahun 8 bulan"

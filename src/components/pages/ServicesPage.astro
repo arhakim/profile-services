@@ -120,9 +120,9 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                 <div class="space-y-2 mb-4">
                   <div class="flex items-center gap-1.5 text-xs text-muted-foreground">
                     <Clock size={12} />
-                    <span>{svc.data.duration}</span>
+                    <span>{svc.data.duration[lang]}</span>
                   </div>
-                  <div class="text-sm font-semibold text-foreground">{svc.data.price}</div>
+                  <div class="text-sm font-semibold text-foreground">{svc.data.price[lang]}</div>
                 </div>
                 <a
                   href={detailHref}
@@ -148,7 +148,7 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
         <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 sm:py-16">
           <div class="mb-10">
             <h2 
-              class="text-xl sm:text-2xl font-semibold text-foreground mb-2"
+              class="text-xl sm:text-2xl font-semibold text-foreground mb-2 capitalize"
               data-reveal="0.7"
             >
               {t("home.longtermTitle")}

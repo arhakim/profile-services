@@ -279,18 +279,18 @@ const stats = [
                       <div class="flex min-w-0 flex-col gap-1">
                         <p class="flex items-center gap-1.5 font-mono text-xs leading-none text-muted-foreground">
                           <Clock size={12} aria-hidden="true" className="shrink-0" />
-                          <span>{svc.data.duration}</span>
+                          <span>{svc.data.duration[lang]}</span>
                         </p>
                         <p class="font-mono text-xs font-medium leading-none text-foreground">
-                          {svc.data.price}
+                          {svc.data.price[lang]}
                         </p>
                       </div>
-                      <span
+                      {/* <span
                         class="service-arrow icon-tile w-9 h-9 bg-muted text-muted-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground"
                         aria-hidden="true"
                       >
                         <ArrowUpRight size={16} />
-                      </span>
+                      </span> */}
                     </div>
                   </div>
                   <span class="visually-hidden">{t("btn.viewDetail")}</span>
@@ -309,7 +309,7 @@ const stats = [
       <div class="project-gallery-panel" data-project-panel>
         <div class="text-center max-w-6xl w-full mx-auto px-5 sm:px-8 mb-6 sm:mb-8">
             <h2 
-              class="text-xl sm:text-4xl font-semibold text-foreground mb-1"
+              class="text-xl sm:text-4xl font-semibold text-foreground mb-1 capitalize"
               data-reveal-y="-40"
               data-reveal="0.5"
             >
@@ -417,9 +417,6 @@ const stats = [
               <span class="relative text-lg sm:text-xl font-semibold text-foreground">
                 {t("btn.viewProjects")}
               </span>
-              <span class="relative text-sm text-muted-foreground">
-                {t("home.featuredWorkDesc")}
-              </span>
             </a>
           </div>
         </div>
@@ -449,7 +446,7 @@ const stats = [
     <section class="overflow-clip">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 sm:pt-14">
         <h2 
-          class="text-center text-xl sm:text-4xl font-semibold text-foreground mb-8 sm:mb-10"
+          class="text-center text-xl sm:text-4xl font-semibold text-foreground mb-8 sm:mb-10 capitalize"
           data-reveal-y="-40"
           data-reveal="0.5"
         >

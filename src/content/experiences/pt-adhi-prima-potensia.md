@@ -5,7 +5,9 @@ role:
   en: "Web Developer"
   id: "Web Developer"
 type: Full-time
-period: "Sept 2020 - Mar 2021"
+period: 
+  en: "Sept 2020 - Mar 2021"
+  id: "Sept 2020 - Mar 2021"
 duration:
   en: "6 months"
   id: "6 bulan"
