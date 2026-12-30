@@ -1,0 +1,25 @@
+/* Hallmark - ExperienceTimeline tab layout (<lg): the active detail panel is
+   swapped at its natural height and faded in, so switching tabs never
+   collapses the content to a 0px height first. */
+@media (max-width: 1023.98px) {
+  [data-experience-details][data-open="true"] {
+    animation: experience-panel-in var(--dur-short) var(--ease-out) both;
+  }
+}
+
+@keyframes experience-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-experience-details][data-open="true"] {
+    animation: none;
+  }
+}

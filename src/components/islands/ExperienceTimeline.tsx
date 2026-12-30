@@ -4,6 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Building2, Calendar, CheckCircle2, MapPin } from "lucide-react";
 import { bl, bla, type BLA, type BL, type Lang } from "../../lib/i18n";
 import { scrollToY } from "../../lib/smoothScroll";
+import "./experience-timeline.css";
 
 export interface ExperienceItem {
   company: string;
@@ -26,6 +27,8 @@ export interface ExperienceLabels {
 
 const PANEL_DURATION = 0.45;
 const PANEL_EASE = "power2.inOut";
+/** Tailwind's `lg` breakpoint: below it the timeline is a tabbed panel. */
+const DESKTOP_QUERY = "(min-width: 1024px)";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,8 +47,36 @@ export default function ExperienceTimeline({
   const rootRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const pendingIndexRef = useRef<number | null>(null);
   const mountedRef = useRef(false);
   const total = experiences.length;
+
+  // Sync the inline panel state with the current layout on mount and whenever
+  // the desktop breakpoint is crossed. The tabbed layout below `lg` shows one
+  // panel at its natural height, while `lg+` collapses the inactive panels.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
+    const query = window.matchMedia(DESKTOP_QUERY);
+
+    const syncLayout = () => {
+      panels.forEach((panel) => {
+        gsap.killTweensOf(panel);
+        panel.style.removeProperty("height");
+        panel.style.removeProperty("opacity");
+        if (query.matches && !prefersReducedMotion()) {
+          const open = panel.dataset.open === "true";
+          gsap.set(panel, { height: open ? "auto" : 0, opacity: open ? 1 : 0 });
+        }
+      });
+    };
+
+    syncLayout();
+    query.addEventListener("change", syncLayout);
+    return () => query.removeEventListener("change", syncLayout);
+  }, []);
 
   // Animate the detail panels and the active dot whenever the active item changes.
   useEffect(() => {
@@ -53,17 +84,21 @@ export default function ExperienceTimeline({
     if (!root) return;
 
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
-    const activeDot = root.querySelector<HTMLElement>(`[data-experience-dot="${activeIndex}"]`);
+    const isFirstRun = !mountedRef.current;
+    mountedRef.current = true;
 
-    if (!mountedRef.current) {
-      mountedRef.current = true;
-      if (prefersReducedMotion()) return;
-      panels.forEach((panel, i) => {
-        const open = i === activeIndex;
-        gsap.set(panel, { height: open ? "auto" : 0, opacity: open ? 1 : 0 });
+    if (!window.matchMedia(DESKTOP_QUERY).matches) {
+      // Tabbed layout (mobile/tablet): the active panel renders at its natural
+      // height and fades in via CSS, so it must never animate from height 0.
+      panels.forEach((panel) => {
+        gsap.killTweensOf(panel);
+        panel.style.removeProperty("height");
+        panel.style.removeProperty("opacity");
       });
       return;
     }
+
+    if (isFirstRun) return;
 
     if (prefersReducedMotion()) {
       panels.forEach((panel) => {
@@ -86,6 +121,7 @@ export default function ExperienceTimeline({
       });
     });
 
+    const activeDot = root.querySelector<HTMLElement>(`[data-experience-dot="${activeIndex}"]`);
     if (activeDot) {
       gsap.fromTo(
         activeDot,
@@ -108,16 +144,36 @@ export default function ExperienceTimeline({
     const indexAt = (progress: number) =>
       Math.min(total - 1, Math.max(0, Math.floor(progress * total)));
 
+    // A clicked tab scrolls across intermediate items; hold the clicked index
+    // until the scroll settles on it instead of flicking through every item.
+    const syncFromProgress = (progress: number) => {
+      const next = indexAt(progress);
+      const pending = pendingIndexRef.current;
+      if (pending !== null) {
+        if (next !== pending) return;
+        pendingIndexRef.current = null;
+      }
+      setActiveIndex(next);
+    };
+
+    const releasePending = () => {
+      pendingIndexRef.current = null;
+    };
+
+    window.addEventListener("wheel", releasePending, { passive: true });
+    window.addEventListener("touchstart", releasePending, { passive: true });
+    window.addEventListener("keydown", releasePending);
+
     const ctx = gsap.context(() => {
       const trigger = ScrollTrigger.create({
         trigger: runway,
         start: "top top",
         end: "bottom bottom",
-        onUpdate: (self) => setActiveIndex(indexAt(self.progress)),
-        onRefresh: (self) => setActiveIndex(indexAt(self.progress)),
+        onUpdate: (self) => syncFromProgress(self.progress),
+        onRefresh: (self) => syncFromProgress(self.progress),
       });
       scrollTriggerRef.current = trigger;
-      setActiveIndex(indexAt(trigger.progress));
+      syncFromProgress(trigger.progress);
 
       const progressBar = root.querySelector<HTMLElement>("[data-experience-progress]");
       if (progressBar) {
@@ -140,6 +196,9 @@ export default function ExperienceTimeline({
 
     return () => {
       scrollTriggerRef.current = null;
+      window.removeEventListener("wheel", releasePending);
+      window.removeEventListener("touchstart", releasePending);
+      window.removeEventListener("keydown", releasePending);
       ctx.revert();
     };
   }, [total]);
@@ -170,11 +229,14 @@ export default function ExperienceTimeline({
   const selectExperience = (index: number) => {
     const trigger = scrollTriggerRef.current;
     if (!trigger || prefersReducedMotion()) {
+      pendingIndexRef.current = null;
       setActiveIndex(index);
       return;
     }
 
     const progress = (index + 0.5) / total;
+    pendingIndexRef.current = index;
+    setActiveIndex(index);
     scrollToY(trigger.start + (trigger.end - trigger.start) * progress);
   };
 
