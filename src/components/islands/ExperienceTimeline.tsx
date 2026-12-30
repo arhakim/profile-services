@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Building2, Calendar, CheckCircle2, MapPin } from "lucide-react";
+import { Building2, Calendar, CheckCircle2, ChevronDown, MapPin } from "lucide-react";
 import { bl, bla, type BLA, type BL, type Lang } from "../../lib/i18n";
 import { scrollToY } from "../../lib/smoothScroll";
 import "./experience-timeline.css";
@@ -27,8 +27,9 @@ export interface ExperienceLabels {
 
 const PANEL_DURATION = 0.45;
 const PANEL_EASE = "power2.inOut";
-/** Tailwind's `lg` breakpoint: below it the timeline is a tabbed panel. */
+/** Tailwind's `lg` breakpoint: below it the timeline is an accordion. */
 const DESKTOP_QUERY = "(min-width: 1024px)";
+const DESKTOP_MOTION_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -44,61 +45,51 @@ export default function ExperienceTimeline({
   labels: ExperienceLabels;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mobileOpen, setMobileOpen] = useState<number | null>(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
   const pendingIndexRef = useRef<number | null>(null);
-  const mountedRef = useRef(false);
+  const desktopReadyRef = useRef(false);
   const total = experiences.length;
 
-  // Sync the inline panel state with the current layout on mount and whenever
-  // the desktop breakpoint is crossed. The tabbed layout below `lg` shows one
-  // panel at its natural height, while `lg+` collapses the inactive panels.
+  // Track the layout breakpoint so the panel open state switches between the
+  // desktop timeline and the mobile/tablet accordion.
   useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
     const query = window.matchMedia(DESKTOP_QUERY);
-
-    const syncLayout = () => {
-      panels.forEach((panel) => {
-        gsap.killTweensOf(panel);
-        panel.style.removeProperty("height");
-        panel.style.removeProperty("opacity");
-        if (query.matches && !prefersReducedMotion()) {
-          const open = panel.dataset.open === "true";
-          gsap.set(panel, { height: open ? "auto" : 0, opacity: open ? 1 : 0 });
-        }
-      });
-    };
-
-    syncLayout();
-    query.addEventListener("change", syncLayout);
-    return () => query.removeEventListener("change", syncLayout);
+    const update = () => setIsDesktop(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
   }, []);
 
-  // Animate the detail panels and the active dot whenever the active item changes.
+  // On lg+ the pinned timeline collapses inactive panels with GSAP. Below lg
+  // the accordion lets CSS expand/collapse the panels, so inline styles are
+  // cleared whenever the layout changes.
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
 
     const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
-    const isFirstRun = !mountedRef.current;
-    mountedRef.current = true;
+    panels.forEach((panel) => {
+      gsap.killTweensOf(panel);
+      panel.style.removeProperty("height");
+      panel.style.removeProperty("opacity");
+      if (isDesktop && !prefersReducedMotion()) {
+        const open = panel.dataset.open === "true";
+        gsap.set(panel, { height: open ? "auto" : 0, opacity: open ? 1 : 0 });
+      }
+    });
+    desktopReadyRef.current = isDesktop;
+  }, [isDesktop]);
 
-    if (!window.matchMedia(DESKTOP_QUERY).matches) {
-      // Tabbed layout (mobile/tablet): the active panel renders at its natural
-      // height and fades in via CSS, so it must never animate from height 0.
-      panels.forEach((panel) => {
-        gsap.killTweensOf(panel);
-        panel.style.removeProperty("height");
-        panel.style.removeProperty("opacity");
-      });
-      return;
-    }
+  // Animate the desktop detail panels and the active dot when the active item
+  // changes. Below lg the panel swap is handled by CSS, not GSAP.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || !isDesktop || !desktopReadyRef.current) return;
 
-    if (isFirstRun) return;
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-experience-details]"));
 
     if (prefersReducedMotion()) {
       panels.forEach((panel) => {
@@ -131,15 +122,15 @@ export default function ExperienceTimeline({
     }
   }, [activeIndex]);
 
-  // Tie the runway's scroll progress to the active experience and progress bar.
+  // Tie the desktop runway's scroll progress to the active experience and
+  // progress bar. Mobile/tablet use the accordion instead, so this never runs
+  // below lg.
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || total < 2 || prefersReducedMotion()) return;
+    if (!root || total < 2) return;
 
     const runway = root.closest<HTMLElement>("[data-experience-runway]");
     if (!runway) return;
-
-    gsap.registerPlugin(ScrollTrigger);
 
     const indexAt = (progress: number) =>
       Math.min(total - 1, Math.max(0, Math.floor(progress * total)));
@@ -164,60 +155,59 @@ export default function ExperienceTimeline({
     window.addEventListener("touchstart", releasePending, { passive: true });
     window.addEventListener("keydown", releasePending);
 
-    const ctx = gsap.context(() => {
-      const trigger = ScrollTrigger.create({
-        trigger: runway,
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (self) => syncFromProgress(self.progress),
-        onRefresh: (self) => syncFromProgress(self.progress),
-      });
-      scrollTriggerRef.current = trigger;
-      syncFromProgress(trigger.progress);
-
-      const progressBar = root.querySelector<HTMLElement>("[data-experience-progress]");
-      if (progressBar) {
-        gsap.fromTo(
-          progressBar,
-          { scaleX: 0 },
-          {
-            scaleX: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: runway,
-              start: "top top",
-              end: "bottom bottom",
-              scrub: 0.25,
-            },
+    const media = gsap.matchMedia();
+    media.add(DESKTOP_MOTION_QUERY, () => {
+      gsap.registerPlugin(ScrollTrigger);
+      const ctx = gsap.context(() => {
+        const trigger = ScrollTrigger.create({
+          trigger: runway,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            if (window.matchMedia(DESKTOP_QUERY).matches) syncFromProgress(self.progress);
           },
-        );
-      }
-    }, root);
+          onRefresh: (self) => {
+            if (window.matchMedia(DESKTOP_QUERY).matches) syncFromProgress(self.progress);
+          },
+        });
+        scrollTriggerRef.current = trigger;
+        syncFromProgress(trigger.progress);
+
+        const progressBar = root.querySelector<HTMLElement>("[data-experience-progress]");
+        if (progressBar) {
+          gsap.fromTo(
+            progressBar,
+            { scaleX: 0 },
+            {
+              scaleX: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: runway,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: 0.25,
+              },
+            },
+          );
+        }
+      }, root);
+
+      return () => {
+        pendingIndexRef.current = null;
+        scrollTriggerRef.current = null;
+        ctx.revert();
+      };
+    });
 
     return () => {
+      pendingIndexRef.current = null;
       scrollTriggerRef.current = null;
       window.removeEventListener("wheel", releasePending);
       window.removeEventListener("touchstart", releasePending);
       window.removeEventListener("keydown", releasePending);
-      ctx.revert();
+      media.revert();
     };
   }, [total]);
-
-  // Keep the active button visible in the horizontally-scrolling mobile nav.
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav || nav.scrollWidth <= nav.clientWidth) return;
-
-    const button = nav.querySelector<HTMLElement>(`[data-experience-nav="${activeIndex}"]`);
-    if (!button) return;
-
-    const navRect = nav.getBoundingClientRect();
-    const buttonRect = button.getBoundingClientRect();
-    const left =
-      nav.scrollLeft + buttonRect.left - navRect.left - (navRect.width - buttonRect.width) / 2;
-
-    nav.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [activeIndex]);
 
   // If the pinned viewport overflows, start each newly active item from its top.
   useEffect(() => {
@@ -240,17 +230,21 @@ export default function ExperienceTimeline({
     scrollToY(trigger.start + (trigger.end - trigger.start) * progress);
   };
 
+  const handleItemClick = (index: number) => {
+    if (window.matchMedia(DESKTOP_QUERY).matches) {
+      selectExperience(index);
+      return;
+    }
+    setMobileOpen((current) => (current === index ? null : index));
+  };
+
   return (
     <div ref={rootRef} className="flex flex-col lg:flex-row gap-2 sm:gap-6 lg:gap-16">
-      <div className="lg:w-56 shrink-0">
+      <div className="hidden lg:block lg:w-56 shrink-0">
         <p className="hidden lg:block text-xs font-medium text-muted-foreground mb-3">
           Timeline
         </p>
-        <nav
-          ref={navRef}
-          className="flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0"
-          data-reveal="1.0"
-        >
+        <nav className="flex flex-col gap-1" data-reveal="1.0">
           {experiences.map((exp, i) => {
             const isActive = i === activeIndex;
             return (
@@ -288,11 +282,14 @@ export default function ExperienceTimeline({
       <div className="flex-1 min-w-0" data-reveal="1.2">
         {experiences.map((exp, i) => {
           const isActive = i === activeIndex;
+          const isOpen = isDesktop ? isActive : mobileOpen === i;
+          const detailsId = `experience-details-${i}`;
           const isLast = i === experiences.length - 1;
           return (
             <div
               key={`${exp.company}-${i}`}
-              className={`gap-5 sm:gap-8 ${isActive ? "flex" : "hidden lg:flex"}`}
+              data-experience-item={i}
+              className="flex gap-5 sm:gap-8"
             >
               <div className="hidden lg:flex flex-col items-center">
                 <button
@@ -318,11 +315,13 @@ export default function ExperienceTimeline({
                   />
                 )}
               </div>
-              <div className={`flex-1 min-w-0 ${isLast ? "pb-0" : "pb-2 sm:pb-4 lg:pb-6"}`}>
+              <div className={`flex-1 min-w-0 ${isLast ? "" : "lg:pb-6"}`}>
                 <button
                   type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={detailsId}
                   className="w-full text-left group"
-                  onClick={() => selectExperience(i)}
+                  onClick={() => handleItemClick(i)}
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-1">
                     <h3 className="text-[15px] font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -333,6 +332,13 @@ export default function ExperienceTimeline({
                         <span className="badge badge-accent">{labels.active}</span>
                       )}
                       <span className="badge">{exp.type}</span>
+                      <ChevronDown
+                        size={14}
+                        aria-hidden="true"
+                        className={`lg:hidden text-muted-foreground transition-transform ${
+                          isOpen ? "rotate-180" : ""
+                        }`}
+                      />
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
@@ -351,37 +357,40 @@ export default function ExperienceTimeline({
                   </div>
                 </button>
                 <div
+                  id={detailsId}
                   data-experience-details
-                  data-open={isActive ? "true" : "false"}
-                  aria-hidden={!isActive}
-                  className="overflow-hidden data-[open=false]:h-0 data-[open=false]:opacity-0"
+                  data-open={isOpen ? "true" : "false"}
+                  aria-hidden={!isOpen}
+                  className="overflow-hidden"
                 >
-                  <div className="pt-2.5 sm:pt-4 space-y-2 sm:space-y-5">
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {bl(exp.summary, lang)}
-                    </p>
-                    <div>
-                      <p className="text-xs font-medium text-foreground mb-2">{labels.whatDone}</p>
-                      <ul className="space-y-1 sm:space-y-2">
-                        {bla(exp.highlights, lang).map((h) => (
-                          <li
-                            key={h}
-                            className="flex items-start gap-2.5 text-sm text-muted-foreground"
-                          >
-                            <CheckCircle2 size={13} className="text-primary shrink-0 mt-0.5" />
-                            {h}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-xs font-medium text-foreground mb-2">{labels.techStack}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {exp.tech.map((tech) => (
-                          <span key={tech} className="tag px-2.5 py-1">
-                            {tech}
-                          </span>
-                        ))}
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="pt-2.5 sm:pt-4 space-y-2 sm:space-y-5">
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {bl(exp.summary, lang)}
+                      </p>
+                      <div>
+                        <p className="text-xs font-medium text-foreground mb-2">{labels.whatDone}</p>
+                        <ul className="space-y-1 sm:space-y-2">
+                          {bla(exp.highlights, lang).map((h) => (
+                            <li
+                              key={h}
+                              className="flex items-start gap-2.5 text-sm text-muted-foreground"
+                            >
+                              <CheckCircle2 size={13} className="text-primary shrink-0 mt-0.5" />
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                      <div>
+                        <p className="text-xs font-medium text-foreground mb-2">{labels.techStack}</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {exp.tech.map((tech) => (
+                            <span key={tech} className="tag px-2.5 py-1">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

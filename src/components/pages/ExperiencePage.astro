@@ -121,12 +121,12 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
       style={`--experience-scroll: ${items.length * 80}svh`}
     >
       <div
-        class="experience-sticky sticky top-0 flex h-svh overflow-hidden pt-14 pb-1 sm:pb-2 lg:pb-6 opacity-0"
+        class="experience-sticky flex lg:sticky lg:top-0 lg:h-svh lg:overflow-hidden pt-14 pb-10 sm:pb-12 lg:pb-6 opacity-0"
         data-experience-sticky
         data-reveal="0.8"
       >
         <div
-          class="experience-viewport my-auto w-full max-w-6xl max-h-full mx-auto px-5 sm:px-8 overflow-y-auto"
+          class="experience-viewport my-auto w-full max-w-6xl lg:max-h-full mx-auto px-5 sm:px-8 lg:overflow-y-auto"
           data-experience-viewport
         >
           <ExperienceTimeline experiences={items} lang={lang} labels={labels} client:visible />
@@ -190,9 +190,12 @@ const skillGroups = skillsEntry.data.skillGroups.map((g) => ({
 </BaseLayout>
 
 <style>
-  /* One extra viewport for the pinned timeline plus 80svh of scroll per experience. */
-  .experience-runway {
-    height: calc(100svh + var(--experience-scroll, 0svh));
+  /* One extra viewport for the pinned timeline plus 80svh of scroll per experience.
+     Below lg the timeline is an accordion in normal flow, so no runway height. */
+  @media (min-width: 1024px) {
+    .experience-runway {
+      height: calc(100svh + var(--experience-scroll, 0svh));
+    }
   }
 
   .experience-viewport {

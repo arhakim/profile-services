@@ -1,25 +1,60 @@
-/* Hallmark - ExperienceTimeline tab layout (<lg): the active detail panel is
-   swapped at its natural height and faded in, so switching tabs never
-   collapses the content to a 0px height first. */
-@media (max-width: 1023.98px) {
-  [data-experience-details][data-open="true"] {
-    animation: experience-panel-in var(--dur-short) var(--ease-out) both;
-  }
+/* Hallmark - ExperienceTimeline responsive behavior. Below lg the timeline is
+   an accordion in normal flow: clicking an item expands or collapses its
+   details in place. The pinned scroll runway and its GSAP panel tweens are
+   desktop-only. */
+
+[data-experience-details] {
+  overflow: hidden;
 }
 
-@keyframes experience-panel-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+[data-experience-details][data-open="false"] {
+  height: 0;
+  opacity: 0;
+}
+
+@media (max-width: 1023.98px) {
+  [data-experience-item] {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
-  to {
+
+  [data-experience-item]:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  [data-experience-item]:last-child {
+    padding-bottom: 0;
+  }
+
+  [data-experience-details] {
+    display: grid;
+    grid-template-rows: 0fr;
+    height: auto;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--dur-short) var(--ease-out),
+      opacity var(--dur-short) var(--ease-out);
+  }
+
+  [data-experience-details][data-open="false"] {
+    height: auto;
+  }
+
+  [data-experience-details][data-open="true"] {
+    grid-template-rows: 1fr;
     opacity: 1;
-    transform: translateY(0);
+  }
+
+  [data-experience-details] > * {
+    min-height: 0;
+    overflow: hidden;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-experience-details][data-open="true"] {
-    animation: none;
+  [data-experience-details] {
+    transition: none;
   }
 }
