@@ -674,6 +674,7 @@ const stats = [
     overflow-y: hidden;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
   }
 
   .project-gallery-viewport::-webkit-scrollbar {
@@ -739,7 +740,7 @@ const stats = [
     max-width: 60ch;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
     .project-gallery-card {
       height: min(43rem, calc(100svh - 16rem));
     }
@@ -770,12 +771,6 @@ const stats = [
     width: min(84vw, 24rem);
   }
 
-  @media (max-width: 767px) {
-    .project-gallery-viewport {
-      scroll-snap-type: x mandatory;
-    }
-  }
-
   @media (min-width: 640px) {
     .project-gallery-strip {
       /* Align the first card with the max-w-6xl header and give the last card
@@ -784,7 +779,7 @@ const stats = [
     }
   }
 
-  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .project-gallery-panel {
       height: 100svh;
       padding-block: 3.5rem 0;
@@ -1037,10 +1032,11 @@ const stats = [
 
     const galleryMedia = gsap.matchMedia();
 
-    // Desktop pins the section and scrubs the strip sideways; mobile and
-    // reduced-motion visitors get the native, swipeable overflow instead.
+    // A fine-pointer desktop pins the section and scrubs the strip sideways;
+    // touch screens and reduced-motion visitors get the native, swipeable
+    // overflow instead.
     galleryMedia.add(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
       () => {
         const getScrollLength = () =>
           Math.max(0, projectStrip.scrollWidth - projectViewport.clientWidth);

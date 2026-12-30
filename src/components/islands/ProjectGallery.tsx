@@ -6,6 +6,7 @@ import {
   useRef,
   useState,
   type ForwardedRef,
+  type PointerEvent as ReactPointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import { gsap } from "gsap";
@@ -101,7 +102,6 @@ function GallerySlides({
             alt={`${alt} screenshot ${i + 1}`}
             className="w-full h-full object-cover select-none"
             loading={i === 0 ? "eager" : "lazy"}
-            fetchPriority={i === 0 ? "high" : undefined}
             draggable={false}
           />
         </div>
@@ -122,7 +122,7 @@ function Dots({
   onSelect: (index: number) => void;
 }) {
   return (
-    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 rounded-full px-2 py-1.5 border border-border bg-background">
+    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center rounded-full px-1.5 py-1 border border-border bg-background">
       {Array.from({ length: count }).map((_, i) => (
         <button
           key={i}
@@ -133,12 +133,16 @@ function Dots({
           }}
           aria-label={`${label} ${i + 1}`}
           aria-current={i === index ? "true" : undefined}
-          className={`h-1.5 rounded-full transition-colors duration-200 ${
-            i === index
-              ? "w-5 bg-primary"
-              : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
-          }`}
-        />
+          className="flex h-6 w-5 items-center justify-center"
+        >
+          <span
+            className={`block h-1.5 rounded-full transition-colors duration-200 ${
+              i === index
+                ? "w-4 bg-primary"
+                : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground/70"
+            }`}
+          />
+        </button>
       ))}
     </div>
   );
@@ -156,6 +160,8 @@ function ProjectGalleryInner(
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const swipeRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  const suppressClickRef = useRef(false);
 
   const goNext = useCallback(() => {
     if (count <= 1) return;
@@ -201,8 +207,30 @@ function ProjectGalleryInner(
     requestAnimationFrame(() => triggerRef.current?.focus());
   }, []);
 
-  // Auto-advance the in-card slider. Pauses on hover, while the modal is open,
-  // and for visitors who prefer reduced motion.
+  const onTriggerPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") return;
+    suppressClickRef.current = false;
+    swipeRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  };
+
+  const onTriggerPointerUp = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = swipeRef.current;
+    if (!start || start.id !== event.pointerId) return;
+    swipeRef.current = null;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+    suppressClickRef.current = true;
+    if (dx < 0) goNext();
+    else goPrev();
+  };
+
+  const onTriggerPointerCancel = () => {
+    swipeRef.current = null;
+  };
+
+  // Auto-advance the in-card slider. Pauses on mouse hover, while the modal is
+  // open, and for visitors who prefer reduced motion.
   useEffect(() => {
     if (!autoPlay || count <= 1 || paused || open) return;
     if (typeof window === "undefined") return;
@@ -250,22 +278,41 @@ function ProjectGalleryInner(
   return (
     <div
       className="relative w-full h-full overflow-hidden bg-muted"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPaused(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setPaused(false);
+      }}
     >
       <div
         ref={triggerRef}
         role="button"
         tabIndex={0}
         aria-label={`${t("label.openGallery")}: ${alt}`}
-        onClick={() => openModal()}
+        onClick={() => {
+          if (suppressClickRef.current) {
+            suppressClickRef.current = false;
+            return;
+          }
+          openModal();
+        }}
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
             openModal();
+          } else if (event.key === "ArrowRight") {
+            event.preventDefault();
+            goNext();
+          } else if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            goPrev();
           }
         }}
-        className="relative w-full h-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+        onPointerDown={onTriggerPointerDown}
+        onPointerUp={onTriggerPointerUp}
+        onPointerCancel={onTriggerPointerCancel}
+        className="relative w-full h-full touch-pan-y cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
       >
         <GallerySlides images={images} alt={alt} index={index} direction={direction} />
       </div>
@@ -295,8 +342,12 @@ function ProjectGalleryInner(
             />
             <div
               className="relative z-10 w-full max-w-5xl"
-              onMouseEnter={() => setPaused(true)}
-              onMouseLeave={() => setPaused(false)}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setPaused(true);
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse") setPaused(false);
+              }}
             >
               <div className="card relative overflow-hidden rounded-lg">
                 <div className="aspect-video w-full bg-muted">
