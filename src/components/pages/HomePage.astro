@@ -322,7 +322,7 @@ const stats = [
                   class="project-gallery-card card card-interactive group flex flex-col overflow-hidden"
                   data-reveal={0.7 + i * 0.1}
                 >
-                  <div class="relative overflow-hidden bg-muted aspect-video sm:aspect-auto sm:w-full sm:shrink-0 sm:self-stretch sm:min-h-130">
+                  <div class="project-gallery-media relative overflow-hidden bg-muted">
                     {proj.data.gallery.length > 0 ? (
                       <ProjectGallery
                         images={proj.data.gallery}
@@ -339,26 +339,32 @@ const stats = [
                         )}
                       </div>
                     )}
-                    <div class="pointer-events-none absolute inset-0 bg-foreground/5 group-hover:bg-foreground/0 transition-colors" />
                     <div class="absolute top-3 left-3 z-10">
                       <span class="badge">{proj.data.category}</span>
                     </div>
                     <div class="absolute top-3 right-3 z-10">
                       <span class="badge badge-accent">
-                        <Star size={9} /> {t("badge.featured")}
+                        <Star size={9} aria-hidden="true" /> {t("badge.featured")}
                       </span>
                     </div>
                   </div>
-                  <div class="p-5 flex-1 flex flex-col min-w-0">
-                    <p class="text-[11px] text-muted-foreground font-medium mb-1">
-                      {bl(proj.data.role, lang)}
-                    </p>
-                    <h3 class="text-[15px] font-semibold text-foreground mb-2">{proj.data.title}</h3>
-                    <p class="text-sm text-muted-foreground leading-relaxed mb-4 flex-1">
+                  <div class="project-gallery-body flex min-w-0 flex-col">
+                    <div class="flex items-baseline justify-between gap-4">
+                      <p class="text-xs font-medium text-primary">
+                        {bl(proj.data.role, lang)}
+                      </p>
+                      <span class="font-mono text-xs text-muted-foreground" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")} / {String(featuredProjects.length).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <h3 class="project-gallery-title font-semibold text-foreground">
+                      {proj.data.title}
+                    </h3>
+                    <p class="project-gallery-desc text-sm text-muted-foreground leading-relaxed">
                       {bl(proj.data.description, lang)}
                     </p>
                     { (proj.data.result || proj.data.challenge) && (
-                      <div class="rounded-md border border-border bg-secondary px-3 py-2.5 mb-4 space-y-3">
+                      <div class="mt-4 rounded-md border border-border bg-secondary px-3 py-2.5 space-y-3">
                         { proj.data.result && (
                           <div>
                             <p class="text-[11px] font-medium text-muted-foreground mb-1">
@@ -381,7 +387,7 @@ const stats = [
                         )}
                       </div>
                     )}
-                    <div class="flex flex-wrap gap-1.5">
+                    <div class="project-gallery-tags mt-4 flex flex-wrap gap-1.5 border-t border-border pt-4">
                       {proj.data.tech.slice(0, 4).map((tech) => (
                         <span class="tag">{tech}</span>
                       ))}
@@ -395,15 +401,15 @@ const stats = [
             }
             <a
               href={localePath(lang, "/projects")}
-              class="project-gallery-card project-gallery-card--end card card-interactive group flex flex-col items-center justify-center gap-3 overflow-hidden p-8 text-center"
+              class="project-gallery-card project-gallery-card--end card card-interactive paper-grid group relative flex flex-col items-center justify-center gap-3 overflow-hidden p-8 text-center"
             >
-              <span class="icon-tile w-12 h-12 rounded-full transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <ArrowRight size={20} />
+              <span class="relative icon-tile w-12 h-12 rounded-full transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <ArrowRight size={20} aria-hidden="true" />
               </span>
-              <span class="text-lg sm:text-xl font-semibold text-foreground">
+              <span class="relative text-lg sm:text-xl font-semibold text-foreground">
                 {t("btn.viewProjects")}
               </span>
-              <span class="text-sm text-muted-foreground">
+              <span class="relative text-sm text-muted-foreground">
                 {t("home.featuredWorkDesc")}
               </span>
             </a>
@@ -683,9 +689,81 @@ const stats = [
   }
 
   .project-gallery-card {
-    width: min(84vw, 55rem);
+    width: min(84vw, 58rem);
     flex-shrink: 0;
     scroll-snap-align: center;
+  }
+
+  .project-gallery-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* Warm scrim over the screenshot at rest; removed on hover or keyboard focus. */
+  .project-gallery-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background-color: color-mix(in oklab, var(--background) 46%, transparent);
+    background-image: linear-gradient(
+      to top,
+      color-mix(in oklab, var(--background) 82%, transparent) 0%,
+      color-mix(in oklab, var(--background) 22%, transparent) 52%,
+      transparent 100%
+    );
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: var(--dur-short);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .project-gallery-card:hover .project-gallery-media::after,
+  .project-gallery-card:focus-within .project-gallery-media::after {
+    opacity: 0;
+  }
+
+  .project-gallery-body {
+    padding: var(--space-lg);
+  }
+
+  .project-gallery-title {
+    margin-top: var(--space-2xs);
+    font-size: var(--text-lg);
+    line-height: 1.2;
+    letter-spacing: var(--tracking-display);
+  }
+
+  .project-gallery-desc {
+    margin-top: var(--space-xs);
+    max-width: 60ch;
+  }
+
+  @media (min-width: 768px) {
+    .project-gallery-card {
+      height: min(43rem, calc(100svh - 16rem));
+    }
+
+    .project-gallery-title {
+      font-size: var(--text-title);
+    }
+
+    .project-gallery-media {
+      aspect-ratio: auto;
+      flex: 1 1 0;
+      min-height: 0;
+    }
+
+    .project-gallery-body {
+      flex: none;
+      padding: var(--space-lg) var(--space-xl);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .project-gallery-body {
+      padding: var(--space-lg) var(--space-2xl);
+    }
   }
 
   .project-gallery-card--end {

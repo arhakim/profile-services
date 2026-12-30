@@ -1,7 +1,7 @@
 # Design system (locked)
 
 Hallmark restyle of ar-hakim.com. Genre: editorial. Brand: terracotta accent and `/img/logo.png` kept.
-Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions), and a developer-layer pass added semantic component classes, a technical-metadata role for the mono face, and Lenis smooth scrolling; the home service cards were later recomposed on the same system.
+Depth: restyle (system only; layout, sections, copy and wiring unchanged). The home tagline runway was later recomposed on the same system (see Component conventions), and a developer-layer pass added semantic component classes, a technical-metadata role for the mono face, and Lenis smooth scrolling; the home service cards and featured project cards were later recomposed on the same system.
 Light + dark modes, both on the `.dark` class toggled on `<html>` by the inline script in `src/layouts/BaseLayout.astro`.
 
 ## Sources
@@ -80,9 +80,10 @@ Use the semantic component classes above for visual style, Tailwind utilities fo
 - **Badges:** `.badge` (solid `bg-background` outline) or `.badge-accent` (stone surface `--accent`, terracotta-deep text), never translucent, never blurred; above media via `z-10`. Tech chips use `.tag`; icon surfaces use `.icon-tile` (stone by default, `bg-muted` override where muted).
 - **Cards:** `.card`; interactive cards add `.card-interactive` (hover border terracotta mix); highlighted cards add `.card-featured` (terracotta-mix border plus hairline ring).
 - **Service cards (home):** 5-card bento; the featured cell spans 2×2 with `.card-featured`, a larger Newsreader title, and the first three includes; every card has a top row of `.icon-tile`, mono order index and popular `.badge-accent`, title and description, then a hairline footer with mono duration/price and an arrow `.icon-tile`. Left-aligned; desktop deals the cards in on scroll, while mobile and reduced motion keep them in normal flow.
-- **Paper grid:** `.paper-grid` draws the 48px hairline blueprint grid on hero and CTA bands (token-derived lines, never a literal colour).
-- **CTA band:** `bg-secondary` with `.paper-grid`, never a tinted accent fill; status line is a `.badge` above the heading.
-- **Footer colophon:** a mono `text-[11px]` line beside the copyright naming the real stack (Astro, Tailwind CSS, GSAP, Lenis) and faces (Newsreader, Inter, JetBrains Mono).
+- **Featured project cards (home):** horizontal strip of landscape screenshot cards sized to the pinned stage (desktop height `min(43rem, 100svh - 16rem)`); the image carries category and Featured `.badge`s above a surface-toned scrim shown at rest that fades out on card hover or `:focus-within`; the body holds a terracotta role line, mono index counter, Newsreader title, description, an optional result/challenge well, and a hairline tech-tag row. The end card uses `.paper-grid` and the same card frame.
+- **Paper grid:** `.paper-grid` draws the 48px hairline blueprint grid on hero and CTA bands and the featured-projects end card (token-derived lines, never a literal colour).
+- **CTA band:** `bg-secondary` with `.paper-grid`, never a tinted accent fill; status line is a `.badge` after the actions.
+- **Footer colophon:** a mono `text-xs` line beside the copyright naming the real stack (Astro, Tailwind CSS, GSAP, Lenis) and faces (Newsreader, Inter, JetBrains Mono).
 - **Detail rows:** label `text-[11px] font-medium text-muted-foreground`, body `text-xs text-foreground leading-relaxed`.
 - **Tagline runway (home):** 200vh band with a sticky `100svh` stage: hairline top rule, vertical progress rail at `lg+` filled by scroll, Newsreader statement at `--text-display-s` whose words reveal from `--muted-foreground` to `--primary` (`--reveal` word tween driven by ScrollTrigger), and a signed credit line (profile name + role). Reduced motion lays it out static at auto height with the reveal complete.
 - **Decorative dots/spinners** are not used.
