@@ -122,7 +122,6 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                     <Clock size={12} />
                     <span>{svc.data.duration[lang]}</span>
                   </div>
-                  <div class="text-sm font-semibold text-foreground">{svc.data.price[lang]}</div>
                 </div>
                 <a
                   href={detailHref}
@@ -191,9 +190,6 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                 </a>
               </div>
               <div class="lg:w-80 p-6 sm:p-8 flex flex-col gap-4">
-                <p class="text-xs font-medium text-muted-foreground mb-1">
-                  {t("home.pricingOptions")}
-                </p>
                 {longTerm.data.pricing.map((p, i) => (
                   <div
                     class={`card rounded-lg p-4 ${i === 0 ? "card-featured" : "bg-secondary"}`}
@@ -202,7 +198,6 @@ const phone = profileEntry.data.phone.replace(/\D/g, "");
                     <p class="text-xs font-medium text-muted-foreground mb-1">
                       {bl(p.label, lang)}
                     </p>
-                    <p class="text-lg font-semibold text-foreground">{p.price}</p>
                     {p.note && (
                       <p class="text-xs text-muted-foreground mt-1">{bl(p.note, lang)}</p>
                     )}
